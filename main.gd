@@ -44,6 +44,11 @@ var poster_sprites: Dictionary = {}
 var poster_slot := ""
 var sun_light: DirectionalLight3D
 var room_lights: Array[OmniLight3D] = []
+var flight_touch: Dictionary = {}
+var lift_time := 0.0
+var theme_materials: Array[StandardMaterial3D] = []
+var object_edit := false
+var star_field: Node3D
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -289,6 +294,8 @@ func show_options() -> void:
 	add_menu_button(menu_body, "Salva collegamento", save_url.bind(edit))
 	add_menu_button(menu_body, "Poster e fotografie", show_posters)
 	add_menu_button(menu_body, "Atmosfera e cielo", show_atmosphere)
+	add_menu_button(menu_body, "Stili del Loft", show_styles)
+	add_menu_button(menu_body, "Modifica oggetti: " + ("ON" if object_edit else "OFF"), toggle_edit)
 	add_menu_button(menu_body, "Risorse originali / importazione", show_import_menu)
 	add_menu_button(menu_body, "Torna al mondo", menu.hide)
 
@@ -349,6 +356,9 @@ func load_world(id: String) -> void:
 	fly_button.text = "VOLO"
 	fly_button.visible = id == "loft"
 	shortcut_labels.clear()
+	flight_touch.clear()
+	lift_time = 0.0
+	theme_materials.clear()
 	poster_sprites.clear()
 	room_lights.clear()
 	player.collision_mask = 1
@@ -365,6 +375,8 @@ func load_world(id: String) -> void:
 	if id == "loft":
 		create_mountain_landscape()
 		decorate_lighting()
+		create_stars()
+		apply_style(str(prefs.get_value("loft", "style", "classic")))
 		apply_atmosphere(str(prefs.get_value("loft", "atmosphere", "day")))
 	else:
 		sun_light.light_energy = 0.75
@@ -426,6 +438,10 @@ func make_box(item: Dictionary) -> void:
 			textures[tex_name] = load("res://materials/" + tex_name + ".svg")
 		if textures[tex_name] is Texture2D:
 			mat.albedo_texture = textures[tex_name]
+			if tex_name in ["brick", "wood", "beam", "stone"]:
+				mat.set_meta("theme_texture", tex_name)
+				mat.set_meta("original_texture", mat.albedo_texture)
+				theme_materials.append(mat)
 			if item.get("tile", true):
 				mat.uv1_triplanar = true
 				mat.uv1_world_triplanar = true
@@ -434,6 +450,9 @@ func make_box(item: Dictionary) -> void:
 			else:
 				mat.uv1_scale = Vector3.ONE
 				mat.uv1_offset = Vector3(0, 0, 0)
+	if item.get("glass", false):
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color.a = 0.70
 	if item.get("unlit", false):
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if item.get("tint", false):
@@ -489,12 +508,20 @@ func make_box(item: Dictionary) -> void:
 		if item.has("shortcut_key"):
 			var slot := str(item["shortcut_key"])
 			label.text = str(prefs.get_value("shortcut_names", slot, item.get("label", "")))
-			label.position = Vector3(0, 0, dimensions.z / 2.0 + 0.04)
+			label.position = Vector3(0, -dimensions.y * 0.29, dimensions.z / 2.0 + 0.04)
 			label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 			label.font_size = 34
 			label.pixel_size = 0.0038
 			label.outline_size = 4
 			shortcut_labels[slot] = label
+			if item.has("glyph"):
+				var glyph := Label3D.new()
+				glyph.text = str(item["glyph"])
+				glyph.font_size = 64
+				glyph.pixel_size = 0.0045
+				glyph.position = Vector3(0, dimensions.y * 0.13, dimensions.z / 2.0 + 0.04)
+				glyph.modulate = Color("#dcecff")
+				body.add_child(glyph)
 		if item.get("show_label", true):
 			body.add_child(label)
 		else:
@@ -533,8 +560,21 @@ func rotate_view(delta: Vector2) -> void:
 	camera.rotation.x = clampf(camera.rotation.x - delta.y * 0.003, -1.35, 1.35)
 
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(menu) or menu.visible:
+	if not is_instance_valid(menu):
 		return
+	if event is InputEventScreenTouch and not event.pressed:
+		flight_touch.erase(event.index)
+	if menu.visible:
+		return
+	if event is InputEventScreenTouch and event.pressed and flying:
+		if up_button.get_global_rect().has_point(event.position):
+			flight_touch[event.index] = 1.0
+			lift_time = 0.0
+			return
+		if down_button.get_global_rect().has_point(event.position):
+			flight_touch[event.index] = -1.0
+			lift_time = 0.0
+			return
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position) or up_button.get_global_rect().has_point(event.position) or down_button.get_global_rect().has_point(event.position) or (tower_button.visible and tower_button.get_global_rect().has_point(event.position)) or (fly_button.visible and fly_button.get_global_rect().has_point(event.position)) or quick_button.get_global_rect().has_point(event.position):
@@ -602,9 +642,14 @@ func _physics_process(delta: float) -> void:
 	player.velocity.z = direction.z * speed
 	if flying:
 		var vertical := 0.0
+		for finger in flight_touch:
+			vertical += float(flight_touch[finger])
 		if up_button.is_pressed() or Input.is_physical_key_pressed(KEY_SPACE): vertical += 1.0
 		if down_button.is_pressed() or Input.is_physical_key_pressed(KEY_SHIFT): vertical -= 1.0
-		player.velocity.y = vertical * 4.0
+		if lift_time > 0.0:
+			lift_time -= delta
+			vertical = maxf(vertical, 1.0)
+		player.velocity.y = clampf(vertical, -1.0, 1.0) * 3.8
 		if player.position.y > 55.0: player.velocity.y = minf(player.velocity.y, 0.0)
 		if player.position.y < -1.0: player.velocity.y = maxf(player.velocity.y, 0.0)
 	else:
@@ -639,6 +684,15 @@ func interact() -> void:
 			load_world.call_deferred(str(action.get("target", "hub")))
 		"menu":
 			show_worlds()
+		"kiosk":
+			show_kiosk()
+		"style":
+			show_styles()
+		"sky":
+			show_atmosphere()
+		"edit_slot":
+			var key := str(action.get("key", ""))
+			edit_shortcut(key.get_slice("_", 0), key, str(action.get("name", "Collegamento")), str(action.get("target", "")))
 		"options":
 			show_options()
 		"panel":
@@ -646,7 +700,11 @@ func interact() -> void:
 		"poster":
 			show_poster(str(action.get("target", "")))
 		"shortcut":
-			open_shortcut(str(action.get("key", "")), str(action.get("target", "")))
+			var key := str(action.get("key", ""))
+			if object_edit or str(prefs.get_value("shortcuts", key, action.get("target", ""))).is_empty():
+				edit_shortcut(key.get_slice("_", 0), key, str(selected.get_meta("label")), str(action.get("target", "")))
+			else:
+				open_shortcut(key, str(action.get("target", "")))
 		"personal":
 			if config_url.begins_with("https://"):
 				OS.shell_open(config_url)
@@ -658,6 +716,7 @@ func interact() -> void:
 # Configurable launcher panels: native Android intent for installed packages,
 # HTTPS for websites. No permissions for reading user files or contacts.
 const PANEL_DEFAULTS = {
+	"games": [["Gioco 1", ""], ["Gioco 2", ""], ["Gioco 3", ""], ["Gioco 4", ""], ["Gioco 5", ""], ["Gioco 6", ""]],
 	"quick": [["ChatGPT", "com.openai.chatgpt"], ["Notion", "notion.id"], ["Musica", "com.spotify.music"], ["Maps", "com.google.android.apps.maps"], ["Preferito 1", ""], ["Preferito 2", ""]],
 	"apps": [["ChatGPT", "com.openai.chatgpt"], ["Notion", "notion.id"], ["Gmail", "com.google.android.gm"], ["Chrome", "com.android.chrome"], ["Maps", "com.google.android.apps.maps"], ["Calendario", "com.google.android.calendar"]],
 	"media": [["Spotify", "com.spotify.music"], ["YouTube", "com.google.android.youtube"], ["VLC", "org.videolan.vlc"]],
@@ -666,13 +725,16 @@ const PANEL_DEFAULTS = {
 
 func show_panel(kind: String) -> void:
 	start_menu({"apps":"APPLICATIONS", "media":"MEDIA", "browser":"BROWSER", "quick":"MENU PERSONALE"}.get(kind, "PANNELLO"))
-	var entries: Array = PANEL_DEFAULTS.get(kind, [])
+	var entries: Array = PANEL_DEFAULTS.get(kind, []).duplicate(true)
+	if kind != "quick":
+		while entries.size() < 12:
+			entries.append(["Slot " + str(entries.size() + 1), ""])
 	for i in range(entries.size()):
 		var pair: Array = entries[i]
 		var key := kind + "_" + str(i)
 		var row := HBoxContainer.new()
 		menu_body.add_child(row)
-		add_menu_button(row, str(prefs.get_value("shortcut_names", key, pair[0])), open_shortcut.bind(key, str(pair[1])))
+		add_menu_button(row, str(prefs.get_value("shortcut_names", key, pair[0])), open_or_edit.bind(kind, key, str(pair[0]), str(pair[1])))
 		add_menu_button(row, "Modifica", edit_shortcut.bind(kind, key, str(pair[0]), str(pair[1])))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
@@ -700,7 +762,7 @@ func edit_shortcut(kind: String, key: String, default_name: String, default_targ
 
 func open_shortcut(key: String, fallback: String) -> void:
 	var target := str(prefs.get_value("shortcuts", key, fallback))
-	if target.begins_with("https://"):
+	if target.begins_with("https://") or target.begins_with("http://"):
 		if OS.shell_open(target) == OK:
 			menu.hide()
 		return
@@ -867,8 +929,10 @@ func toggle_flight() -> void:
 	flying = not flying
 	fly_button.text = "ATTERRA" if flying else "VOLO"
 	player.velocity = Vector3.ZERO
-	if not flying and player.position.y > 7.0:
-		player.position = Vector3(0, 0.2, 5.6)
+	flight_touch.clear()
+	lift_time = 0.85 if flying else 0.0
+	if not flying:
+		player.velocity.y = -0.5
 
 # Irregular ridge mesh with continuous slopes and per-vertex shading.
 func mountain_point(a: float, t: float) -> Vector3:
@@ -983,11 +1047,11 @@ func show_poster(id: String) -> void:
 
 func pick_poster() -> void:
 	import_mode = "poster"
-	import_dialog.filters = PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini;image/png,image/jpeg,image/webp"])
+	import_dialog.filters = PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini;image/*"])
 	import_dialog.popup_centered_ratio(0.85)
 
 func import_poster(path: String) -> void:
-	var image := Image.load_from_file(path)
+	var image := read_photo(path)
 	if image == null or image.is_empty():
 		var failure := Label.new()
 		failure.text = "Foto non leggibile. Prova un JPG o PNG salvato sul dispositivo."
@@ -1026,7 +1090,7 @@ func decorate_lighting() -> void:
 
 func show_atmosphere() -> void:
 	start_menu("ATMOSFERA DEL LOFT")
-	for pair in [["Giorno", "day"], ["Tramonto", "dusk"], ["Notte", "night"]]:
+	for pair in [["Giorno", "day"], ["Tramonto", "dusk"], ["Notte stellata", "night"], ["Aurora viola", "violet"], ["Alba", "dawn"]]:
 		add_menu_button(menu_body, pair[0], set_atmosphere.bind(pair[1]))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
@@ -1039,7 +1103,21 @@ func set_atmosphere(mode: String) -> void:
 
 func apply_atmosphere(mode: String) -> void:
 	var sky := world_environment.sky.sky_material as ProceduralSkyMaterial
+	if is_instance_valid(star_field):
+		star_field.visible = mode in ["night", "violet"]
 	match mode:
+		"violet":
+			sky.sky_top_color = Color("#33135e")
+			sky.sky_horizon_color = Color("#a859bf")
+			sun_light.light_color = Color("#cab6ff")
+			sun_light.light_energy = 0.25
+			world_environment.ambient_light_energy = 0.45
+		"dawn":
+			sky.sky_top_color = Color("#7299ba")
+			sky.sky_horizon_color = Color("#edb49e")
+			sun_light.light_color = Color("#ffcfaa")
+			sun_light.light_energy = 0.56
+			world_environment.ambient_light_energy = 0.55
 		"night":
 			sky.sky_top_color = Color("#071329")
 			sky.sky_horizon_color = Color("#283c58")
@@ -1061,3 +1139,112 @@ func apply_atmosphere(mode: String) -> void:
 	for light in room_lights:
 		if is_instance_valid(light):
 			light.light_energy = 1.6 if mode == "night" else 0.85
+
+func open_or_edit(kind: String, key: String, name_value: String, target: String) -> void:
+	if str(prefs.get_value("shortcuts", key, target)).is_empty():
+		edit_shortcut(kind, key, name_value, target)
+	else:
+		open_shortcut(key, target)
+
+func toggle_edit() -> void:
+	object_edit = not object_edit
+	menu.hide()
+	hint.text = "Modalità modifica oggetti" if object_edit else "Modalità esplorazione"
+
+func show_kiosk() -> void:
+	start_menu("3DNA / TORRE DI CONTROLLO")
+	add_menu_button(menu_body, "Mondi", show_worlds)
+	add_menu_button(menu_body, "Cieli e atmosfera", show_atmosphere)
+	add_menu_button(menu_body, "Stili appartamento", show_styles)
+	add_menu_button(menu_body, "Applicazioni personali", show_panel.bind("quick"))
+	add_menu_button(menu_body, "Modifica collegamenti", toggle_edit)
+	add_menu_button(menu_body, "Opzioni", show_options)
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func show_styles() -> void:
+	start_menu("STILI DEL LOFT")
+	for pair in [["Classic Brick", "classic"], ["Pietra chiara", "stone"], ["Industrial grafite", "industrial"]]:
+		add_menu_button(menu_body, pair[0], set_style.bind(pair[1]))
+	add_menu_button(menu_body, "Torna", show_kiosk)
+
+func set_style(style: String) -> void:
+	prefs.set_value("loft", "style", style)
+	prefs.set_value("loft", "tint", "")
+	prefs.save("user://reborn.cfg")
+	apply_tint()
+	apply_style(style)
+	menu.hide()
+
+func apply_style(style: String) -> void:
+	for mat in theme_materials:
+		if not is_instance_valid(mat):
+			continue
+		var kind := str(mat.get_meta("theme_texture"))
+		mat.albedo_texture = mat.get_meta("original_texture") as Texture2D
+		mat.albedo_color = Color.WHITE
+		if style == "stone":
+			if kind == "brick": mat.albedo_texture = load("res://materials/stone.svg") as Texture2D
+			if kind == "wood": mat.albedo_color = Color("#ead6b9")
+			if kind == "beam": mat.albedo_color = Color("#d2b69a")
+		elif style == "industrial":
+			if kind == "brick": mat.albedo_texture = load("res://materials/industrial.svg") as Texture2D
+			if kind == "wood": mat.albedo_color = Color("#aeb6bd")
+			if kind == "beam": mat.albedo_color = Color("#6f7882")
+
+func read_photo(path: String) -> Image:
+	var bytes := PackedByteArray()
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f != null:
+		var length := f.get_length()
+		if length > 0 and length <= 52428800:
+			bytes = f.get_buffer(length)
+		f.close()
+	if bytes.is_empty() and path.begins_with("content://") and OS.get_name() == "Android" and Engine.has_singleton("JavaClassWrapper") and Engine.has_singleton("AndroidRuntime"):
+		var java = Engine.get_singleton("JavaClassWrapper")
+		var activity = Engine.get_singleton("AndroidRuntime").getActivity()
+		var uri = java.wrap("android.net.Uri").parse(path)
+		var stream = activity.getContentResolver().openInputStream(uri)
+		if stream != null:
+			var output = java.wrap("java.io.ByteArrayOutputStream").ByteArrayOutputStream()
+			stream.transferTo(output)
+			stream.close()
+			var raw = output.toByteArray()
+			if raw is PackedByteArray and raw.size() <= 52428800:
+				bytes = raw
+			output.close()
+	var image := Image.new()
+	if not bytes.is_empty():
+		if image.load_jpg_from_buffer(bytes) == OK: return image
+		if image.load_png_from_buffer(bytes) == OK: return image
+		if image.load_webp_from_buffer(bytes) == OK: return image
+	if not path.begins_with("content://"):
+		return Image.load_from_file(path)
+	return null
+
+func create_stars() -> void:
+	star_field = Node3D.new()
+	world.add_child(star_field)
+	var stars := MultiMeshInstance3D.new()
+	var mult := MultiMesh.new()
+	mult.transform_format = MultiMesh.TRANSFORM_3D
+	var star := SphereMesh.new()
+	star.radius = 0.14
+	star.height = 0.28
+	star.radial_segments = 4
+	star.rings = 2
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color("#f3e5ff")
+	star.material = mat
+	mult.mesh = star
+	mult.instance_count = 360
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3028
+	for i in range(mult.instance_count):
+		var a := rng.randf_range(0.0, TAU)
+		var e := rng.randf_range(0.08, 1.55)
+		var p := Vector3(cos(a) * cos(e), sin(e), sin(a) * cos(e)) * 100.0
+		var size := rng.randf_range(0.45, 1.5)
+		mult.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * size), p))
+	stars.multimesh = mult
+	star_field.add_child(stars)

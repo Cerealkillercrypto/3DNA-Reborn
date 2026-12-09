@@ -1,5 +1,5 @@
 {
- "name": "Loft — Classic 0.6",
+ "name": "Loft — Classic 0.7",
  "spawn": [
   0,
   0.12,
@@ -2543,10 +2543,10 @@
    "color": "#c4cbd0",
    "shape": "cylinder",
    "action": {
-    "type": "menu",
+    "type": "kiosk",
     "target": ""
    },
-   "label": "NAVIGATORE",
+   "label": "CONTROLLO",
    "show_label": false,
    "tower": true,
    "metallic": 0.35,
@@ -2566,10 +2566,10 @@
    "color": "#183763",
    "shape": "cylinder",
    "action": {
-    "type": "menu",
+    "type": "kiosk",
     "target": ""
    },
-   "label": "MONDI",
+   "label": "CONTROLLO",
    "label_size": 0.004,
    "tower": true,
    "metallic": 0.35,
@@ -2592,116 +2592,6 @@
    "tower": true,
    "metallic": 0.35,
    "roughness": 0.38
-  },
-  {
-   "position": [
-    0,
-    0.61,
-    0.015
-   ],
-   "size": [
-    0.86,
-    0.18,
-    0.07
-   ],
-   "color": "#399456",
-   "action": {
-    "type": "menu",
-    "target": "media"
-   },
-   "label": "MONDI",
-   "show_label": false,
-   "glow": false,
-   "tower": true,
-   "original_button": "104"
-  },
-  {
-   "position": [
-    0,
-    0.86,
-    0.015
-   ],
-   "size": [
-    0.86,
-    0.18,
-    0.07
-   ],
-   "color": "#244c91",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICAZIONI",
-   "show_label": false,
-   "glow": false,
-   "tower": true,
-   "original_button": "71"
-  },
-  {
-   "position": [
-    0,
-    1.1099999999999999,
-    0.015
-   ],
-   "size": [
-    0.86,
-    0.18,
-    0.07
-   ],
-   "color": "#244c91",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false,
-   "glow": false,
-   "tower": true,
-   "original_button": "75"
-  },
-  {
-   "position": [
-    0,
-    1.3599999999999999,
-    0.015
-   ],
-   "size": [
-    0.86,
-    0.18,
-    0.07
-   ],
-   "color": "#244c91",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false,
-   "glow": false,
-   "tower": true,
-   "original_button": "96"
-  },
-  {
-   "position": [
-    0,
-    1.6099999999999999,
-    0.015
-   ],
-   "size": [
-    0.86,
-    0.18,
-    0.07
-   ],
-   "color": "#244c91",
-   "action": {
-    "type": "options",
-    "target": "media"
-   },
-   "label": "OPZIONI",
-   "show_label": false,
-   "glow": false,
-   "tower": true,
-   "original_button": "97"
   },
   {
    "position": [
@@ -2911,38 +2801,6 @@
    "color": "#496c39",
    "shape": "sphere",
    "solid": false
-  },
-  {
-   "position": [
-    -4.75,
-    3.3,
-    7.5
-   ],
-   "size": [
-    6.5,
-    6.6,
-    0.24
-   ],
-   "color": "#fff",
-   "texture": "brick",
-   "tint": true,
-   "tile_scale": 0.85
-  },
-  {
-   "position": [
-    4.75,
-    3.3,
-    7.5
-   ],
-   "size": [
-    6.5,
-    6.6,
-    0.24
-   ],
-   "color": "#fff",
-   "texture": "brick",
-   "tint": true,
-   "tile_scale": 0.85
   },
   {
    "position": [
@@ -4009,594 +3867,6 @@
    ],
    "color": "#ffffff",
    "texture": "beam"
-  },
-  {
-   "position": [
-    0,
-    1.35,
-    -10.65
-   ],
-   "size": [
-    3.55,
-    2.5,
-    0.2
-   ],
-   "color": "#46505b",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0,
-    2.72,
-    -10.5
-   ],
-   "size": [
-    3.65,
-    0.34,
-    0.15
-   ],
-   "color": "#1d355f",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "caption": "APPLICATIONS",
-   "label_size": 0.004
-  },
-  {
-   "position": [
-    -1.02,
-    1.89,
-    -10.47
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#305b91",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "apps_0",
-    "target": "com.openai.chatgpt"
-   },
-   "shortcut_key": "apps_0",
-   "label": "ChatGPT",
-   "unlit": true
-  },
-  {
-   "position": [
-    0,
-    1.89,
-    -10.47
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#507568",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "apps_1",
-    "target": "notion.id"
-   },
-   "shortcut_key": "apps_1",
-   "label": "Notion",
-   "unlit": true
-  },
-  {
-   "position": [
-    1.02,
-    1.89,
-    -10.47
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#866b4d",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "apps_2",
-    "target": "com.google.android.gm"
-   },
-   "shortcut_key": "apps_2",
-   "label": "Gmail",
-   "unlit": true
-  },
-  {
-   "position": [
-    -1.02,
-    1.17,
-    -10.47
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#655b87",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "apps_3",
-    "target": "com.android.chrome"
-   },
-   "shortcut_key": "apps_3",
-   "label": "Chrome",
-   "unlit": true
-  },
-  {
-   "position": [
-    0,
-    1.17,
-    -10.47
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#8c655d",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "apps_4",
-    "target": "com.google.android.apps.maps"
-   },
-   "shortcut_key": "apps_4",
-   "label": "Maps",
-   "unlit": true
-  },
-  {
-   "position": [
-    1.02,
-    1.17,
-    -10.47
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#45758c",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "apps_5",
-    "target": "com.google.android.calendar"
-   },
-   "shortcut_key": "apps_5",
-   "label": "Calendario",
-   "unlit": true
-  },
-  {
-   "position": [
-    0,
-    0.35,
-    -10.47
-   ],
-   "size": [
-    2.8,
-    0.33,
-    0.1
-   ],
-   "color": "#263b5f",
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "MODIFICA COLLEGAMENTI",
-   "caption": "MODIFICA",
-   "label_size": 0.0035
-  },
-  {
-   "position": [
-    0,
-    0.15,
-    -10.370000000000001
-   ],
-   "size": [
-    3.55,
-    0.24,
-    0.64
-   ],
-   "color": "#374451",
-   "rotation": [
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "position": [
-    -7.45,
-    1.35,
-    -4.6
-   ],
-   "size": [
-    3.55,
-    2.5,
-    0.2
-   ],
-   "color": "#46505b",
-   "rotation": [
-    0,
-    90,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -7.3,
-    2.72,
-    -4.6
-   ],
-   "size": [
-    3.65,
-    0.34,
-    0.15
-   ],
-   "color": "#1d355f",
-   "rotation": [
-    0,
-    90,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "caption": "MEDIA",
-   "label_size": 0.004
-  },
-  {
-   "position": [
-    -7.2700000000000005,
-    1.89,
-    -3.5799999999999996
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#305b91",
-   "rotation": [
-    0,
-    90,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "media_0",
-    "target": "com.spotify.music"
-   },
-   "shortcut_key": "media_0",
-   "label": "Spotify",
-   "unlit": true
-  },
-  {
-   "position": [
-    -7.2700000000000005,
-    1.89,
-    -4.6
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#507568",
-   "rotation": [
-    0,
-    90,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "media_1",
-    "target": "com.google.android.youtube"
-   },
-   "shortcut_key": "media_1",
-   "label": "YouTube",
-   "unlit": true
-  },
-  {
-   "position": [
-    -7.2700000000000005,
-    1.89,
-    -5.619999999999999
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#866b4d",
-   "rotation": [
-    0,
-    90,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "media_2",
-    "target": "org.videolan.vlc"
-   },
-   "shortcut_key": "media_2",
-   "label": "VLC",
-   "unlit": true
-  },
-  {
-   "position": [
-    -7.2700000000000005,
-    0.35,
-    -4.6
-   ],
-   "size": [
-    2.8,
-    0.33,
-    0.1
-   ],
-   "color": "#263b5f",
-   "rotation": [
-    0,
-    90,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MODIFICA COLLEGAMENTI",
-   "caption": "MODIFICA",
-   "label_size": 0.0035
-  },
-  {
-   "position": [
-    -7.17,
-    0.15,
-    -4.6
-   ],
-   "size": [
-    3.55,
-    0.24,
-    0.64
-   ],
-   "color": "#374451",
-   "rotation": [
-    0,
-    90,
-    0
-   ]
-  },
-  {
-   "position": [
-    7.45,
-    1.35,
-    -4.6
-   ],
-   "size": [
-    3.55,
-    2.5,
-    0.2
-   ],
-   "color": "#46505b",
-   "rotation": [
-    0,
-    -90,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    7.3,
-    2.72,
-    -4.6
-   ],
-   "size": [
-    3.65,
-    0.34,
-    0.15
-   ],
-   "color": "#1d355f",
-   "rotation": [
-    0,
-    -90,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "caption": "BROWSER",
-   "label_size": 0.004
-  },
-  {
-   "position": [
-    7.2700000000000005,
-    1.89,
-    -5.619999999999999
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#305b91",
-   "rotation": [
-    0,
-    -90,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "browser_0",
-    "target": "https://www.google.com/"
-   },
-   "shortcut_key": "browser_0",
-   "label": "Google",
-   "unlit": true
-  },
-  {
-   "position": [
-    7.2700000000000005,
-    1.89,
-    -4.6
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#507568",
-   "rotation": [
-    0,
-    -90,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "browser_1",
-    "target": "https://it.wikipedia.org/"
-   },
-   "shortcut_key": "browser_1",
-   "label": "Wikipedia",
-   "unlit": true
-  },
-  {
-   "position": [
-    7.2700000000000005,
-    1.89,
-    -3.5799999999999996
-   ],
-   "size": [
-    0.9,
-    0.57,
-    0.1
-   ],
-   "color": "#866b4d",
-   "rotation": [
-    0,
-    -90,
-    0
-   ],
-   "action": {
-    "type": "shortcut",
-    "key": "browser_2",
-    "target": "https://github.com/"
-   },
-   "shortcut_key": "browser_2",
-   "label": "GitHub",
-   "unlit": true
-  },
-  {
-   "position": [
-    7.2700000000000005,
-    0.35,
-    -4.6
-   ],
-   "size": [
-    2.8,
-    0.33,
-    0.1
-   ],
-   "color": "#263b5f",
-   "rotation": [
-    0,
-    -90,
-    0
-   ],
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "MODIFICA COLLEGAMENTI",
-   "caption": "MODIFICA",
-   "label_size": 0.0035
-  },
-  {
-   "position": [
-    7.17,
-    0.15,
-    -4.6
-   ],
-   "size": [
-    3.55,
-    0.24,
-    0.64
-   ],
-   "color": "#374451",
-   "rotation": [
-    0,
-    -90,
-    0
-   ]
   },
   {
    "position": [
@@ -6764,6 +6034,6066 @@
    ],
    "color": "#634736",
    "solid": false
+  },
+  {
+   "position": [
+    -4.75,
+    3.3,
+    7.5
+   ],
+   "size": [
+    6.5,
+    6.6,
+    0.24
+   ],
+   "color": "#fff",
+   "texture": "brick",
+   "tint": true
+  },
+  {
+   "position": [
+    2.35,
+    3.3,
+    7.5
+   ],
+   "size": [
+    1.7,
+    6.6,
+    0.24
+   ],
+   "color": "#fff",
+   "texture": "brick",
+   "tint": true
+  },
+  {
+   "position": [
+    6.7,
+    3.3,
+    7.5
+   ],
+   "size": [
+    2.6,
+    6.6,
+    0.24
+   ],
+   "color": "#fff",
+   "texture": "brick",
+   "tint": true
+  },
+  {
+   "position": [
+    4.3,
+    1.55,
+    7.5
+   ],
+   "size": [
+    2.2,
+    3.1,
+    0.24
+   ],
+   "color": "#fff",
+   "texture": "brick",
+   "tint": true
+  },
+  {
+   "position": [
+    4.3,
+    5.95,
+    7.5
+   ],
+   "size": [
+    2.2,
+    1.3,
+    0.24
+   ],
+   "color": "#fff",
+   "texture": "brick",
+   "tint": true
+  },
+  {
+   "position": [
+    3.15,
+    4.2,
+    7.5
+   ],
+   "size": [
+    0.13,
+    2.2,
+    0.35
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    5.45,
+    4.2,
+    7.5
+   ],
+   "size": [
+    0.13,
+    2.2,
+    0.35
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    4.3,
+    5.32,
+    7.5
+   ],
+   "size": [
+    2.35,
+    0.15,
+    0.35
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    5.9,
+    2.95,
+    2.4
+   ],
+   "size": [
+    3.6,
+    0.3,
+    10.4
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    4.4,
+    2.95,
+    9.3
+   ],
+   "size": [
+    6.6,
+    0.3,
+    3.6
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    4.1,
+    3.58,
+    2.3499999999999996
+   ],
+   "size": [
+    0.12,
+    0.12,
+    10
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    4.1,
+    4.13,
+    2.3499999999999996
+   ],
+   "size": [
+    0.12,
+    0.12,
+    10
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    -2.65
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    -1.5388888888888888
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    -0.4277777777777776
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    0.6833333333333331
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    1.7944444444444447
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    2.9055555555555554
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    4.016666666666666
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    5.127777777777778
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    6.238888888888889
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1,
+    3.62,
+    7.35
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    1.15,
+    3.58,
+    9.275
+   ],
+   "size": [
+    0.12,
+    0.12,
+    3.45
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    1.15,
+    4.13,
+    9.275
+   ],
+   "size": [
+    0.12,
+    0.12,
+    3.45
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    1.15,
+    3.62,
+    7.55
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    1.15,
+    3.62,
+    8.7
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    1.15,
+    3.62,
+    9.85
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    1.15,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    3.125,
+    3.58,
+    11
+   ],
+   "size": [
+    0.12,
+    0.12,
+    3.9499999999999997
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "position": [
+    3.125,
+    4.13,
+    11
+   ],
+   "size": [
+    0.12,
+    0.12,
+    3.9499999999999997
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "position": [
+    1.15,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    2.1374999999999997,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    3.125,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.1125,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    5.1,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    7.7,
+    3.58,
+    9.275
+   ],
+   "size": [
+    0.12,
+    0.12,
+    3.45
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    7.7,
+    4.13,
+    9.275
+   ],
+   "size": [
+    0.12,
+    0.12,
+    3.45
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    7.7,
+    3.62,
+    7.55
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    7.7,
+    3.62,
+    8.7
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    7.7,
+    3.62,
+    9.85
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    7.7,
+    3.62,
+    11
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    6.4,
+    1.453125,
+    11.175
+   ],
+   "size": [
+    2.5,
+    2.92125,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    1.35625,
+    11.525
+   ],
+   "size": [
+    2.5,
+    2.7275,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    1.259375,
+    11.875
+   ],
+   "size": [
+    2.5,
+    2.53375,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    1.1625,
+    12.225
+   ],
+   "size": [
+    2.5,
+    2.3400000000000003,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    1.065625,
+    12.575
+   ],
+   "size": [
+    2.5,
+    2.14625,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.96875,
+    12.925
+   ],
+   "size": [
+    2.5,
+    1.9525,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.8718750000000001,
+    13.275
+   ],
+   "size": [
+    2.5,
+    1.75875,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.775,
+    13.625
+   ],
+   "size": [
+    2.5,
+    1.565,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.678125,
+    13.975
+   ],
+   "size": [
+    2.5,
+    1.3712499999999999,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.58125,
+    14.325
+   ],
+   "size": [
+    2.5,
+    1.1775,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.484375,
+    14.675
+   ],
+   "size": [
+    2.5,
+    0.98375,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.38749999999999996,
+    15.024999999999999
+   ],
+   "size": [
+    2.5,
+    0.7899999999999999,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.2906249999999999,
+    15.375
+   ],
+   "size": [
+    2.5,
+    0.5962499999999998,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.1937500000000001,
+    15.725
+   ],
+   "size": [
+    2.5,
+    0.4025000000000002,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0.09687500000000004,
+    16.075
+   ],
+   "size": [
+    2.5,
+    0.2087500000000001,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    0,
+    16.425
+   ],
+   "size": [
+    2.5,
+    0.015,
+    0.36
+   ],
+   "color": "#fff",
+   "texture": "wood",
+   "solid": false
+  },
+  {
+   "position": [
+    6.4,
+    1.47,
+    13.8
+   ],
+   "size": [
+    2.5,
+    0.16,
+    6.400781202322104
+   ],
+   "color": "#fff",
+   "visible": false,
+   "rotation": [
+    28.967660646064033,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    5.1,
+    2.6,
+    13.8
+   ],
+   "size": [
+    0.12,
+    0.12,
+    6.400781202322104
+   ],
+   "color": "#9a764b",
+   "rotation": [
+    28.967660646064033,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    5.1,
+    3.6,
+    11
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    5.1,
+    2.825,
+    12.4
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    5.1,
+    2.05,
+    13.8
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    5.1,
+    1.275,
+    15.2
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    5.1,
+    0.5,
+    16.6
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    7.7,
+    2.6,
+    13.8
+   ],
+   "size": [
+    0.12,
+    0.12,
+    6.400781202322104
+   ],
+   "color": "#9a764b",
+   "rotation": [
+    28.967660646064033,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    7.7,
+    3.6,
+    11
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    7.7,
+    2.825,
+    12.4
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    7.7,
+    2.05,
+    13.8
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    7.7,
+    1.275,
+    15.2
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    7.7,
+    0.5,
+    16.6
+   ],
+   "size": [
+    0.12,
+    1,
+    0.12
+   ],
+   "color": "#9a764b"
+  },
+  {
+   "position": [
+    -9.25,
+    -0.17,
+    -2
+   ],
+   "size": [
+    2.5,
+    0.34,
+    19
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    9.25,
+    -0.17,
+    -2
+   ],
+   "size": [
+    2.5,
+    0.34,
+    19
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    0,
+    -0.17,
+    -12.7
+   ],
+   "size": [
+    21,
+    0.34,
+    2.4
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -10.5,
+    0.48,
+    -3.1500000000000004
+   ],
+   "size": [
+    0.12,
+    0.12,
+    21.3
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    -10.5,
+    1.03,
+    -3.1500000000000004
+   ],
+   "size": [
+    0.12,
+    0.12,
+    21.3
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -12.616666666666667
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -11.433333333333334
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -10.25
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -9.066666666666666
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -7.883333333333334
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -6.700000000000001
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -5.5166666666666675
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -4.333333333333334
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -3.1500000000000004
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -1.9666666666666668
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -0.7833333333333332
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    0.3999999999999986
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    1.5833333333333321
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    2.7666666666666657
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    3.9499999999999993
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    5.133333333333333
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    6.316666666666666
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    7.5
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.48,
+    -3.1500000000000004
+   ],
+   "size": [
+    0.12,
+    0.12,
+    21.3
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    10.5,
+    1.03,
+    -3.1500000000000004
+   ],
+   "size": [
+    0.12,
+    0.12,
+    21.3
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -12.616666666666667
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -11.433333333333334
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -10.25
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -9.066666666666666
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -7.883333333333334
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -6.700000000000001
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -5.5166666666666675
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -4.333333333333334
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -3.1500000000000004
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -1.9666666666666668
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -0.7833333333333332
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    0.3999999999999986
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    1.5833333333333321
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    2.7666666666666657
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    3.9499999999999993
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    5.133333333333333
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    6.316666666666666
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    7.5
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    0,
+    0.48,
+    -13.8
+   ],
+   "size": [
+    0.12,
+    0.12,
+    21
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "position": [
+    0,
+    1.03,
+    -13.8
+   ],
+   "size": [
+    0.12,
+    0.12,
+    21
+   ],
+   "color": "#a8835c",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "position": [
+    -10.5,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -9.333333333333334,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -8.166666666666668,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -7,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -5.833333333333334,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -4.666666666666666,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -3.5,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -2.333333333333334,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -1.1666666666666679,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    0,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    1.1666666666666679,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    2.333333333333334,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    3.5,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    4.666666666666666,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    5.833333333333332,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    7,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    8.166666666666664,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    9.333333333333332,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    10.5,
+    0.52,
+    -13.8
+   ],
+   "size": [
+    0.13,
+    1.04,
+    0.13
+   ],
+   "color": "#a8835c"
+  },
+  {
+   "position": [
+    -8.05,
+    6.4,
+    -10
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.05,
+    2.45,
+    -10
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -8.05,
+    6.4,
+    -6
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.05,
+    2.45,
+    -6
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -8.05,
+    6.4,
+    -2
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.05,
+    2.45,
+    -2
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -8.05,
+    6.4,
+    2
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.05,
+    2.45,
+    2
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -8.05,
+    6.4,
+    6
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.05,
+    2.45,
+    6
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    8.05,
+    6.4,
+    -10
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    8.05,
+    2.45,
+    -10
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    8.05,
+    6.4,
+    -6
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    8.05,
+    2.45,
+    -6
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    8.05,
+    6.4,
+    -2
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    8.05,
+    2.45,
+    -2
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    8.05,
+    6.4,
+    2
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    8.05,
+    2.45,
+    2
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    8.05,
+    6.4,
+    6
+   ],
+   "size": [
+    0.9,
+    0.25,
+    0.42
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    8.05,
+    2.45,
+    6
+   ],
+   "size": [
+    0.28,
+    0.45,
+    0.28
+   ],
+   "color": "#f5dbad",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    0,
+    0.57,
+    0.055
+   ],
+   "size": [
+    0.94,
+    0.19,
+    0.09
+   ],
+   "color": "#278b58",
+   "tower": true,
+   "action": {
+    "type": "menu",
+    "target": ""
+   },
+   "label": "MONDI",
+   "shortcut_key": "kiosk_0",
+   "unlit": true,
+   "metallic": 0.15
+  },
+  {
+   "position": [
+    0,
+    0.82,
+    0.055
+   ],
+   "size": [
+    0.94,
+    0.19,
+    0.09
+   ],
+   "color": "#234f9e",
+   "tower": true,
+   "action": {
+    "type": "sky",
+    "target": ""
+   },
+   "label": "CIELI",
+   "shortcut_key": "kiosk_1",
+   "unlit": true,
+   "metallic": 0.15
+  },
+  {
+   "position": [
+    0,
+    1.0699999999999998,
+    0.055
+   ],
+   "size": [
+    0.94,
+    0.19,
+    0.09
+   ],
+   "color": "#234f9e",
+   "tower": true,
+   "action": {
+    "type": "style",
+    "target": ""
+   },
+   "label": "STILI",
+   "shortcut_key": "kiosk_2",
+   "unlit": true,
+   "metallic": 0.15
+  },
+  {
+   "position": [
+    0,
+    1.3199999999999998,
+    0.055
+   ],
+   "size": [
+    0.94,
+    0.19,
+    0.09
+   ],
+   "color": "#234f9e",
+   "tower": true,
+   "action": {
+    "type": "panel",
+    "target": "quick"
+   },
+   "label": "APP",
+   "shortcut_key": "kiosk_3",
+   "unlit": true,
+   "metallic": 0.15
+  },
+  {
+   "position": [
+    0,
+    1.5699999999999998,
+    0.055
+   ],
+   "size": [
+    0.94,
+    0.19,
+    0.09
+   ],
+   "color": "#278b58",
+   "tower": true,
+   "action": {
+    "type": "options",
+    "target": ""
+   },
+   "label": "OPZIONI",
+   "shortcut_key": "kiosk_4",
+   "unlit": true,
+   "metallic": 0.15
+  },
+  {
+   "position": [
+    0,
+    1.67,
+    -10.95
+   ],
+   "size": [
+    4.7,
+    3.3,
+    0.23
+   ],
+   "color": "#66594e",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "texture": "stone"
+  },
+  {
+   "position": [
+    0,
+    3.28,
+    -10.709999999999999
+   ],
+   "size": [
+    4.9,
+    0.42,
+    0.3
+   ],
+   "color": "#1b355e",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "apps"
+   },
+   "label": "APPLICATIONS",
+   "label_size": 0.005
+  },
+  {
+   "position": [
+    0,
+    2.96,
+    -10.739999999999998
+   ],
+   "size": [
+    4.4,
+    0.15,
+    0.11
+   ],
+   "color": "#2f5990",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -2.35,
+    1.6,
+    -10.489999999999998
+   ],
+   "size": [
+    0.23,
+    3,
+    0.95
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -1.72,
+    0.47,
+    -10.389999999999999
+   ],
+   "size": [
+    1.15,
+    0.88,
+    0.95
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "metallic": 0.23
+  },
+  {
+   "position": [
+    -1.72,
+    0.24,
+    -9.899999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -1.72,
+    0.48,
+    -9.899999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -1.72,
+    0.72,
+    -9.899999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    2.35,
+    1.6,
+    -10.489999999999998
+   ],
+   "size": [
+    0.23,
+    3,
+    0.95
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "texture": "beam"
+  },
+  {
+   "position": [
+    1.72,
+    0.47,
+    -10.389999999999999
+   ],
+   "size": [
+    1.15,
+    0.88,
+    0.95
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "metallic": 0.23
+  },
+  {
+   "position": [
+    1.72,
+    0.24,
+    -9.899999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    1.72,
+    0.48,
+    -9.899999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    1.72,
+    0.72,
+    -9.899999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    0,
+    0.5,
+    -10.45
+   ],
+   "size": [
+    2.3,
+    0.9,
+    0.9
+   ],
+   "color": "#6c7982",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "metallic": 0.35
+  },
+  {
+   "position": [
+    0,
+    0.99,
+    -10.389999999999999
+   ],
+   "size": [
+    4.6,
+    0.15,
+    1.05
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -1.75,
+    2.54,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_0",
+    "target": "com.openai.chatgpt"
+   },
+   "shortcut_key": "apps_0",
+   "label": "ChatGPT",
+   "glyph": "AI",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -1.75,
+    2.255,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_0",
+    "target": "com.openai.chatgpt",
+    "name": "ChatGPT"
+   },
+   "label": "Modifica ChatGPT",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -1.0499999999999998,
+    2.54,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_1",
+    "target": "notion.id"
+   },
+   "shortcut_key": "apps_1",
+   "label": "Notion",
+   "glyph": "N",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -1.0499999999999998,
+    2.255,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_1",
+    "target": "notion.id",
+    "name": "Notion"
+   },
+   "label": "Modifica Notion",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -0.35,
+    2.54,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_2",
+    "target": "com.google.android.gm"
+   },
+   "shortcut_key": "apps_2",
+   "label": "Gmail",
+   "glyph": "M",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -0.35,
+    2.255,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_2",
+    "target": "com.google.android.gm",
+    "name": "Gmail"
+   },
+   "label": "Modifica Gmail",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    0.35,
+    2.54,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_3",
+    "target": "com.android.chrome"
+   },
+   "shortcut_key": "apps_3",
+   "label": "Chrome",
+   "glyph": "WEB",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    0.35,
+    2.255,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_3",
+    "target": "com.android.chrome",
+    "name": "Chrome"
+   },
+   "label": "Modifica Chrome",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    1.0499999999999998,
+    2.54,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_4",
+    "target": "com.google.android.apps.maps"
+   },
+   "shortcut_key": "apps_4",
+   "label": "Maps",
+   "glyph": "MAP",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    1.0499999999999998,
+    2.255,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_4",
+    "target": "com.google.android.apps.maps",
+    "name": "Maps"
+   },
+   "label": "Modifica Maps",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    1.75,
+    2.54,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_5",
+    "target": "com.google.android.calendar"
+   },
+   "shortcut_key": "apps_5",
+   "label": "Calendario",
+   "glyph": "31",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    1.75,
+    2.255,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_5",
+    "target": "com.google.android.calendar",
+    "name": "Calendario"
+   },
+   "label": "Modifica Calendario",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -1.75,
+    1.8900000000000001,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_6",
+    "target": ""
+   },
+   "shortcut_key": "apps_6",
+   "label": "Slot 7",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -1.75,
+    1.6050000000000002,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_6",
+    "target": "",
+    "name": "Slot 7"
+   },
+   "label": "Modifica Slot 7",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -1.0499999999999998,
+    1.8900000000000001,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_7",
+    "target": ""
+   },
+   "shortcut_key": "apps_7",
+   "label": "Slot 8",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -1.0499999999999998,
+    1.6050000000000002,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_7",
+    "target": "",
+    "name": "Slot 8"
+   },
+   "label": "Modifica Slot 8",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -0.35,
+    1.8900000000000001,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_8",
+    "target": ""
+   },
+   "shortcut_key": "apps_8",
+   "label": "Slot 9",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -0.35,
+    1.6050000000000002,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_8",
+    "target": "",
+    "name": "Slot 9"
+   },
+   "label": "Modifica Slot 9",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    0.35,
+    1.8900000000000001,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_9",
+    "target": ""
+   },
+   "shortcut_key": "apps_9",
+   "label": "Slot 10",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    0.35,
+    1.6050000000000002,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_9",
+    "target": "",
+    "name": "Slot 10"
+   },
+   "label": "Modifica Slot 10",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    1.0499999999999998,
+    1.8900000000000001,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_10",
+    "target": ""
+   },
+   "shortcut_key": "apps_10",
+   "label": "Slot 11",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    1.0499999999999998,
+    1.6050000000000002,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_10",
+    "target": "",
+    "name": "Slot 11"
+   },
+   "label": "Modifica Slot 11",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    1.75,
+    1.8900000000000001,
+    -10.77
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_11",
+    "target": ""
+   },
+   "shortcut_key": "apps_11",
+   "label": "Slot 12",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    1.75,
+    1.6050000000000002,
+    -10.709999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "apps_11",
+    "target": "",
+    "name": "Slot 12"
+   },
+   "label": "Modifica Slot 12",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    0,
+    1.31,
+    -10.69
+   ],
+   "size": [
+    2.3,
+    0.23,
+    0.12
+   ],
+   "color": "#264f91",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "apps"
+   },
+   "label": "SCEGLI COLLEGAMENTI",
+   "label_size": 0.0035
+  },
+  {
+   "position": [
+    -1.95,
+    1.4,
+    -10.2
+   ],
+   "size": [
+    0.25,
+    0.62,
+    0.27
+   ],
+   "color": "#87929b",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "metallic": 0.25,
+   "action": {
+    "type": "shortcut",
+    "key": "apps_6",
+    "target": ""
+   },
+   "label": "Altoparlante",
+   "show_label": false
+  },
+  {
+   "position": [
+    -1.95,
+    1.32,
+    -10.04
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -1.95,
+    1.55,
+    -10.04
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    1.95,
+    1.4,
+    -10.2
+   ],
+   "size": [
+    0.25,
+    0.62,
+    0.27
+   ],
+   "color": "#87929b",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "metallic": 0.25,
+   "action": {
+    "type": "shortcut",
+    "key": "apps_7",
+    "target": ""
+   },
+   "label": "Altoparlante",
+   "show_label": false
+  },
+  {
+   "position": [
+    1.95,
+    1.32,
+    -10.04
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    1.95,
+    1.55,
+    -10.04
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    0,
+    1.44,
+    -10.27
+   ],
+   "size": [
+    0.82,
+    0.6,
+    0.13
+   ],
+   "color": "#b8c2c7",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_8",
+    "target": ""
+   },
+   "label": "Monitor",
+   "show_label": false
+  },
+  {
+   "position": [
+    0,
+    1.44,
+    -10.19
+   ],
+   "size": [
+    0.71,
+    0.48,
+    0.03
+   ],
+   "color": "#26486a",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    0,
+    1.1,
+    -10.29
+   ],
+   "size": [
+    0.34,
+    0.12,
+    0.25
+   ],
+   "color": "#a6b0b9",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    -1.1,
+    1.16,
+    -10.299999999999999
+   ],
+   "size": [
+    0.32,
+    0.32,
+    0.32
+   ],
+   "color": "#3382a5",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "shape": "sphere",
+   "action": {
+    "type": "shortcut",
+    "key": "apps_9",
+    "target": ""
+   },
+   "label": "Globo",
+   "show_label": false
+  },
+  {
+   "position": [
+    0.95,
+    1.16,
+    -10.309999999999999
+   ],
+   "size": [
+    0.46,
+    0.24,
+    0.31
+   ],
+   "color": "#c6a14e",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_10",
+    "target": ""
+   },
+   "label": "Cartella",
+   "show_label": false
+  },
+  {
+   "position": [
+    1.45,
+    1.17,
+    -10.29
+   ],
+   "size": [
+    0.28,
+    0.31,
+    0.25
+   ],
+   "color": "#ccd2c7",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_11",
+    "target": ""
+   },
+   "label": "Agenda",
+   "show_label": false
+  },
+  {
+   "position": [
+    -7.65,
+    1.67,
+    -4.6
+   ],
+   "size": [
+    4.7,
+    3.3,
+    0.23
+   ],
+   "color": "#66594e",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "texture": "stone"
+  },
+  {
+   "position": [
+    -7.41,
+    3.28,
+    -4.6
+   ],
+   "size": [
+    4.9,
+    0.42,
+    0.3
+   ],
+   "color": "#1b355e",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "media"
+   },
+   "label": "MULTIMEDIA",
+   "label_size": 0.005
+  },
+  {
+   "position": [
+    -7.44,
+    2.96,
+    -4.6
+   ],
+   "size": [
+    4.4,
+    0.15,
+    0.11
+   ],
+   "color": "#2f5990",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.19,
+    1.6,
+    -2.2499999999999996
+   ],
+   "size": [
+    0.23,
+    3,
+    0.95
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -7.09,
+    0.47,
+    -2.88
+   ],
+   "size": [
+    1.15,
+    0.88,
+    0.95
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "metallic": 0.23
+  },
+  {
+   "position": [
+    -6.6000000000000005,
+    0.24,
+    -2.88
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -6.6000000000000005,
+    0.48,
+    -2.88
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -6.6000000000000005,
+    0.72,
+    -2.88
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.19,
+    1.6,
+    -6.949999999999999
+   ],
+   "size": [
+    0.23,
+    3,
+    0.95
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -7.09,
+    0.47,
+    -6.319999999999999
+   ],
+   "size": [
+    1.15,
+    0.88,
+    0.95
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "metallic": 0.23
+  },
+  {
+   "position": [
+    -6.6000000000000005,
+    0.24,
+    -6.319999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -6.6000000000000005,
+    0.48,
+    -6.319999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -6.6000000000000005,
+    0.72,
+    -6.319999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.15,
+    0.5,
+    -4.6
+   ],
+   "size": [
+    2.3,
+    0.9,
+    0.9
+   ],
+   "color": "#6c7982",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "metallic": 0.35
+  },
+  {
+   "position": [
+    -7.09,
+    0.99,
+    -4.6
+   ],
+   "size": [
+    4.6,
+    0.15,
+    1.05
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    2.54,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_0",
+    "target": "com.spotify.music"
+   },
+   "shortcut_key": "media_0",
+   "label": "Spotify",
+   "glyph": "♫",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    2.255,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_0",
+    "target": "com.spotify.music",
+    "name": "Spotify"
+   },
+   "label": "Modifica Spotify",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    2.54,
+    -3.55
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_1",
+    "target": "com.google.android.youtube"
+   },
+   "shortcut_key": "media_1",
+   "label": "YouTube",
+   "glyph": "▶",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    2.255,
+    -3.55
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_1",
+    "target": "com.google.android.youtube",
+    "name": "YouTube"
+   },
+   "label": "Modifica YouTube",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    2.54,
+    -4.25
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_2",
+    "target": "org.videolan.vlc"
+   },
+   "shortcut_key": "media_2",
+   "label": "VLC",
+   "glyph": "VLC",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    2.255,
+    -4.25
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_2",
+    "target": "org.videolan.vlc",
+    "name": "VLC"
+   },
+   "label": "Modifica VLC",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    2.54,
+    -4.949999999999999
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_3",
+    "target": ""
+   },
+   "shortcut_key": "media_3",
+   "label": "Slot 4",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    2.255,
+    -4.949999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_3",
+    "target": "",
+    "name": "Slot 4"
+   },
+   "label": "Modifica Slot 4",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    2.54,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_4",
+    "target": ""
+   },
+   "shortcut_key": "media_4",
+   "label": "Slot 5",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    2.255,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_4",
+    "target": "",
+    "name": "Slot 5"
+   },
+   "label": "Modifica Slot 5",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    2.54,
+    -6.35
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_5",
+    "target": ""
+   },
+   "shortcut_key": "media_5",
+   "label": "Slot 6",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    2.255,
+    -6.35
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_5",
+    "target": "",
+    "name": "Slot 6"
+   },
+   "label": "Modifica Slot 6",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    1.8900000000000001,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_6",
+    "target": ""
+   },
+   "shortcut_key": "media_6",
+   "label": "Slot 7",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    1.6050000000000002,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_6",
+    "target": "",
+    "name": "Slot 7"
+   },
+   "label": "Modifica Slot 7",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    1.8900000000000001,
+    -3.55
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_7",
+    "target": ""
+   },
+   "shortcut_key": "media_7",
+   "label": "Slot 8",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    1.6050000000000002,
+    -3.55
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_7",
+    "target": "",
+    "name": "Slot 8"
+   },
+   "label": "Modifica Slot 8",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    1.8900000000000001,
+    -4.25
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_8",
+    "target": ""
+   },
+   "shortcut_key": "media_8",
+   "label": "Slot 9",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    1.6050000000000002,
+    -4.25
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_8",
+    "target": "",
+    "name": "Slot 9"
+   },
+   "label": "Modifica Slot 9",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    1.8900000000000001,
+    -4.949999999999999
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_9",
+    "target": ""
+   },
+   "shortcut_key": "media_9",
+   "label": "Slot 10",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    1.6050000000000002,
+    -4.949999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_9",
+    "target": "",
+    "name": "Slot 10"
+   },
+   "label": "Modifica Slot 10",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    1.8900000000000001,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_10",
+    "target": ""
+   },
+   "shortcut_key": "media_10",
+   "label": "Slot 11",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    1.6050000000000002,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_10",
+    "target": "",
+    "name": "Slot 11"
+   },
+   "label": "Modifica Slot 11",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.470000000000001,
+    1.8900000000000001,
+    -6.35
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_11",
+    "target": ""
+   },
+   "shortcut_key": "media_11",
+   "label": "Slot 12",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.41,
+    1.6050000000000002,
+    -6.35
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "media_11",
+    "target": "",
+    "name": "Slot 12"
+   },
+   "label": "Modifica Slot 12",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    -7.390000000000001,
+    1.31,
+    -4.6
+   ],
+   "size": [
+    2.3,
+    0.23,
+    0.12
+   ],
+   "color": "#264f91",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "media"
+   },
+   "label": "SCEGLI COLLEGAMENTI",
+   "label_size": 0.0035
+  },
+  {
+   "position": [
+    -6.9,
+    1.4,
+    -2.6499999999999995
+   ],
+   "size": [
+    0.25,
+    0.62,
+    0.27
+   ],
+   "color": "#87929b",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "metallic": 0.25,
+   "action": {
+    "type": "shortcut",
+    "key": "media_6",
+    "target": ""
+   },
+   "label": "Altoparlante",
+   "show_label": false
+  },
+  {
+   "position": [
+    -6.74,
+    1.32,
+    -2.6499999999999995
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -6.74,
+    1.55,
+    -2.6499999999999995
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -6.9,
+    1.4,
+    -6.55
+   ],
+   "size": [
+    0.25,
+    0.62,
+    0.27
+   ],
+   "color": "#87929b",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "metallic": 0.25,
+   "action": {
+    "type": "shortcut",
+    "key": "media_7",
+    "target": ""
+   },
+   "label": "Altoparlante",
+   "show_label": false
+  },
+  {
+   "position": [
+    -6.74,
+    1.32,
+    -6.55
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -6.74,
+    1.55,
+    -6.55
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -6.970000000000001,
+    1.44,
+    -4.6
+   ],
+   "size": [
+    0.82,
+    0.6,
+    0.13
+   ],
+   "color": "#b8c2c7",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_8",
+    "target": ""
+   },
+   "label": "Monitor",
+   "show_label": false
+  },
+  {
+   "position": [
+    -6.890000000000001,
+    1.44,
+    -4.6
+   ],
+   "size": [
+    0.71,
+    0.48,
+    0.03
+   ],
+   "color": "#26486a",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -6.99,
+    1.1,
+    -4.6
+   ],
+   "size": [
+    0.34,
+    0.12,
+    0.25
+   ],
+   "color": "#a6b0b9",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "position": [
+    -7,
+    1.16,
+    -3.4999999999999996
+   ],
+   "size": [
+    0.32,
+    0.32,
+    0.32
+   ],
+   "color": "#3382a5",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "shape": "sphere",
+   "action": {
+    "type": "shortcut",
+    "key": "media_9",
+    "target": ""
+   },
+   "label": "Globo",
+   "show_label": false
+  },
+  {
+   "position": [
+    -7.010000000000001,
+    1.16,
+    -5.55
+   ],
+   "size": [
+    0.46,
+    0.24,
+    0.31
+   ],
+   "color": "#c6a14e",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_10",
+    "target": ""
+   },
+   "label": "Cartella",
+   "show_label": false
+  },
+  {
+   "position": [
+    -6.99,
+    1.17,
+    -6.05
+   ],
+   "size": [
+    0.28,
+    0.31,
+    0.25
+   ],
+   "color": "#ccd2c7",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_11",
+    "target": ""
+   },
+   "label": "Agenda",
+   "show_label": false
+  },
+  {
+   "position": [
+    7.65,
+    1.67,
+    -4.6
+   ],
+   "size": [
+    4.7,
+    3.3,
+    0.23
+   ],
+   "color": "#66594e",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "texture": "stone"
+  },
+  {
+   "position": [
+    7.41,
+    3.28,
+    -4.6
+   ],
+   "size": [
+    4.9,
+    0.42,
+    0.3
+   ],
+   "color": "#1b355e",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "games"
+   },
+   "label": "GAMES",
+   "label_size": 0.005
+  },
+  {
+   "position": [
+    7.44,
+    2.96,
+    -4.6
+   ],
+   "size": [
+    4.4,
+    0.15,
+    0.11
+   ],
+   "color": "#2f5990",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.19,
+    1.6,
+    -6.949999999999999
+   ],
+   "size": [
+    0.23,
+    3,
+    0.95
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.09,
+    0.47,
+    -6.319999999999999
+   ],
+   "size": [
+    1.15,
+    0.88,
+    0.95
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "metallic": 0.23
+  },
+  {
+   "position": [
+    6.6000000000000005,
+    0.24,
+    -6.319999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    6.6000000000000005,
+    0.48,
+    -6.319999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    6.6000000000000005,
+    0.72,
+    -6.319999999999999
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.19,
+    1.6,
+    -2.2499999999999996
+   ],
+   "size": [
+    0.23,
+    3,
+    0.95
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.09,
+    0.47,
+    -2.88
+   ],
+   "size": [
+    1.15,
+    0.88,
+    0.95
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "metallic": 0.23
+  },
+  {
+   "position": [
+    6.6000000000000005,
+    0.24,
+    -2.88
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    6.6000000000000005,
+    0.48,
+    -2.88
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    6.6000000000000005,
+    0.72,
+    -2.88
+   ],
+   "size": [
+    0.98,
+    0.08,
+    0.04
+   ],
+   "color": "#e6e9e9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.15,
+    0.5,
+    -4.6
+   ],
+   "size": [
+    2.3,
+    0.9,
+    0.9
+   ],
+   "color": "#6c7982",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "metallic": 0.35
+  },
+  {
+   "position": [
+    7.09,
+    0.99,
+    -4.6
+   ],
+   "size": [
+    4.6,
+    0.15,
+    1.05
+   ],
+   "color": "#fff",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "texture": "wood"
+  },
+  {
+   "position": [
+    7.470000000000001,
+    2.54,
+    -6.35
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_0",
+    "target": ""
+   },
+   "shortcut_key": "games_0",
+   "label": "Slot 1",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    2.255,
+    -6.35
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_0",
+    "target": "",
+    "name": "Slot 1"
+   },
+   "label": "Modifica Slot 1",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    2.54,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_1",
+    "target": ""
+   },
+   "shortcut_key": "games_1",
+   "label": "Slot 2",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    2.255,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_1",
+    "target": "",
+    "name": "Slot 2"
+   },
+   "label": "Modifica Slot 2",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    2.54,
+    -4.949999999999999
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_2",
+    "target": ""
+   },
+   "shortcut_key": "games_2",
+   "label": "Slot 3",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    2.255,
+    -4.949999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_2",
+    "target": "",
+    "name": "Slot 3"
+   },
+   "label": "Modifica Slot 3",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    2.54,
+    -4.25
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_3",
+    "target": ""
+   },
+   "shortcut_key": "games_3",
+   "label": "Slot 4",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    2.255,
+    -4.25
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_3",
+    "target": "",
+    "name": "Slot 4"
+   },
+   "label": "Modifica Slot 4",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    2.54,
+    -3.55
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_4",
+    "target": ""
+   },
+   "shortcut_key": "games_4",
+   "label": "Slot 5",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    2.255,
+    -3.55
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_4",
+    "target": "",
+    "name": "Slot 5"
+   },
+   "label": "Modifica Slot 5",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    2.54,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_5",
+    "target": ""
+   },
+   "shortcut_key": "games_5",
+   "label": "Slot 6",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    2.255,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_5",
+    "target": "",
+    "name": "Slot 6"
+   },
+   "label": "Modifica Slot 6",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    1.8900000000000001,
+    -6.35
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_6",
+    "target": ""
+   },
+   "shortcut_key": "games_6",
+   "label": "Slot 7",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    1.6050000000000002,
+    -6.35
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_6",
+    "target": "",
+    "name": "Slot 7"
+   },
+   "label": "Modifica Slot 7",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    1.8900000000000001,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_7",
+    "target": ""
+   },
+   "shortcut_key": "games_7",
+   "label": "Slot 8",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    1.6050000000000002,
+    -5.6499999999999995
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_7",
+    "target": "",
+    "name": "Slot 8"
+   },
+   "label": "Modifica Slot 8",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    1.8900000000000001,
+    -4.949999999999999
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_8",
+    "target": ""
+   },
+   "shortcut_key": "games_8",
+   "label": "Slot 9",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    1.6050000000000002,
+    -4.949999999999999
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_8",
+    "target": "",
+    "name": "Slot 9"
+   },
+   "label": "Modifica Slot 9",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    1.8900000000000001,
+    -4.25
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_9",
+    "target": ""
+   },
+   "shortcut_key": "games_9",
+   "label": "Slot 10",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    1.6050000000000002,
+    -4.25
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_9",
+    "target": "",
+    "name": "Slot 10"
+   },
+   "label": "Modifica Slot 10",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    1.8900000000000001,
+    -3.55
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_10",
+    "target": ""
+   },
+   "shortcut_key": "games_10",
+   "label": "Slot 11",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    1.6050000000000002,
+    -3.55
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_10",
+    "target": "",
+    "name": "Slot 11"
+   },
+   "label": "Modifica Slot 11",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.470000000000001,
+    1.8900000000000001,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.64,
+    0.52,
+    0.09
+   ],
+   "color": "#1a2636",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_11",
+    "target": ""
+   },
+   "shortcut_key": "games_11",
+   "label": "Slot 12",
+   "glyph": "+",
+   "glass": true,
+   "unlit": true
+  },
+  {
+   "position": [
+    7.41,
+    1.6050000000000002,
+    -2.8499999999999996
+   ],
+   "size": [
+    0.63,
+    0.085,
+    0.075
+   ],
+   "color": "#3776a0",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "edit_slot",
+    "key": "games_11",
+    "target": "",
+    "name": "Slot 12"
+   },
+   "label": "Modifica Slot 12",
+   "show_label": false,
+   "glow": true
+  },
+  {
+   "position": [
+    7.390000000000001,
+    1.31,
+    -4.6
+   ],
+   "size": [
+    2.3,
+    0.23,
+    0.12
+   ],
+   "color": "#264f91",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "games"
+   },
+   "label": "SCEGLI COLLEGAMENTI",
+   "label_size": 0.0035
+  },
+  {
+   "position": [
+    6.9,
+    1.4,
+    -6.55
+   ],
+   "size": [
+    0.25,
+    0.62,
+    0.27
+   ],
+   "color": "#87929b",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "metallic": 0.25,
+   "action": {
+    "type": "shortcut",
+    "key": "games_6",
+    "target": ""
+   },
+   "label": "Altoparlante",
+   "show_label": false
+  },
+  {
+   "position": [
+    6.74,
+    1.32,
+    -6.55
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    6.74,
+    1.55,
+    -6.55
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    6.9,
+    1.4,
+    -2.6499999999999995
+   ],
+   "size": [
+    0.25,
+    0.62,
+    0.27
+   ],
+   "color": "#87929b",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "metallic": 0.25,
+   "action": {
+    "type": "shortcut",
+    "key": "games_7",
+    "target": ""
+   },
+   "label": "Altoparlante",
+   "show_label": false
+  },
+  {
+   "position": [
+    6.74,
+    1.32,
+    -2.6499999999999995
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    6.74,
+    1.55,
+    -2.6499999999999995
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.035
+   ],
+   "color": "#202d35",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    6.970000000000001,
+    1.44,
+    -4.6
+   ],
+   "size": [
+    0.82,
+    0.6,
+    0.13
+   ],
+   "color": "#b8c2c7",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_8",
+    "target": ""
+   },
+   "label": "Monitor",
+   "show_label": false
+  },
+  {
+   "position": [
+    6.890000000000001,
+    1.44,
+    -4.6
+   ],
+   "size": [
+    0.71,
+    0.48,
+    0.03
+   ],
+   "color": "#26486a",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    6.99,
+    1.1,
+    -4.6
+   ],
+   "size": [
+    0.34,
+    0.12,
+    0.25
+   ],
+   "color": "#a6b0b9",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "position": [
+    7,
+    1.16,
+    -5.699999999999999
+   ],
+   "size": [
+    0.32,
+    0.32,
+    0.32
+   ],
+   "color": "#3382a5",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "shape": "sphere",
+   "action": {
+    "type": "shortcut",
+    "key": "games_9",
+    "target": ""
+   },
+   "label": "Globo",
+   "show_label": false
+  },
+  {
+   "position": [
+    7.010000000000001,
+    1.16,
+    -3.6499999999999995
+   ],
+   "size": [
+    0.46,
+    0.24,
+    0.31
+   ],
+   "color": "#c6a14e",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_10",
+    "target": ""
+   },
+   "label": "Cartella",
+   "show_label": false
+  },
+  {
+   "position": [
+    6.99,
+    1.17,
+    -3.1499999999999995
+   ],
+   "size": [
+    0.28,
+    0.31,
+    0.25
+   ],
+   "color": "#ccd2c7",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "games_11",
+    "target": ""
+   },
+   "label": "Agenda",
+   "show_label": false
   }
  ]
 }
