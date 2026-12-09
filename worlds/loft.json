@@ -1,5 +1,5 @@
 {
- "name": "Loft — Classic",
+ "name": "Loft — Classic 0.5",
  "spawn": [
   0,
   0.12,
@@ -19,20 +19,6 @@
    ],
    "color": "#ffffff",
    "texture": "wood"
-  },
-  {
-   "position": [
-    0,
-    6.6,
-    -2
-   ],
-   "size": [
-    16,
-    0.25,
-    19
-   ],
-   "color": "#ffffff",
-   "texture": "beam"
   },
   {
    "position": [
@@ -498,20 +484,6 @@
   },
   {
    "position": [
-    0,
-    6.15,
-    -0.39999999999999947
-   ],
-   "size": [
-    15.6,
-    0.56,
-    0.42
-   ],
-   "color": "#ffffff",
-   "texture": "beam"
-  },
-  {
-   "position": [
     -7.65,
     3.3,
     -0.39999999999999947
@@ -579,21 +551,6 @@
   {
    "position": [
     -4,
-    5.85,
-    -0.39999999999999947
-   ],
-   "size": [
-    0.28,
-    0.07,
-    0.35
-   ],
-   "color": "#fff3d4",
-   "glow": true,
-   "solid": false
-  },
-  {
-   "position": [
-    0,
     5.85,
     -0.39999999999999947
    ],
@@ -2717,1647 +2674,6 @@
   },
   {
    "position": [
-    -2.2,
-    1.13,
-    -6.9
-   ],
-   "size": [
-    3.25,
-    2.15,
-    0.22
-   ],
-   "color": "#83909a",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.2,
-    2.3,
-    -6.760000000000001
-   ],
-   "size": [
-    3.33,
-    0.35,
-    0.13
-   ],
-   "color": "#163761",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "label_size": 0.004,
-   "caption": "MEDIA"
-  },
-  {
-   "position": [
-    -3.34,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -3.34,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.77,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.77,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.2,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.2,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -1.6300000000000003,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -1.6300000000000003,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -1.0600000000000003,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -1.0600000000000003,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -3.34,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -3.34,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.77,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.77,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.2,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.2,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -1.6300000000000003,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -1.6300000000000003,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -1.0600000000000003,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -1.0600000000000003,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -3.34,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -3.34,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.77,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.77,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.2,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -2.2,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -1.6300000000000003,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -1.6300000000000003,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -1.0600000000000003,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "media"
-   },
-   "label": "MEDIA",
-   "show_label": false
-  },
-  {
-   "position": [
-    -1.0600000000000003,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -2.2,
-    0.22,
-    -6.62
-   ],
-   "size": [
-    3.25,
-    0.25,
-    0.58
-   ],
-   "color": "#445267"
-  },
-  {
-   "position": [
-    2,
-    1.13,
-    -6.9
-   ],
-   "size": [
-    3.25,
-    2.15,
-    0.22
-   ],
-   "color": "#83909a",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2,
-    2.3,
-    -6.760000000000001
-   ],
-   "size": [
-    3.33,
-    0.35,
-    0.13
-   ],
-   "color": "#163761",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "label_size": 0.004,
-   "caption": "BROWSER"
-  },
-  {
-   "position": [
-    0.8600000000000001,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.8600000000000001,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    1.4300000000000002,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    1.4300000000000002,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2.57,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2.57,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    3.1399999999999997,
-    1.9,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    3.1399999999999997,
-    1.9,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.8600000000000001,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.8600000000000001,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    1.4300000000000002,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    1.4300000000000002,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2.57,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2.57,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    3.1399999999999997,
-    1.4,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    3.1399999999999997,
-    1.4,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.8600000000000001,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.8600000000000001,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    1.4300000000000002,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    1.4300000000000002,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2.57,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    2.57,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    3.1399999999999997,
-    0.8999999999999999,
-    -6.71
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "browser"
-   },
-   "label": "BROWSER",
-   "show_label": false
-  },
-  {
-   "position": [
-    3.1399999999999997,
-    0.8999999999999999,
-    -6.630000000000001
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    2,
-    0.22,
-    -6.62
-   ],
-   "size": [
-    3.25,
-    0.25,
-    0.58
-   ],
-   "color": "#445267"
-  },
-  {
-   "position": [
-    0.2,
-    1.13,
-    -10.65
-   ],
-   "size": [
-    3.25,
-    2.15,
-    0.22
-   ],
-   "color": "#83909a",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.2,
-    2.3,
-    -10.51
-   ],
-   "size": [
-    3.33,
-    0.35,
-    0.13
-   ],
-   "color": "#163761",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "label_size": 0.004,
-   "caption": "APPLICATIONS"
-  },
-  {
-   "position": [
-    -0.94,
-    1.9,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    -0.94,
-    1.9,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -0.36999999999999994,
-    1.9,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    -0.36999999999999994,
-    1.9,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.2,
-    1.9,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.2,
-    1.9,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.77,
-    1.9,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.77,
-    1.9,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    1.3399999999999999,
-    1.9,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    1.3399999999999999,
-    1.9,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -0.94,
-    1.4,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    -0.94,
-    1.4,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -0.36999999999999994,
-    1.4,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    -0.36999999999999994,
-    1.4,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.2,
-    1.4,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.2,
-    1.4,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.77,
-    1.4,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.77,
-    1.4,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    1.3399999999999999,
-    1.4,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    1.3399999999999999,
-    1.4,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -0.94,
-    0.8999999999999999,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#a08458",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    -0.94,
-    0.8999999999999999,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    -0.36999999999999994,
-    0.8999999999999999,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#477c73",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    -0.36999999999999994,
-    0.8999999999999999,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.2,
-    0.8999999999999999,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#b0b4ba",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.2,
-    0.8999999999999999,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.77,
-    0.8999999999999999,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#6f527a",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    0.77,
-    0.8999999999999999,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    1.3399999999999999,
-    0.8999999999999999,
-    -10.46
-   ],
-   "size": [
-    0.49,
-    0.4,
-    0.12
-   ],
-   "color": "#355b80",
-   "action": {
-    "type": "panel",
-    "target": "apps"
-   },
-   "label": "APPLICATIONS",
-   "show_label": false
-  },
-  {
-   "position": [
-    1.3399999999999999,
-    0.8999999999999999,
-    -10.38
-   ],
-   "size": [
-    0.23,
-    0.2,
-    0.045
-   ],
-   "color": "#d7e5ea",
-   "solid": false
-  },
-  {
-   "position": [
-    0.2,
-    0.22,
-    -10.370000000000001
-   ],
-   "size": [
-    3.25,
-    0.25,
-    0.58
-   ],
-   "color": "#445267"
-  },
-  {
-   "position": [
     -6.4,
     1.65,
     -11.27
@@ -5608,18 +3924,358 @@
   },
   {
    "position": [
-    65,
-    4,
+    -4.85,
+    6.6,
+    -2
+   ],
+   "size": [
+    6.3,
+    0.25,
+    19
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    4.85,
+    6.6,
+    -2
+   ],
+   "size": [
+    6.3,
+    0.25,
+    19
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    0,
+    6.6,
+    -6.65
+   ],
+   "size": [
+    3.4,
+    0.25,
+    9.7
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    0,
+    6.6,
+    4.65
+   ],
+   "size": [
+    3.4,
+    0.25,
+    5.7
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -1.76,
+    6.6,
     0
    ],
    "size": [
-    25,
-    14,
-    25
+    0.16,
+    0.5,
+    3.8
    ],
-   "color": "#68727a",
-   "shape": "cone",
-   "solid": false,
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    1.76,
+    6.6,
+    0
+   ],
+   "size": [
+    0.16,
+    0.5,
+    3.8
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    0,
+    6.6,
+    -1.8
+   ],
+   "size": [
+    3.55,
+    0.5,
+    0.16
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    0,
+    6.6,
+    1.8
+   ],
+   "size": [
+    3.55,
+    0.5,
+    0.16
+   ],
+   "color": "#ffffff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    0,
+    1.35,
+    -10.65
+   ],
+   "size": [
+    3.55,
+    2.5,
+    0.2
+   ],
+   "color": "#46505b",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "apps"
+   },
+   "label": "APPLICATIONS",
+   "show_label": false
+  },
+  {
+   "position": [
+    0,
+    2.72,
+    -10.5
+   ],
+   "size": [
+    3.65,
+    0.34,
+    0.15
+   ],
+   "color": "#1d355f",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "apps"
+   },
+   "label": "APPLICATIONS",
+   "caption": "APPLICATIONS",
+   "label_size": 0.004
+  },
+  {
+   "position": [
+    -1.02,
+    1.89,
+    -10.47
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#305b91",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_0",
+    "target": "com.openai.chatgpt"
+   },
+   "shortcut_key": "apps_0",
+   "label": "ChatGPT",
+   "unlit": true
+  },
+  {
+   "position": [
+    0,
+    1.89,
+    -10.47
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#507568",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_1",
+    "target": "notion.id"
+   },
+   "shortcut_key": "apps_1",
+   "label": "Notion",
+   "unlit": true
+  },
+  {
+   "position": [
+    1.02,
+    1.89,
+    -10.47
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#866b4d",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_2",
+    "target": "com.google.android.gm"
+   },
+   "shortcut_key": "apps_2",
+   "label": "Gmail",
+   "unlit": true
+  },
+  {
+   "position": [
+    -1.02,
+    1.17,
+    -10.47
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#655b87",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_3",
+    "target": "com.android.chrome"
+   },
+   "shortcut_key": "apps_3",
+   "label": "Chrome",
+   "unlit": true
+  },
+  {
+   "position": [
+    0,
+    1.17,
+    -10.47
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#8c655d",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_4",
+    "target": "com.google.android.apps.maps"
+   },
+   "shortcut_key": "apps_4",
+   "label": "Maps",
+   "unlit": true
+  },
+  {
+   "position": [
+    1.02,
+    1.17,
+    -10.47
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#45758c",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "apps_5",
+    "target": "com.google.android.calendar"
+   },
+   "shortcut_key": "apps_5",
+   "label": "Calendario",
+   "unlit": true
+  },
+  {
+   "position": [
+    0,
+    0.35,
+    -10.47
+   ],
+   "size": [
+    2.8,
+    0.33,
+    0.1
+   ],
+   "color": "#263b5f",
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "apps"
+   },
+   "label": "MODIFICA COLLEGAMENTI",
+   "caption": "MODIFICA",
+   "label_size": 0.0035
+  },
+  {
+   "position": [
+    0,
+    0.15,
+    -10.370000000000001
+   ],
+   "size": [
+    3.55,
+    0.24,
+    0.64
+   ],
+   "color": "#374451",
    "rotation": [
     0,
     0,
@@ -5628,343 +4284,685 @@
   },
   {
    "position": [
-    69.53725393815722,
-    7.5,
-    25.309490606099484
+    -7.45,
+    1.35,
+    -4.6
    ],
    "size": [
-    36,
-    21,
-    36
+    3.55,
+    2.5,
+    0.2
    ],
-   "color": "#817975",
-   "shape": "cone",
-   "solid": false,
+   "color": "#46505b",
    "rotation": [
     0,
-    31,
+    90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "media"
+   },
+   "label": "MEDIA",
+   "show_label": false
+  },
+  {
+   "position": [
+    -7.3,
+    2.72,
+    -4.6
+   ],
+   "size": [
+    3.65,
+    0.34,
+    0.15
+   ],
+   "color": "#1d355f",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "media"
+   },
+   "label": "MEDIA",
+   "caption": "MEDIA",
+   "label_size": 0.004
+  },
+  {
+   "position": [
+    -7.2700000000000005,
+    1.89,
+    -3.5799999999999996
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#305b91",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_0",
+    "target": "com.spotify.music"
+   },
+   "shortcut_key": "media_0",
+   "label": "Spotify",
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.2700000000000005,
+    1.89,
+    -4.6
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#507568",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_1",
+    "target": "com.google.android.youtube"
+   },
+   "shortcut_key": "media_1",
+   "label": "YouTube",
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.2700000000000005,
+    1.89,
+    -5.619999999999999
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#866b4d",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "media_2",
+    "target": "org.videolan.vlc"
+   },
+   "shortcut_key": "media_2",
+   "label": "VLC",
+   "unlit": true
+  },
+  {
+   "position": [
+    -7.2700000000000005,
+    0.35,
+    -4.6
+   ],
+   "size": [
+    2.8,
+    0.33,
+    0.1
+   ],
+   "color": "#263b5f",
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "media"
+   },
+   "label": "MODIFICA COLLEGAMENTI",
+   "caption": "MODIFICA",
+   "label_size": 0.0035
+  },
+  {
+   "position": [
+    -7.17,
+    0.15,
+    -4.6
+   ],
+   "size": [
+    3.55,
+    0.24,
+    0.64
+   ],
+   "color": "#374451",
+   "rotation": [
+    0,
+    90,
     0
    ]
   },
   {
    "position": [
-    63.581688778875176,
-    11,
-    53.351371603982756
+    7.45,
+    1.35,
+    -4.6
    ],
    "size": [
-    30,
-    28,
-    30
+    3.55,
+    2.5,
+    0.2
    ],
-   "color": "#546774",
-   "shape": "cone",
-   "solid": false,
+   "color": "#46505b",
    "rotation": [
     0,
-    62,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "browser"
+   },
+   "label": "BROWSER",
+   "show_label": false
+  },
+  {
+   "position": [
+    7.3,
+    2.72,
+    -4.6
+   ],
+   "size": [
+    3.65,
+    0.34,
+    0.15
+   ],
+   "color": "#1d355f",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "browser"
+   },
+   "label": "BROWSER",
+   "caption": "BROWSER",
+   "label_size": 0.004
+  },
+  {
+   "position": [
+    7.2700000000000005,
+    1.89,
+    -5.619999999999999
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#305b91",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "browser_0",
+    "target": "https://www.google.com/"
+   },
+   "shortcut_key": "browser_0",
+   "label": "Google",
+   "unlit": true
+  },
+  {
+   "position": [
+    7.2700000000000005,
+    1.89,
+    -4.6
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#507568",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "browser_1",
+    "target": "https://it.wikipedia.org/"
+   },
+   "shortcut_key": "browser_1",
+   "label": "Wikipedia",
+   "unlit": true
+  },
+  {
+   "position": [
+    7.2700000000000005,
+    1.89,
+    -3.5799999999999996
+   ],
+   "size": [
+    0.9,
+    0.57,
+    0.1
+   ],
+   "color": "#866b4d",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "shortcut",
+    "key": "browser_2",
+    "target": "https://github.com/"
+   },
+   "shortcut_key": "browser_2",
+   "label": "GitHub",
+   "unlit": true
+  },
+  {
+   "position": [
+    7.2700000000000005,
+    0.35,
+    -4.6
+   ],
+   "size": [
+    2.8,
+    0.33,
+    0.1
+   ],
+   "color": "#263b5f",
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "action": {
+    "type": "panel",
+    "target": "browser"
+   },
+   "label": "MODIFICA COLLEGAMENTI",
+   "caption": "MODIFICA",
+   "label_size": 0.0035
+  },
+  {
+   "position": [
+    7.17,
+    0.15,
+    -4.6
+   ],
+   "size": [
+    3.55,
+    0.24,
+    0.64
+   ],
+   "color": "#374451",
+   "rotation": [
+    0,
+    -90,
     0
    ]
   },
   {
    "position": [
-    32.50000000000001,
-    14.5,
-    56.29165124598851
+    -3.45,
+    2.6,
+    -8.9
    ],
    "size": [
-    41,
-    35,
-    41
+    0.16,
+    0.4,
+    0.16
    ],
-   "color": "#68727a",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    93,
-    0
-   ]
+   "color": "#decfba",
+   "glow": true,
+   "solid": false
   },
   {
    "position": [
-    12.849965147352851,
-    7,
-    72.87577372290339
+    -3.45,
+    2.6,
+    -2.1
    ],
    "size": [
-    35,
-    20,
-    35
+    0.16,
+    0.4,
+    0.16
    ],
-   "color": "#817975",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    124,
-    0
-   ]
+   "color": "#decfba",
+   "glow": true,
+   "solid": false
   },
   {
    "position": [
-    -14.412798746355215,
-    10.5,
-    81.73904350001327
+    3.45,
+    2.6,
+    -8.9
    ],
    "size": [
-    29,
-    27,
-    29
+    0.16,
+    0.4,
+    0.16
    ],
-   "color": "#546774",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    155,
-    0
-   ]
+   "color": "#decfba",
+   "glow": true,
+   "solid": false
   },
   {
    "position": [
-    -32.499999999999986,
-    14,
-    56.29165124598852
+    3.45,
+    2.6,
+    -2.1
    ],
    "size": [
-    40,
-    34,
-    40
+    0.16,
+    0.4,
+    0.16
    ],
-   "color": "#68727a",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    186,
-    0
-   ]
+   "color": "#decfba",
+   "glow": true,
+   "solid": false
   },
   {
    "position": [
-    -56.68728879080437,
-    6.5,
-    47.56628311680392
+    -5.8,
+    3.36,
+    -8.5
    ],
    "size": [
-    34,
-    19,
-    34
+    1.9,
+    0.52,
+    0.9
    ],
-   "color": "#817975",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    217,
-    0
-   ]
+   "color": "#384a66"
   },
   {
    "position": [
-    -77.9944875252304,
-    10,
-    28.38767189603052
+    -5.8,
+    3.84,
+    -8.9
    ],
    "size": [
-    28,
-    26,
-    28
+    1.9,
+    0.62,
+    0.18
    ],
-   "color": "#546774",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    248,
-    0
-   ]
+   "color": "#34435c"
   },
   {
    "position": [
-    -65,
-    13.5,
-    7.960204194457796e-15
+    -5.8,
+    3.52,
+    -7.2
    ],
    "size": [
-    39,
-    33,
-    39
+    1.25,
+    0.12,
+    0.65
    ],
-   "color": "#68727a",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    279,
-    0
-   ]
+   "color": "#ffffff",
+   "texture": "wood"
   },
   {
    "position": [
-    -69.53725393815722,
-    6,
-    -25.30949060609948
+    -6.279999999999999,
+    3.3,
+    -7.2
    ],
    "size": [
-    33,
-    18,
-    33
+    0.1,
+    0.42,
+    0.49
    ],
-   "color": "#817975",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    310,
-    0
-   ]
+   "color": "#715238"
   },
   {
    "position": [
-    -63.581688778875204,
-    9.5,
-    -53.35137160398273
+    -5.32,
+    3.3,
+    -7.2
    ],
    "size": [
-    27,
-    25,
-    27
+    0.1,
+    0.42,
+    0.49
    ],
-   "color": "#546774",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    341,
-    0
-   ]
+   "color": "#715238"
   },
   {
    "position": [
-    -32.50000000000003,
-    13,
-    -56.2916512459885
+    5.8,
+    3.36,
+    -8.5
    ],
    "size": [
-    38,
-    32,
-    38
+    1.9,
+    0.52,
+    0.9
    ],
-   "color": "#68727a",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    372,
-    0
-   ]
+   "color": "#384a66"
   },
   {
    "position": [
-    -12.849965147352844,
-    5.5,
-    -72.87577372290339
+    5.8,
+    3.84,
+    -8.9
    ],
    "size": [
-    32,
-    17,
-    32
+    1.9,
+    0.62,
+    0.18
    ],
-   "color": "#817975",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    403,
-    0
-   ]
+   "color": "#34435c"
   },
   {
    "position": [
-    14.412798746355188,
-    9,
-    -81.73904350001328
+    5.8,
+    3.52,
+    -7.2
    ],
    "size": [
-    26,
-    24,
-    26
+    1.25,
+    0.12,
+    0.65
    ],
-   "color": "#546774",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    434,
-    0
-   ]
+   "color": "#ffffff",
+   "texture": "wood"
   },
   {
    "position": [
-    32.49999999999996,
-    12.5,
-    -56.29165124598854
+    5.32,
+    3.3,
+    -7.2
    ],
    "size": [
-    37,
-    31,
-    37
+    0.1,
+    0.42,
+    0.49
    ],
-   "color": "#68727a",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    465,
-    0
-   ]
+   "color": "#715238"
   },
   {
    "position": [
-    56.68728879080436,
-    5,
-    -47.56628311680393
+    6.279999999999999,
+    3.3,
+    -7.2
    ],
    "size": [
-    31,
-    16,
-    31
+    0.1,
+    0.42,
+    0.49
    ],
-   "color": "#817975",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    496,
-    0
-   ]
+   "color": "#715238"
   },
   {
    "position": [
-    77.9944875252304,
-    8.5,
-    -28.387671896030493
+    -7.65,
+    2.4,
+    -9
    ],
    "size": [
-    25,
-    23,
-    25
+    0.15,
+    0.42,
+    0.3
    ],
-   "color": "#546774",
-   "shape": "cone",
-   "solid": false,
-   "rotation": [
-    0,
-    527,
-    0
-   ]
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.65,
+    2.4,
+    -6
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.65,
+    2.4,
+    -2
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.65,
+    2.4,
+    2
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -7.65,
+    2.4,
+    5
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.65,
+    2.4,
+    -9
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.65,
+    2.4,
+    -6
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.65,
+    2.4,
+    -2
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.65,
+    2.4,
+    2
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    7.65,
+    2.4,
+    5
+   ],
+   "size": [
+    0.15,
+    0.42,
+    0.3
+   ],
+   "color": "#f5e6c6",
+   "glow": true,
+   "solid": false
   }
  ]
 }

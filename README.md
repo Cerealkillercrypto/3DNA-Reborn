@@ -9,3 +9,7 @@ Loft exterior deck with lake and simplified mountains, decorative basketball hoo
 ## 0.4
 
 Local import of recovered tower button textures (ZIP) and user-supplied converted GLB scenes (free-flight preview, without original collisions or hotspots). No proprietary assets are distributed in this repository. Android file picker and preview need device testing.
+
+## 0.5
+
+Direct tap interaction, scrollable panels, corrected Android Intent constructor, separate applications/media/browser bays with individually launchable and renameable tiles, six customizable quick shortcuts, open roof hatch and flight controls, irregular procedural mountain ridges. Geometry and graphics remain a reconstruction, not the recovered W3D. Android functionality requires device testing.

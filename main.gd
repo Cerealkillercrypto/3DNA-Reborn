@@ -33,6 +33,13 @@ var import_dialog: FileDialog
 var import_mode := ""
 var imported_textures: Dictionary = {}
 var status_text := ""
+var fly_button: Button
+var quick_button: Button
+var flying := false
+var tap_starts: Dictionary = {}
+var pending_tap := Vector2(-1, -1)
+var menu_scroll: ScrollContainer
+var shortcut_labels: Dictionary = {}
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -151,10 +158,21 @@ func create_hud() -> void:
 	options_button.pressed.connect(show_options)
 	up_button = view_button(root, "▲", -220, -158, -95)
 	down_button = view_button(root, "▼", -150, -88, -95)
-	up_button.pressed.connect(func(): camera.rotation.x = clampf(camera.rotation.x + 0.22, -1.35, 1.35))
-	down_button.pressed.connect(func(): camera.rotation.x = clampf(camera.rotation.x - 0.22, -1.35, 1.35))
+	up_button.pressed.connect(func():
+		if not flying: camera.rotation.x = clampf(camera.rotation.x + 0.22, -1.35, 1.35)
+	)
+	down_button.pressed.connect(func():
+		if not flying: camera.rotation.x = clampf(camera.rotation.x - 0.22, -1.35, 1.35)
+	)
 	tower_button = view_button(root, "TORRE", -326, -228, -95)
 	tower_button.pressed.connect(toggle_tower)
+	fly_button = view_button(root, "VOLO", -430, -334, -95)
+	fly_button.pressed.connect(toggle_flight)
+	quick_button = view_button(root, "APP", -535, -438, -95)
+	quick_button.pressed.connect(show_panel.bind("quick"))
+	for child in root.get_children():
+		if child is Label:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	menu = PanelContainer.new()
 	root.add_child(menu)
 	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -166,8 +184,14 @@ func create_hud() -> void:
 	for side in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 18)
 	menu.add_child(margin)
+	menu_scroll = ScrollContainer.new()
+	menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	menu_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(menu_scroll)
 	menu_body = VBoxContainer.new()
-	margin.add_child(menu_body)
+	menu_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	menu_body.add_theme_constant_override("separation", 7)
+	menu_scroll.add_child(menu_body)
 	menu.hide()
 	import_dialog = FileDialog.new()
 	import_dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -192,6 +216,9 @@ func start_menu(title: String) -> void:
 	movement = Vector2.ZERO
 	move_finger = -1
 	look_finger = -1
+	tap_starts.clear()
+	pending_tap = Vector2(-1, -1)
+	menu_scroll.scroll_vertical = 0
 	for child in menu_body.get_children():
 		menu_body.remove_child(child)
 		child.queue_free()
@@ -308,6 +335,10 @@ func load_world(id: String) -> void:
 	world = Node3D.new()
 	add_child(world)
 	current_world = id
+	flying = false
+	fly_button.text = "VOLO"
+	fly_button.visible = id == "loft"
+	shortcut_labels.clear()
 	player.collision_mask = 1
 	player.collision_layer = 1
 	tower = Node3D.new()
@@ -319,6 +350,8 @@ func load_world(id: String) -> void:
 	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
+	if id == "loft":
+		create_mountain_landscape()
 	apply_tint()
 	player.position = vector3_of(data["spawn"])
 	player.rotation = Vector3.ZERO
@@ -422,6 +455,15 @@ func make_box(item: Dictionary) -> void:
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 42
 		label.pixel_size = float(item.get("label_size", 0.005))
+		if item.has("shortcut_key"):
+			var slot := str(item["shortcut_key"])
+			label.text = str(prefs.get_value("shortcut_names", slot, item.get("label", "")))
+			label.position = Vector3(0, 0, dimensions.z / 2.0 + 0.04)
+			label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+			label.font_size = 34
+			label.pixel_size = 0.0038
+			label.outline_size = 4
+			shortcut_labels[slot] = label
 		if item.get("show_label", true):
 			body.add_child(label)
 		else:
@@ -464,20 +506,28 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
-			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position) or up_button.get_global_rect().has_point(event.position) or down_button.get_global_rect().has_point(event.position) or (tower_button.visible and tower_button.get_global_rect().has_point(event.position)):
+			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position) or up_button.get_global_rect().has_point(event.position) or down_button.get_global_rect().has_point(event.position) or (tower_button.visible and tower_button.get_global_rect().has_point(event.position)) or (fly_button.visible and fly_button.get_global_rect().has_point(event.position)) or quick_button.get_global_rect().has_point(event.position):
 				return
+			tap_starts[event.index] = [event.position, Time.get_ticks_msec()]
 			if event.position.x < get_viewport().get_visible_rect().size.x * 0.5 and move_finger == -1:
 				move_finger = event.index
 				move_start = event.position
 			elif look_finger == -1:
 				look_finger = event.index
 		else:
+			if tap_starts.has(event.index):
+				var start: Array = tap_starts[event.index]
+				if event.position.distance_to(start[0]) < 18.0 and Time.get_ticks_msec() - int(start[1]) < 350:
+					pending_tap = event.position
+				tap_starts.erase(event.index)
 			if event.index == move_finger:
 				move_finger = -1
 				movement = Vector2.ZERO
 			if event.index == look_finger:
 				look_finger = -1
 	elif event is InputEventScreenDrag:
+		if tap_starts.has(event.index) and event.position.distance_to(tap_starts[event.index][0]) > 18.0:
+			tap_starts.erase(event.index)
 		if event.index == move_finger:
 			movement = ((event.position - move_start) / 80.0).limit_length()
 		elif event.index == look_finger:
@@ -493,6 +543,18 @@ func _physics_process(delta: float) -> void:
 	if menu.visible:
 		player.velocity = Vector3.ZERO
 		return
+	if pending_tap.x >= 0.0:
+		var screen_point := pending_tap
+		pending_tap = Vector2(-1, -1)
+		var from := camera.project_ray_origin(screen_point)
+		var to := from + camera.project_ray_normal(screen_point) * 18.0
+		var touch_query := PhysicsRayQueryParameters3D.create(from, to)
+		touch_query.exclude = [player.get_rid()]
+		var touch_hit := get_world_3d().direct_space_state.intersect_ray(touch_query)
+		if not touch_hit.is_empty() and touch_hit.get("collider") is StaticBody3D and touch_hit["collider"].has_meta("action"):
+			selected = touch_hit["collider"]
+			interact()
+			return
 	var axis := movement
 	if Input.is_physical_key_pressed(KEY_W): axis.y -= 1.0
 	if Input.is_physical_key_pressed(KEY_S): axis.y += 1.0
@@ -507,11 +569,22 @@ func _physics_process(delta: float) -> void:
 	var direction := player.transform.basis * Vector3(axis.x, 0, axis.y)
 	player.velocity.x = direction.x * speed
 	player.velocity.z = direction.z * speed
-	if not player.is_on_floor():
-		player.velocity.y -= 9.8 * delta
+	if flying:
+		var vertical := 0.0
+		if up_button.is_pressed() or Input.is_physical_key_pressed(KEY_SPACE): vertical += 1.0
+		if down_button.is_pressed() or Input.is_physical_key_pressed(KEY_SHIFT): vertical -= 1.0
+		player.velocity.y = vertical * 4.0
+		if player.position.y > 55.0: player.velocity.y = minf(player.velocity.y, 0.0)
+		if player.position.y < -1.0: player.velocity.y = maxf(player.velocity.y, 0.0)
 	else:
-		player.velocity.y = 0
+		if not player.is_on_floor():
+			player.velocity.y -= 9.8 * delta
+		else:
+			player.velocity.y = 0
 	player.move_and_slide()
+	if player.position.y < -6.0 or absf(player.position.x) > 105.0 or absf(player.position.z) > 105.0:
+		player.position = Vector3(0, 0.2, 5.6)
+		player.velocity = Vector3.ZERO
 	var origin := camera.global_position
 	var query := PhysicsRayQueryParameters3D.create(origin, origin - camera.global_transform.basis.z * 5.0)
 	query.exclude = [player.get_rid()]
@@ -539,6 +612,8 @@ func interact() -> void:
 			show_options()
 		"panel":
 			show_panel(str(action.get("target", "apps")))
+		"shortcut":
+			open_shortcut(str(action.get("key", "")), str(action.get("target", "")))
 		"personal":
 			if config_url.begins_with("https://"):
 				OS.shell_open(config_url)
@@ -550,13 +625,14 @@ func interact() -> void:
 # Configurable launcher panels: native Android intent for installed packages,
 # HTTPS for websites. No permissions for reading user files or contacts.
 const PANEL_DEFAULTS = {
+	"quick": [["ChatGPT", "com.openai.chatgpt"], ["Notion", "notion.id"], ["Musica", "com.spotify.music"], ["Maps", "com.google.android.apps.maps"], ["Preferito 1", ""], ["Preferito 2", ""]],
 	"apps": [["ChatGPT", "com.openai.chatgpt"], ["Notion", "notion.id"], ["Gmail", "com.google.android.gm"], ["Chrome", "com.android.chrome"], ["Maps", "com.google.android.apps.maps"], ["Calendario", "com.google.android.calendar"]],
 	"media": [["Spotify", "com.spotify.music"], ["YouTube", "com.google.android.youtube"], ["VLC", "org.videolan.vlc"]],
 	"browser": [["Google", "https://www.google.com/"], ["Wikipedia", "https://it.wikipedia.org/"], ["GitHub", "https://github.com/"]]
 }
 
 func show_panel(kind: String) -> void:
-	start_menu({"apps":"APPLICATIONS", "media":"MEDIA", "browser":"BROWSER"}.get(kind, "PANNELLO"))
+	start_menu({"apps":"APPLICATIONS", "media":"MEDIA", "browser":"BROWSER", "quick":"MENU PERSONALE"}.get(kind, "PANNELLO"))
 	var entries: Array = PANEL_DEFAULTS.get(kind, [])
 	for i in range(entries.size()):
 		var pair: Array = entries[i]
@@ -583,6 +659,8 @@ func edit_shortcut(kind: String, key: String, default_name: String, default_targ
 		prefs.set_value("shortcut_names", key, name_edit.text.strip_edges())
 		prefs.set_value("shortcuts", key, target_edit.text.strip_edges())
 		prefs.save("user://reborn.cfg")
+		if shortcut_labels.has(key) and is_instance_valid(shortcut_labels[key]):
+			shortcut_labels[key].text = name_edit.text.strip_edges()
 		show_panel(kind)
 	)
 	add_menu_button(menu_body, "Annulla", show_panel.bind(kind))
@@ -598,15 +676,19 @@ func open_shortcut(key: String, fallback: String) -> void:
 		var wrapper = Engine.get_singleton("JavaClassWrapper")
 		var intent_class = wrapper.wrap("android.content.Intent")
 		var activity = runtime.getActivity()
-		var launch_intent = intent_class.new("android.intent.action.MAIN")
+		var launch_intent = intent_class.Intent()
+		launch_intent.setAction("android.intent.action.MAIN")
 		launch_intent.addCategory("android.intent.category.LAUNCHER")
 		launch_intent.setPackage(target)
 		activity.startActivity(launch_intent)
 		if wrapper.get_exception() == null:
 			menu.hide()
 			return
+	if not menu.visible:
+		start_menu("COLLEGAMENTO NON DISPONIBILE")
+		add_menu_button(menu_body, "Chiudi", menu.hide)
 	var notice := Label.new()
-	notice.text = "Impossibile aprire " + target + ". Verifica che l'app sia installata."
+	notice.text = "Impossibile aprire " + target + ". Verifica che l'app sia installata e che il pacchetto sia corretto."
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	menu_body.add_child(notice)
 
@@ -728,6 +810,8 @@ func load_original_preview() -> void:
 	model.scale *= factor
 	model.position -= Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * factor
 	current_world = "original_preview"
+	flying = false
+	fly_button.hide()
 	tint_materials.clear()
 	selected = null
 	tower_button.hide()
@@ -740,3 +824,53 @@ func load_original_preview() -> void:
 	player.velocity = Vector3.ZERO
 	heading.text = "3DNA REBORN / LOFT GLB - ANTEPRIMA"
 	menu.hide()
+
+func toggle_flight() -> void:
+	if current_world != "loft":
+		return
+	flying = not flying
+	fly_button.text = "ATTERRA" if flying else "VOLO"
+	player.velocity = Vector3.ZERO
+	if not flying and player.position.y > 7.0:
+		player.position = Vector3(0, 0.2, 5.6)
+
+# Irregular ridge mesh with continuous slopes and per-vertex shading.
+func mountain_point(a: float, t: float) -> Vector3:
+	var r := lerpf(37.0, 115.0, t)
+	var ridge := 17.0 + 7.0 * sin(a * 3.0 + 0.7) + 4.5 * sin(a * 7.0 - 0.5) + 2.0 * cos(a * 13.0)
+	var profile := pow(maxf(0.0, sin(t * PI)), 1.55)
+	var detail := (sin(a * 19.0 + t * 9.0) + cos(a * 11.0 - t * 21.0)) * 1.2 * profile
+	return Vector3(cos(a) * r, -2.35 + ridge * profile + detail, sin(a) * r)
+
+func mountain_vertex(st: SurfaceTool, p: Vector3) -> void:
+	var mix_value := clampf((p.y + 2.0) / 28.0, 0.0, 1.0)
+	var low := Color("#485b50")
+	var high := Color("#92908c")
+	var shade := 0.90 + 0.10 * sin(p.x * 0.18 + p.z * 0.11)
+	st.set_color(low.lerp(high, mix_value) * Color(shade, shade, shade))
+	st.add_vertex(p)
+
+func create_mountain_landscape() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(96):
+		var a := TAU * float(i) / 96.0
+		var b := TAU * float(i + 1) / 96.0
+		for j in range(12):
+			var t := float(j) / 12.0
+			var u := float(j + 1) / 12.0
+			var p := mountain_point(a, t)
+			var q := mountain_point(b, t)
+			var r := mountain_point(a, u)
+			var s := mountain_point(b, u)
+			for vertex in [p, q, r, r, q, s]:
+				mountain_vertex(st, vertex)
+	st.generate_normals()
+	var terrain := MeshInstance3D.new()
+	terrain.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 1.0
+	terrain.material_override = mat
+	world.add_child(terrain)
