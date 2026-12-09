@@ -40,6 +40,10 @@ var tap_starts: Dictionary = {}
 var pending_tap := Vector2(-1, -1)
 var menu_scroll: ScrollContainer
 var shortcut_labels: Dictionary = {}
+var poster_sprites: Dictionary = {}
+var poster_slot := ""
+var sun_light: DirectionalLight3D
+var room_lights: Array[OmniLight3D] = []
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -67,8 +71,11 @@ func _ready() -> void:
 	environment_node.environment = env
 	add_child(environment_node)
 	var sun := DirectionalLight3D.new()
+	sun_light = sun
 	sun.rotation_degrees = Vector3(-55, -25, 0)
-	sun.light_energy = 0.75
+	sun.light_energy = 0.70
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 55.0
 	add_child(sun)
 	create_player()
 	create_hud()
@@ -98,6 +105,7 @@ func create_hud() -> void:
 	canvas.add_child(root)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = classic_theme()
 	heading = Label.new()
 	heading.position = Vector2(24, 16)
 	heading.add_theme_font_size_override("font_size", 26)
@@ -279,6 +287,8 @@ func show_options() -> void:
 	edit.custom_minimum_size.y = 48
 	menu_body.add_child(edit)
 	add_menu_button(menu_body, "Salva collegamento", save_url.bind(edit))
+	add_menu_button(menu_body, "Poster e fotografie", show_posters)
+	add_menu_button(menu_body, "Atmosfera e cielo", show_atmosphere)
 	add_menu_button(menu_body, "Risorse originali / importazione", show_import_menu)
 	add_menu_button(menu_body, "Torna al mondo", menu.hide)
 
@@ -339,6 +349,8 @@ func load_world(id: String) -> void:
 	fly_button.text = "VOLO"
 	fly_button.visible = id == "loft"
 	shortcut_labels.clear()
+	poster_sprites.clear()
+	room_lights.clear()
 	player.collision_mask = 1
 	player.collision_layer = 1
 	tower = Node3D.new()
@@ -352,6 +364,11 @@ func load_world(id: String) -> void:
 		make_box(item)
 	if id == "loft":
 		create_mountain_landscape()
+		decorate_lighting()
+		apply_atmosphere(str(prefs.get_value("loft", "atmosphere", "day")))
+	else:
+		sun_light.light_energy = 0.75
+		world_environment.ambient_light_energy = 0.8
 	apply_tint()
 	player.position = vector3_of(data["spawn"])
 	player.rotation = Vector3.ZERO
@@ -371,9 +388,12 @@ func make_box(item: Dictionary) -> void:
 	var mesh := MeshInstance3D.new()
 	if item.get("shape", "box") == "sphere":
 		var sphere := SphereMesh.new()
-		sphere.radius = dimensions.x / 2.0
-		sphere.height = dimensions.y
+		sphere.radius = 0.5
+		sphere.height = 1.0
+		sphere.radial_segments = 24
+		sphere.rings = 12
 		mesh.mesh = sphere
+		mesh.scale = dimensions
 	elif item.get("shape", "box") == "torus":
 		var ring := TorusMesh.new()
 		ring.inner_radius = dimensions.x * 0.40
@@ -398,7 +418,8 @@ func make_box(item: Dictionary) -> void:
 		mesh.mesh = box
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color.from_string(str(item.get("color", "#999999")), Color.GRAY)
-	mat.roughness = 0.82
+	mat.roughness = float(item.get("roughness", 0.82))
+	mat.metallic = float(item.get("metallic", 0.0))
 	if item.has("texture"):
 		var tex_name := str(item["texture"])
 		if not textures.has(tex_name):
@@ -411,7 +432,7 @@ func make_box(item: Dictionary) -> void:
 				var scale_value := float(item.get("tile_scale", 0.65))
 				mat.uv1_scale = Vector3.ONE * scale_value
 			else:
-				mat.uv1_scale = Vector3(3.0, 2.0, 1.0)
+				mat.uv1_scale = Vector3.ONE
 				mat.uv1_offset = Vector3(0, 0, 0)
 	if item.get("unlit", false):
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -427,6 +448,16 @@ func make_box(item: Dictionary) -> void:
 		body.add_child(mesh)
 	else:
 		mesh.free()
+	if item.has("poster_id"):
+		var slot_id := str(item["poster_id"])
+		var picture := Sprite3D.new()
+		picture.shaded = false
+		picture.pixel_size = 0.001
+		picture.position.z = dimensions.z / 2.0 + 0.014
+		picture.set_meta("frame_size", Vector2(dimensions.x * 0.91, dimensions.y * 0.89))
+		body.add_child(picture)
+		poster_sprites[slot_id] = picture
+		refresh_poster(slot_id)
 	if item.has("original_button"):
 		var image_id := str(item["original_button"])
 		var button_tex := get_original_texture(image_id)
@@ -612,6 +643,8 @@ func interact() -> void:
 			show_options()
 		"panel":
 			show_panel(str(action.get("target", "apps")))
+		"poster":
+			show_poster(str(action.get("target", "")))
 		"shortcut":
 			open_shortcut(str(action.get("key", "")), str(action.get("target", "")))
 		"personal":
@@ -714,6 +747,9 @@ func pick_original(kind: String) -> void:
 	import_dialog.popup_centered_ratio(0.85)
 
 func import_selected(path: String) -> void:
+	if import_mode == "poster":
+		import_poster(path)
+		return
 	if import_mode == "zip":
 		var reader := ZIPReader.new()
 		if reader.open(path) != OK:
@@ -874,3 +910,154 @@ func create_mountain_landscape() -> void:
 	mat.roughness = 1.0
 	terrain.material_override = mat
 	world.add_child(terrain)
+
+func classic_theme() -> Theme:
+	var th := Theme.new()
+	th.default_font_size = 20
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#18334c") if state == "normal" else Color("#315d7e")
+		style.border_color = Color("#7799b5")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(7)
+		style.content_margin_left = 12
+		style.content_margin_right = 12
+		style.content_margin_top = 8
+		style.content_margin_bottom = 8
+		th.set_stylebox(state, "Button", style)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.055, 0.105, 0.17, 0.97)
+	panel_style.border_color = Color("#9cb3c4")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(10)
+	th.set_stylebox("panel", "PanelContainer", panel_style)
+	th.set_color("font_color", "Button", Color("#f1f5f8"))
+	return th
+
+func poster_path(id: String) -> String:
+	return "user://posters/" + id + ".jpg"
+
+func refresh_poster(id: String) -> void:
+	if not poster_sprites.has(id):
+		return
+	var sprite: Sprite3D = poster_sprites[id]
+	if not is_instance_valid(sprite):
+		return
+	var tex: Texture2D = null
+	if FileAccess.file_exists(poster_path(id)):
+		var image := Image.load_from_file(poster_path(id))
+		if image != null and not image.is_empty():
+			tex = ImageTexture.create_from_image(image)
+	if tex == null:
+		tex = load("res://materials/painting.svg") as Texture2D
+	if tex == null:
+		return
+	sprite.texture = tex
+	var bounds: Vector2 = sprite.get_meta("frame_size")
+	var fit := minf(bounds.x / float(tex.get_width()), bounds.y / float(tex.get_height()))
+	sprite.pixel_size = fit
+
+func show_posters() -> void:
+	start_menu("GALLERIA PERSONALE")
+	if current_world != "loft":
+		add_menu_button(menu_body, "Vai al Loft", choose_world.bind("loft"))
+	else:
+		for id in poster_sprites:
+			add_menu_button(menu_body, "Cornice " + str(id).capitalize(), show_poster.bind(str(id)))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func show_poster(id: String) -> void:
+	if not poster_sprites.has(id):
+		return
+	poster_slot = id
+	start_menu("PERSONALIZZA POSTER / " + id.to_upper())
+	var preview := TextureRect.new()
+	preview.texture = poster_sprites[id].texture
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.custom_minimum_size = Vector2(0, 210)
+	menu_body.add_child(preview)
+	add_menu_button(menu_body, "Scegli fotografia dal tablet", pick_poster)
+	add_menu_button(menu_body, "Ripristina quadro originale Reborn", reset_poster.bind(id))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func pick_poster() -> void:
+	import_mode = "poster"
+	import_dialog.filters = PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini;image/png,image/jpeg,image/webp"])
+	import_dialog.popup_centered_ratio(0.85)
+
+func import_poster(path: String) -> void:
+	var image := Image.load_from_file(path)
+	if image == null or image.is_empty():
+		var failure := Label.new()
+		failure.text = "Foto non leggibile. Prova un JPG o PNG salvato sul dispositivo."
+		failure.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		menu_body.add_child(failure)
+		return
+	var longest := maxi(image.get_width(), image.get_height())
+	if longest > 1536:
+		var ratio := 1536.0 / float(longest)
+		image.resize(maxi(1, int(image.get_width() * ratio)), maxi(1, int(image.get_height() * ratio)), Image.INTERPOLATE_LANCZOS)
+	DirAccess.make_dir_recursive_absolute("user://posters")
+	if image.save_jpg(poster_path(poster_slot), 0.92) != OK:
+		var failure := Label.new()
+		failure.text = "Impossibile salvare la foto."
+		menu_body.add_child(failure)
+		return
+	refresh_poster(poster_slot)
+	show_poster(poster_slot)
+
+func reset_poster(id: String) -> void:
+	if FileAccess.file_exists(poster_path(id)):
+		DirAccess.remove_absolute(poster_path(id))
+	refresh_poster(id)
+	show_poster(id)
+
+func decorate_lighting() -> void:
+	for p in [Vector3(-3.6, 5.4, -7.0), Vector3(3.6, 5.4, -7.0), Vector3(-4.2, 5.4, 3.0), Vector3(4.2, 5.4, 3.0)]:
+		var light := OmniLight3D.new()
+		light.position = p
+		light.light_color = Color("#ffe4b9")
+		light.light_energy = 1.0
+		light.omni_range = 10.0
+		light.omni_attenuation = 1.4
+		world.add_child(light)
+		room_lights.append(light)
+
+func show_atmosphere() -> void:
+	start_menu("ATMOSFERA DEL LOFT")
+	for pair in [["Giorno", "day"], ["Tramonto", "dusk"], ["Notte", "night"]]:
+		add_menu_button(menu_body, pair[0], set_atmosphere.bind(pair[1]))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func set_atmosphere(mode: String) -> void:
+	prefs.set_value("loft", "atmosphere", mode)
+	prefs.save("user://reborn.cfg")
+	if current_world == "loft":
+		apply_atmosphere(mode)
+	menu.hide()
+
+func apply_atmosphere(mode: String) -> void:
+	var sky := world_environment.sky.sky_material as ProceduralSkyMaterial
+	match mode:
+		"night":
+			sky.sky_top_color = Color("#071329")
+			sky.sky_horizon_color = Color("#283c58")
+			sun_light.light_color = Color("#a5bdff")
+			sun_light.light_energy = 0.18
+			world_environment.ambient_light_energy = 0.38
+		"dusk":
+			sky.sky_top_color = Color("#536793")
+			sky.sky_horizon_color = Color("#f1ab80")
+			sun_light.light_color = Color("#ffc18c")
+			sun_light.light_energy = 0.48
+			world_environment.ambient_light_energy = 0.55
+		_:
+			sky.sky_top_color = Color("#6289b5")
+			sky.sky_horizon_color = Color("#e0e0d1")
+			sun_light.light_color = Color("#fff1da")
+			sun_light.light_energy = 0.72
+			world_environment.ambient_light_energy = 0.62
+	for light in room_lights:
+		if is_instance_valid(light):
+			light.light_energy = 1.6 if mode == "night" else 0.85

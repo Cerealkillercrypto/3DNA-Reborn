@@ -13,3 +13,7 @@ Local import of recovered tower button textures (ZIP) and user-supplied converte
 ## 0.5
 
 Direct tap interaction, scrollable panels, corrected Android Intent constructor, separate applications/media/browser bays with individually launchable and renameable tiles, six customizable quick shortcuts, open roof hatch and flight controls, irregular procedural mountain ridges. Geometry and graphics remain a reconstruction, not the recovered W3D. Android functionality requires device testing.
+
+## 0.6
+
+Six individually customizable wall posters, native image file selection, local photo persistence, reset per frame, day/dusk/night presets, warm interior lights and directional shadows, more furniture and foliage details, restyled scrollable UI. Photos remain on device. Gallery picker, interactions and performance need tablet testing. Original W3D geometry is not yet converted.
