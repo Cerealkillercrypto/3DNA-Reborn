@@ -24,10 +24,24 @@ var selected: StaticBody3D
 var up_button: Button
 var down_button: Button
 var textures: Dictionary = {}
+var tower_button: Button
+var tower: Node3D
+var tower_visible := true
+var tower_tween: Tween
+var world_environment: Environment
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
 	var env := Environment.new()
+	world_environment = env
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("#6289b5")
+	sky_material.sky_horizon_color = Color("#f0cdb4")
+	sky_material.ground_bottom_color = Color("#3d5256")
+	sky_material.ground_horizon_color = Color("#c9b9a2")
+	sky.sky_material = sky_material
+	env.sky = sky
 	prefs.load("user://reborn.cfg")
 	speed = float(prefs.get_value("general", "speed", 3.2))
 	config_url = str(prefs.get_value("general", "url", "https://www.google.com/"))
@@ -135,6 +149,8 @@ func create_hud() -> void:
 	down_button = view_button(root, "▼", -150, -88, -95)
 	up_button.pressed.connect(func(): camera.rotation.x = clampf(camera.rotation.x + 0.22, -1.35, 1.35))
 	down_button.pressed.connect(func(): camera.rotation.x = clampf(camera.rotation.x - 0.22, -1.35, 1.35))
+	tower_button = view_button(root, "TORRE", -326, -228, -95)
+	tower_button.pressed.connect(toggle_tower)
 	menu = PanelContainer.new()
 	root.add_child(menu)
 	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -266,6 +282,8 @@ func load_world(id: String) -> void:
 	if not data is Dictionary or not data.has("boxes") or not data.has("spawn"):
 		push_warning("Mondo non valido: " + id)
 		return
+	if tower_tween != null and tower_tween.is_valid():
+		tower_tween.kill()
 	if is_instance_valid(world):
 		remove_child(world)
 		world.queue_free()
@@ -274,6 +292,12 @@ func load_world(id: String) -> void:
 	world = Node3D.new()
 	add_child(world)
 	current_world = id
+	tower = Node3D.new()
+	tower.name = "NavigatorTower"
+	world.add_child(tower)
+	tower_visible = true
+	tower_button.visible = id == "loft"
+	world_environment.background_mode = Environment.BG_SKY if id == "loft" else Environment.BG_COLOR
 	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
@@ -285,7 +309,10 @@ func load_world(id: String) -> void:
 
 func make_box(item: Dictionary) -> void:
 	var body := StaticBody3D.new()
-	world.add_child(body)
+	if item.get("tower", false):
+		tower.add_child(body)
+	else:
+		world.add_child(body)
 	body.position = vector3_of(item["position"])
 	if item.has("rotation"):
 		body.rotation_degrees = vector3_of(item["rotation"])
@@ -296,6 +323,18 @@ func make_box(item: Dictionary) -> void:
 		sphere.radius = dimensions.x / 2.0
 		sphere.height = dimensions.y
 		mesh.mesh = sphere
+	elif item.get("shape", "box") == "torus":
+		var ring := TorusMesh.new()
+		ring.inner_radius = dimensions.x * 0.40
+		ring.outer_radius = dimensions.x * 0.50
+		mesh.mesh = ring
+	elif item.get("shape", "box") == "cone":
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = dimensions.x / 2.0
+		cone.height = dimensions.y
+		cone.radial_segments = 7
+		mesh.mesh = cone
 	elif item.get("shape", "box") == "cylinder":
 		var cylinder := CylinderMesh.new()
 		cylinder.top_radius = dimensions.x / 2.0
@@ -359,6 +398,34 @@ func make_box(item: Dictionary) -> void:
 		else:
 			label.free()
 
+func set_tower_collision(enabled: bool) -> void:
+	if not is_instance_valid(tower):
+		return
+	for body in tower.get_children():
+		for part in body.get_children():
+			if part is CollisionShape3D:
+				part.set_deferred("disabled", not enabled)
+
+func toggle_tower() -> void:
+	if current_world != "loft" or not is_instance_valid(tower):
+		return
+	if tower_tween != null and tower_tween.is_valid():
+		tower_tween.kill()
+	tower_visible = not tower_visible
+	selected = null
+	set_tower_collision(false)
+	tower.show()
+	tower_tween = create_tween().set_parallel(true)
+	tower_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tower_tween.tween_property(tower, "position:y", 0.0 if tower_visible else -2.2, 0.48)
+	tower_tween.chain().tween_callback(finish_tower_animation)
+
+func finish_tower_animation() -> void:
+	if not is_instance_valid(tower):
+		return
+	tower.visible = tower_visible
+	set_tower_collision(tower_visible)
+
 func rotate_view(delta: Vector2) -> void:
 	player.rotate_y(-delta.x * 0.003)
 	camera.rotation.x = clampf(camera.rotation.x - delta.y * 0.003, -1.35, 1.35)
@@ -368,7 +435,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
-			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position) or up_button.get_global_rect().has_point(event.position) or down_button.get_global_rect().has_point(event.position):
+			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position) or up_button.get_global_rect().has_point(event.position) or down_button.get_global_rect().has_point(event.position) or (tower_button.visible and tower_button.get_global_rect().has_point(event.position)):
 				return
 			if event.position.x < get_viewport().get_visible_rect().size.x * 0.5 and move_finger == -1:
 				move_finger = event.index

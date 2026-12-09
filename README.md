@@ -1,3 +1,7 @@
 # 3DNA Reborn Classic 0.3
 
 Independent recreation of the Loft using the reference screenshots: a two-level atrium, stairs, mezzanine, brick and timber materials, a cylindrical navigator, and configurable media/browser/application panels. Other worlds are still placeholders. Original proprietary models and textures have not been imported. Android app launching uses AndroidRuntime and JavaClassWrapper (Godot 4.5.1), not yet tested on a tablet. New package ID permits installing next to 0.2. Debug APK signing uses a temporary key per CI build.
+
+## 0.3.1
+
+Loft exterior deck with lake and simplified mountains, decorative basketball hoop and a real doorway; the cylindrical navigator now slides into the floor and returns via the TORRE button. Reconstruction remains approximate. Basketball is decorative, not a minigame. Android app launching and tablet performance still require physical testing.
