@@ -1,7 +1,3 @@
-# 3DNA Reborn
+# 3DNA Reborn Classic 0.3
 
-Independent Godot 4.3 Android 3D desktop prototype. The 13 named worlds are placeholder geometry with different palettes, not converted original assets.
-
-Touch left side to move, drag right side to look, use Interagisci or the Worlds and Options buttons. Desktop: WASD, right mouse drag, E.
-
-Build: GitHub Actions produces a signed debug APK for arm64 and armv7. No proprietary 3DNA assets or binaries included. Each CI build currently uses a temporary debug key, so uninstall the previous build before installing a new one if signatures differ.
+Independent recreation of the Loft using the reference screenshots: a two-level atrium, stairs, mezzanine, brick and timber materials, a cylindrical navigator, and configurable media/browser/application panels. Other worlds are still placeholders. Original proprietary models and textures have not been imported. Android app launching uses AndroidRuntime and JavaClassWrapper (Godot 4.5.1), not yet tested on a tablet. New package ID permits installing next to 0.2. Debug APK signing uses a temporary key per CI build.

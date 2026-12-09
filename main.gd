@@ -21,6 +21,9 @@ var move_finger: int = -1
 var look_finger: int = -1
 var move_start := Vector2.ZERO
 var selected: StaticBody3D
+var up_button: Button
+var down_button: Button
+var textures: Dictionary = {}
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -44,10 +47,11 @@ func _ready() -> void:
 	add_child(sun)
 	create_player()
 	create_hud()
-	load_world("hub")
+	load_world("loft")
 
 func create_player() -> void:
 	player = CharacterBody3D.new()
+	player.floor_snap_length = 0.35
 	add_child(player)
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
@@ -127,6 +131,10 @@ func create_hud() -> void:
 	options_button.offset_bottom = 68
 	options_button.text = "OPZIONI"
 	options_button.pressed.connect(show_options)
+	up_button = view_button(root, "▲", -220, -158, -95)
+	down_button = view_button(root, "▼", -150, -88, -95)
+	up_button.pressed.connect(func(): camera.rotation.x = clampf(camera.rotation.x + 0.22, -1.35, 1.35))
+	down_button.pressed.connect(func(): camera.rotation.x = clampf(camera.rotation.x - 0.22, -1.35, 1.35))
 	menu = PanelContainer.new()
 	root.add_child(menu)
 	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -141,6 +149,18 @@ func create_hud() -> void:
 	menu_body = VBoxContainer.new()
 	margin.add_child(menu_body)
 	menu.hide()
+
+func view_button(root: Control, label: String, left: float, right: float, bottom: float) -> Button:
+	var btn := Button.new()
+	btn.text = label
+	btn.focus_mode = Control.FOCUS_NONE
+	root.add_child(btn)
+	btn.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	btn.offset_left = left
+	btn.offset_right = right
+	btn.offset_top = bottom - 58
+	btn.offset_bottom = bottom
+	return btn
 
 func start_menu(title: String) -> void:
 	movement = Vector2.ZERO
@@ -267,6 +287,8 @@ func make_box(item: Dictionary) -> void:
 	var body := StaticBody3D.new()
 	world.add_child(body)
 	body.position = vector3_of(item["position"])
+	if item.has("rotation"):
+		body.rotation_degrees = vector3_of(item["rotation"])
 	var dimensions := vector3_of(item["size"])
 	var mesh := MeshInstance3D.new()
 	if item.get("shape", "box") == "sphere":
@@ -286,7 +308,23 @@ func make_box(item: Dictionary) -> void:
 		mesh.mesh = box
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color.from_string(str(item.get("color", "#999999")), Color.GRAY)
-	mat.roughness = 0.75
+	mat.roughness = 0.82
+	if item.has("texture"):
+		var tex_name := str(item["texture"])
+		if not textures.has(tex_name):
+			textures[tex_name] = load("res://materials/" + tex_name + ".svg")
+		if textures[tex_name] is Texture2D:
+			mat.albedo_texture = textures[tex_name]
+			if item.get("tile", true):
+				mat.uv1_triplanar = true
+				mat.uv1_world_triplanar = true
+				var scale_value := float(item.get("tile_scale", 0.65))
+				mat.uv1_scale = Vector3.ONE * scale_value
+			else:
+				mat.uv1_scale = Vector3(3.0, 2.0, 1.0)
+				mat.uv1_offset = Vector3(0, 0, 0)
+	if item.get("unlit", false):
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if item.get("tint", false):
 		mat.set_meta("base_color", mat.albedo_color)
 		tint_materials.append(mat)
@@ -295,7 +333,10 @@ func make_box(item: Dictionary) -> void:
 		mat.emission = mat.albedo_color
 		mat.emission_energy_multiplier = 0.6
 	mesh.material_override = mat
-	body.add_child(mesh)
+	if item.get("visible", true):
+		body.add_child(mesh)
+	else:
+		mesh.free()
 	if item.get("solid", true):
 		var collision := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
@@ -307,11 +348,16 @@ func make_box(item: Dictionary) -> void:
 		body.set_meta("label", item.get("label", "Oggetto"))
 		var label := Label3D.new()
 		label.text = str(item.get("label", "Oggetto"))
-		label.position.y = dimensions.y / 2.0 + 0.25
+		if item.has("caption"):
+			label.text = str(item["caption"])
+		label.position.y = dimensions.y / 2.0 + 0.12
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.font_size = 48
-		label.pixel_size = 0.007
-		body.add_child(label)
+		label.font_size = 42
+		label.pixel_size = float(item.get("label_size", 0.005))
+		if item.get("show_label", true):
+			body.add_child(label)
+		else:
+			label.free()
 
 func rotate_view(delta: Vector2) -> void:
 	player.rotate_y(-delta.x * 0.003)
@@ -322,7 +368,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
-			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position):
+			if action_button.get_global_rect().has_point(event.position) or menu_button.get_global_rect().has_point(event.position) or options_button.get_global_rect().has_point(event.position) or up_button.get_global_rect().has_point(event.position) or down_button.get_global_rect().has_point(event.position):
 				return
 			if event.position.x < get_viewport().get_visible_rect().size.x * 0.5 and move_finger == -1:
 				move_finger = event.index
@@ -390,6 +436,8 @@ func interact() -> void:
 			show_worlds()
 		"options":
 			show_options()
+		"panel":
+			show_panel(str(action.get("target", "apps")))
 		"personal":
 			if config_url.begins_with("https://"):
 				OS.shell_open(config_url)
@@ -397,3 +445,66 @@ func interact() -> void:
 			var url := str(action.get("target", ""))
 			if url.begins_with("https://"):
 				OS.shell_open(url)
+
+# Configurable launcher panels: native Android intent for installed packages,
+# HTTPS for websites. No permissions for reading user files or contacts.
+const PANEL_DEFAULTS = {
+	"apps": [["ChatGPT", "com.openai.chatgpt"], ["Notion", "notion.id"], ["Gmail", "com.google.android.gm"], ["Chrome", "com.android.chrome"], ["Maps", "com.google.android.apps.maps"], ["Calendario", "com.google.android.calendar"]],
+	"media": [["Spotify", "com.spotify.music"], ["YouTube", "com.google.android.youtube"], ["VLC", "org.videolan.vlc"]],
+	"browser": [["Google", "https://www.google.com/"], ["Wikipedia", "https://it.wikipedia.org/"], ["GitHub", "https://github.com/"]]
+}
+
+func show_panel(kind: String) -> void:
+	start_menu({"apps":"APPLICATIONS", "media":"MEDIA", "browser":"BROWSER"}.get(kind, "PANNELLO"))
+	var entries: Array = PANEL_DEFAULTS.get(kind, [])
+	for i in range(entries.size()):
+		var pair: Array = entries[i]
+		var key := kind + "_" + str(i)
+		var row := HBoxContainer.new()
+		menu_body.add_child(row)
+		add_menu_button(row, str(prefs.get_value("shortcut_names", key, pair[0])), open_shortcut.bind(key, str(pair[1])))
+		add_menu_button(row, "Modifica", edit_shortcut.bind(kind, key, str(pair[0]), str(pair[1])))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func edit_shortcut(kind: String, key: String, default_name: String, default_target: String) -> void:
+	start_menu("MODIFICA COLLEGAMENTO")
+	var name_edit := LineEdit.new()
+	name_edit.text = str(prefs.get_value("shortcut_names", key, default_name))
+	menu_body.add_child(name_edit)
+	var target_edit := LineEdit.new()
+	target_edit.text = str(prefs.get_value("shortcuts", key, default_target))
+	menu_body.add_child(target_edit)
+	var explanation := Label.new()
+	explanation.text = "Indirizzo https:// oppure nome pacchetto Android (es. com.spotify.music)"
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(explanation)
+	add_menu_button(menu_body, "Salva", func():
+		prefs.set_value("shortcut_names", key, name_edit.text.strip_edges())
+		prefs.set_value("shortcuts", key, target_edit.text.strip_edges())
+		prefs.save("user://reborn.cfg")
+		show_panel(kind)
+	)
+	add_menu_button(menu_body, "Annulla", show_panel.bind(kind))
+
+func open_shortcut(key: String, fallback: String) -> void:
+	var target := str(prefs.get_value("shortcuts", key, fallback))
+	if target.begins_with("https://"):
+		if OS.shell_open(target) == OK:
+			menu.hide()
+		return
+	if OS.get_name() == "Android" and Engine.has_singleton("AndroidRuntime") and Engine.has_singleton("JavaClassWrapper"):
+		var runtime = Engine.get_singleton("AndroidRuntime")
+		var wrapper = Engine.get_singleton("JavaClassWrapper")
+		var intent_class = wrapper.wrap("android.content.Intent")
+		var activity = runtime.getActivity()
+		var launch_intent = intent_class.new("android.intent.action.MAIN")
+		launch_intent.addCategory("android.intent.category.LAUNCHER")
+		launch_intent.setPackage(target)
+		activity.startActivity(launch_intent)
+		if wrapper.get_exception() == null:
+			menu.hide()
+			return
+	var notice := Label.new()
+	notice.text = "Impossibile aprire " + target + ". Verifica che l'app sia installata."
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(notice)
