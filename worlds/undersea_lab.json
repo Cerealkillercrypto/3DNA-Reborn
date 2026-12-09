@@ -1,0 +1,555 @@
+{
+  "name": "Undersea Lab",
+  "spawn": [
+    0,
+    0.12,
+    4.2
+  ],
+  "boxes": [
+    {
+      "position": [
+        0,
+        -0.15,
+        -3
+      ],
+      "size": [
+        14,
+        0.3,
+        18
+      ],
+      "color": "#1b364d"
+    },
+    {
+      "position": [
+        0,
+        4,
+        -3
+      ],
+      "size": [
+        14,
+        0.2,
+        18
+      ],
+      "color": "#34606d"
+    },
+    {
+      "position": [
+        -7,
+        2,
+        -3
+      ],
+      "size": [
+        0.2,
+        4,
+        18
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        7,
+        2,
+        -3
+      ],
+      "size": [
+        0.2,
+        4,
+        18
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        0,
+        2,
+        6
+      ],
+      "size": [
+        14,
+        4,
+        0.2
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        0,
+        2,
+        -12
+      ],
+      "size": [
+        14,
+        4,
+        0.2
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        -4.3,
+        2,
+        -5
+      ],
+      "size": [
+        5.4,
+        4,
+        0.2
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        4.3,
+        2,
+        -5
+      ],
+      "size": [
+        5.4,
+        4,
+        0.2
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        0,
+        3.55,
+        -5
+      ],
+      "size": [
+        3.2,
+        0.9,
+        0.2
+      ],
+      "color": "#34606d",
+      "tint": true
+    },
+    {
+      "position": [
+        -1.6,
+        1.4,
+        -5
+      ],
+      "size": [
+        0.08,
+        2.8,
+        0.26
+      ],
+      "color": "#47f5ef",
+      "glow": true
+    },
+    {
+      "position": [
+        1.6,
+        1.4,
+        -5
+      ],
+      "size": [
+        0.08,
+        2.8,
+        0.26
+      ],
+      "color": "#47f5ef",
+      "glow": true
+    },
+    {
+      "position": [
+        -6.85,
+        2.8,
+        -3
+      ],
+      "size": [
+        0.08,
+        0.08,
+        17.5
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        6.85,
+        2.8,
+        -3
+      ],
+      "size": [
+        0.08,
+        0.08,
+        17.5
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        2.8,
+        5.85
+      ],
+      "size": [
+        13.7,
+        0.08,
+        0.08
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        2.8,
+        -11.85
+      ],
+      "size": [
+        13.7,
+        0.08,
+        0.08
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        0.42,
+        0
+      ],
+      "size": [
+        2.5,
+        0.84,
+        2.5
+      ],
+      "color": "#1b364d",
+      "shape": "cylinder"
+    },
+    {
+      "position": [
+        0,
+        1.05,
+        0
+      ],
+      "size": [
+        2.1,
+        0.42,
+        2.1
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "label": "NAVIGATORE MONDI",
+      "action": {
+        "type": "menu",
+        "target": ""
+      },
+      "shape": "cylinder"
+    },
+    {
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "label": "MONDI",
+      "action": {
+        "type": "menu",
+        "target": ""
+      },
+      "shape": "sphere"
+    },
+    {
+      "position": [
+        -4.4,
+        0.4,
+        -1.7
+      ],
+      "size": [
+        2.3,
+        0.8,
+        1.1
+      ],
+      "color": "#1b364d"
+    },
+    {
+      "position": [
+        -4.4,
+        1.45,
+        -2.15
+      ],
+      "size": [
+        1.9,
+        1.05,
+        0.14
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "label": "OPZIONI",
+      "action": {
+        "type": "options",
+        "target": ""
+      }
+    },
+    {
+      "position": [
+        4.4,
+        0.42,
+        -1.7
+      ],
+      "size": [
+        2.3,
+        0.84,
+        1.1
+      ],
+      "color": "#1b364d"
+    },
+    {
+      "position": [
+        4.4,
+        1.45,
+        -2.15
+      ],
+      "size": [
+        1.9,
+        1.05,
+        0.14
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "label": "TERMINALE PERSONALE",
+      "action": {
+        "type": "personal",
+        "target": ""
+      }
+    },
+    {
+      "position": [
+        -4.5,
+        0.3,
+        3.6
+      ],
+      "size": [
+        2.6,
+        0.6,
+        1
+      ],
+      "color": "#34606d"
+    },
+    {
+      "position": [
+        -4.5,
+        0.8,
+        4.05
+      ],
+      "size": [
+        2.6,
+        1,
+        0.25
+      ],
+      "color": "#34606d"
+    },
+    {
+      "position": [
+        4.5,
+        0.42,
+        3.6
+      ],
+      "size": [
+        2,
+        0.84,
+        1
+      ],
+      "color": "#1b364d"
+    },
+    {
+      "position": [
+        0,
+        0.4,
+        -10.4
+      ],
+      "size": [
+        3,
+        0.8,
+        1.1
+      ],
+      "color": "#1b364d"
+    },
+    {
+      "position": [
+        0,
+        1.55,
+        -10.8
+      ],
+      "size": [
+        2.6,
+        1.2,
+        0.18
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "label": "TORNA AL NEXUS",
+      "action": {
+        "type": "world",
+        "target": "hub"
+      }
+    },
+    {
+      "position": [
+        -5.6,
+        0.8,
+        -9.6
+      ],
+      "size": [
+        1.2,
+        1.6,
+        0.85
+      ],
+      "color": "#34606d"
+    },
+    {
+      "position": [
+        -5.6,
+        0.6,
+        -9.05
+      ],
+      "size": [
+        1.1,
+        0.08,
+        0.12
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -5.6,
+        1.2,
+        -9.05
+      ],
+      "size": [
+        1.1,
+        0.08,
+        0.12
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -5.6,
+        1.75,
+        -9.05
+      ],
+      "size": [
+        1.1,
+        0.08,
+        0.12
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        5.6,
+        0.8,
+        -9.6
+      ],
+      "size": [
+        1.2,
+        1.6,
+        0.85
+      ],
+      "color": "#34606d"
+    },
+    {
+      "position": [
+        5.6,
+        0.6,
+        -9.05
+      ],
+      "size": [
+        1.1,
+        0.08,
+        0.12
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        5.6,
+        1.2,
+        -9.05
+      ],
+      "size": [
+        1.1,
+        0.08,
+        0.12
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        5.6,
+        1.75,
+        -9.05
+      ],
+      "size": [
+        1.1,
+        0.08,
+        0.12
+      ],
+      "color": "#47f5ef",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -5.7,
+        0.75,
+        1.1
+      ],
+      "size": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "color": "#47f5ef",
+      "shape": "cylinder"
+    },
+    {
+      "position": [
+        5.7,
+        0.75,
+        1.1
+      ],
+      "size": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "color": "#47f5ef",
+      "shape": "cylinder"
+    }
+  ]
+}
