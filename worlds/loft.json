@@ -2624,7 +2624,8 @@
    "label": "MONDI",
    "show_label": false,
    "glow": false,
-   "tower": true
+   "tower": true,
+   "original_button": "104"
   },
   {
    "position": [
@@ -2645,7 +2646,8 @@
    "label": "APPLICAZIONI",
    "show_label": false,
    "glow": false,
-   "tower": true
+   "tower": true,
+   "original_button": "71"
   },
   {
    "position": [
@@ -2666,7 +2668,8 @@
    "label": "BROWSER",
    "show_label": false,
    "glow": false,
-   "tower": true
+   "tower": true,
+   "original_button": "75"
   },
   {
    "position": [
@@ -2687,7 +2690,8 @@
    "label": "MEDIA",
    "show_label": false,
    "glow": false,
-   "tower": true
+   "tower": true,
+   "original_button": "96"
   },
   {
    "position": [
@@ -2708,7 +2712,8 @@
    "label": "OPZIONI",
    "show_label": false,
    "glow": false,
-   "tower": true
+   "tower": true,
+   "original_button": "97"
   },
   {
    "position": [

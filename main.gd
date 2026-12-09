@@ -29,6 +29,10 @@ var tower: Node3D
 var tower_visible := true
 var tower_tween: Tween
 var world_environment: Environment
+var import_dialog: FileDialog
+var import_mode := ""
+var imported_textures: Dictionary = {}
+var status_text := ""
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -165,6 +169,12 @@ func create_hud() -> void:
 	menu_body = VBoxContainer.new()
 	margin.add_child(menu_body)
 	menu.hide()
+	import_dialog = FileDialog.new()
+	import_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	import_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	import_dialog.use_native_dialog = true
+	add_child(import_dialog)
+	import_dialog.file_selected.connect(import_selected)
 
 func view_button(root: Control, label: String, left: float, right: float, bottom: float) -> Button:
 	var btn := Button.new()
@@ -206,6 +216,8 @@ func show_worlds() -> void:
 	menu_body.add_child(grid)
 	for id in world_names:
 		add_menu_button(grid, str(world_names[id]), choose_world.bind(str(id)))
+	if FileAccess.file_exists("user://loft_original.glb"):
+		add_menu_button(grid, "Loft originale (anteprima)", choose_world.bind("original_preview"))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func choose_world(id: String) -> void:
@@ -240,6 +252,7 @@ func show_options() -> void:
 	edit.custom_minimum_size.y = 48
 	menu_body.add_child(edit)
 	add_menu_button(menu_body, "Salva collegamento", save_url.bind(edit))
+	add_menu_button(menu_body, "Risorse originali / importazione", show_import_menu)
 	add_menu_button(menu_body, "Torna al mondo", menu.hide)
 
 func save_url(edit: LineEdit) -> void:
@@ -272,6 +285,9 @@ func vector3_of(values: Array) -> Vector3:
 func load_world(id: String) -> void:
 	if not id.is_valid_identifier():
 		return
+	if id == "original_preview":
+		load_original_preview()
+		return
 	var path := "user://worlds/" + id + ".json"
 	if not FileAccess.file_exists(path):
 		path = "res://worlds/" + id + ".json"
@@ -292,6 +308,8 @@ func load_world(id: String) -> void:
 	world = Node3D.new()
 	add_child(world)
 	current_world = id
+	player.collision_mask = 1
+	player.collision_layer = 1
 	tower = Node3D.new()
 	tower.name = "NavigatorTower"
 	world.add_child(tower)
@@ -376,6 +394,17 @@ func make_box(item: Dictionary) -> void:
 		body.add_child(mesh)
 	else:
 		mesh.free()
+	if item.has("original_button"):
+		var image_id := str(item["original_button"])
+		var button_tex := get_original_texture(image_id)
+		if button_tex != null:
+			var art := Sprite3D.new()
+			art.texture = button_tex
+			art.pixel_size = 0.001
+			art.scale = Vector3(dimensions.x / (float(button_tex.get_width()) * 0.001), dimensions.y / (float(button_tex.get_height()) * 0.001), 1.0)
+			art.position.z = dimensions.z / 2.0 + 0.006
+			art.shaded = false
+			body.add_child(art)
 	if item.get("solid", true):
 		var collision := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
@@ -470,6 +499,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_physical_key_pressed(KEY_A): axis.x -= 1.0
 	if Input.is_physical_key_pressed(KEY_D): axis.x += 1.0
 	axis = axis.limit_length()
+	if current_world == "original_preview":
+		player.velocity = camera.global_transform.basis * Vector3(axis.x, 0, axis.y) * speed
+		player.move_and_slide()
+		hint.text = "ANTEPRIMA: guarda in alto/basso e avanza per volare. MONDI per uscire."
+		return
 	var direction := player.transform.basis * Vector3(axis.x, 0, axis.y)
 	player.velocity.x = direction.x * speed
 	player.velocity.z = direction.z * speed
@@ -575,3 +609,134 @@ func open_shortcut(key: String, fallback: String) -> void:
 	notice.text = "Impossibile aprire " + target + ". Verifica che l'app sia installata."
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	menu_body.add_child(notice)
+
+func show_import_menu() -> void:
+	start_menu("RISORSE ORIGINALI DEL LOFT")
+	var explanation := Label.new()
+	explanation.text = "Importa lo ZIP recuperato per applicare le immagini originali ai pulsanti della torre. Se hai convertito il W3D in GLB, puoi anche esplorare la geometria in anteprima volante."
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(explanation)
+	var status := Label.new()
+	status.text = status_text
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(status)
+	add_menu_button(menu_body, "Importa ZIP texture", pick_original.bind("zip"))
+	add_menu_button(menu_body, "Importa scena GLB", pick_original.bind("glb"))
+	if FileAccess.file_exists("user://loft_original.glb"):
+		add_menu_button(menu_body, "Esplora GLB (anteprima)", choose_world.bind("original_preview"))
+	add_menu_button(menu_body, "Torna", show_options)
+
+func pick_original(kind: String) -> void:
+	import_mode = kind
+	import_dialog.filters = PackedStringArray(["*.zip; Archivio ZIP; application/zip"] if kind == "zip" else ["*.glb; Scena GLB; model/gltf-binary"])
+	import_dialog.popup_centered_ratio(0.85)
+
+func import_selected(path: String) -> void:
+	if import_mode == "zip":
+		var reader := ZIPReader.new()
+		if reader.open(path) != OK:
+			status_text = "Non riesco ad aprire lo ZIP. Seleziona un file locale scaricato."
+			show_import_menu()
+			return
+		var ids := ["104", "71", "75", "96", "97", "102", "103", "110", "111", "112", "107", "109"]
+		DirAccess.make_dir_recursive_absolute("user://original_textures")
+		var loaded := 0
+		for entry in reader.get_files():
+			var base := entry.get_file()
+			for id in ids:
+				if base == "642_XMED_jpeg" + id + ".jpg":
+					var bytes := reader.read_file(entry)
+					if bytes.size() > 0 and bytes.size() <= 1048576:
+						var img := Image.new()
+						if img.load_jpg_from_buffer(bytes) == OK:
+							img.save_jpg("user://original_textures/" + id + ".jpg", 0.95)
+							loaded += 1
+		reader.close()
+		imported_textures.clear()
+		status_text = str(loaded) + " immagini dei pulsanti originali importate. Riapri il Loft per vederle."
+		show_import_menu()
+	elif import_mode == "glb":
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f == null or f.get_length() > 157286400 or f.get_length() < 12:
+			status_text = "GLB non leggibile oppure superiore a 150 MB."
+			show_import_menu()
+			return
+		var bytes := f.get_buffer(f.get_length())
+		f.close()
+		var doc := GLTFDocument.new()
+		var state := GLTFState.new()
+		if doc.append_from_buffer(bytes, "", state) != OK:
+			status_text = "Il file non è un GLB valido."
+			show_import_menu()
+			return
+		var output := FileAccess.open("user://loft_original.glb", FileAccess.WRITE)
+		if output != null:
+			output.store_buffer(bytes)
+			output.close()
+			status_text = "Scena importata. Puoi aprirla in anteprima volante."
+		show_import_menu()
+
+func get_original_texture(id: String) -> Texture2D:
+	if imported_textures.has(id):
+		return imported_textures[id] as Texture2D
+	var path := "user://original_textures/" + id + ".jpg"
+	if not FileAccess.file_exists(path):
+		return null
+	var img := Image.load_from_file(path)
+	if img == null or img.is_empty():
+		return null
+	var tex := ImageTexture.create_from_image(img)
+	imported_textures[id] = tex
+	return tex
+
+func load_original_preview() -> void:
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file("user://loft_original.glb", state) != OK:
+		status_text = "Impossibile leggere la scena."
+		show_import_menu()
+		return
+	var model := doc.generate_scene(state)
+	if model == null or not model is Node3D:
+		if model != null:
+			model.free()
+		return
+	if tower_tween != null and tower_tween.is_valid():
+		tower_tween.kill()
+	if is_instance_valid(world):
+		remove_child(world)
+		world.queue_free()
+	world = Node3D.new()
+	add_child(world)
+	world.add_child(model)
+	var bounds := AABB()
+	var found := false
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh == null:
+			continue
+		var box: AABB = mesh_node.global_transform * mesh_node.get_aabb()
+		bounds = bounds.merge(box) if found else box
+		found = true
+	if not found:
+		world.remove_child(model)
+		model.queue_free()
+		load_world("loft")
+		return
+	var extent := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
+	var factor := 30.0 / maxf(extent, 0.001)
+	model.scale *= factor
+	model.position -= Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * factor
+	current_world = "original_preview"
+	tint_materials.clear()
+	selected = null
+	tower_button.hide()
+	world_environment.background_mode = Environment.BG_SKY
+	player.collision_layer = 0
+	player.collision_mask = 0
+	player.position = Vector3(0, 3.0, bounds.size.z * factor / 2.0 + 5.0)
+	player.rotation = Vector3.ZERO
+	camera.rotation = Vector3.ZERO
+	player.velocity = Vector3.ZERO
+	heading.text = "3DNA REBORN / LOFT GLB - ANTEPRIMA"
+	menu.hide()

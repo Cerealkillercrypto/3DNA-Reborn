@@ -5,3 +5,7 @@ Independent recreation of the Loft using the reference screenshots: a two-level 
 ## 0.3.1
 
 Loft exterior deck with lake and simplified mountains, decorative basketball hoop and a real doorway; the cylindrical navigator now slides into the floor and returns via the TORRE button. Reconstruction remains approximate. Basketball is decorative, not a minigame. Android app launching and tablet performance still require physical testing.
+
+## 0.4
+
+Local import of recovered tower button textures (ZIP) and user-supplied converted GLB scenes (free-flight preview, without original collisions or hotspots). No proprietary assets are distributed in this repository. Android file picker and preview need device testing.
