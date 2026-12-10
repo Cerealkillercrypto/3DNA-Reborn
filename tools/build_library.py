@@ -27,6 +27,7 @@ def cube(name,loc,dim,material,bevel=.012):
     if bevel:
         md=o.modifiers.new("Rounded edges","BEVEL");md.width=bevel;md.segments=2
         bpy.ops.object.modifier_apply(modifier=md.name)
+        if hasattr(o.data,"use_auto_smooth"): o.data.use_auto_smooth=True
         md=o.modifiers.new("Weighted normals","WEIGHTED_NORMAL");bpy.ops.object.modifier_apply(modifier=md.name)
     return o
 def shelf(x):

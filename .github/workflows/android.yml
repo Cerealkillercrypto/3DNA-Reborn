@@ -57,8 +57,9 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender xvfb xauth
+          sudo apt-get install -y --no-install-recommends blender python3-numpy xvfb xauth
           blender --version
+          blender --background --factory-startup --python-exit-code 1 --python-expr "import numpy; print('Blender NumPy:', numpy.__version__)"
       - name: Build library models with Blender
         run: |
           python3 tools/fetch_library_assets.py
