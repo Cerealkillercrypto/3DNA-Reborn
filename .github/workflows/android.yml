@@ -52,6 +52,8 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF
+      - name: Fetch optional CC0 photo textures
+        run: python3 tools/fetch_photo_textures.py
       - name: Import and smoke test
         run: |
           godot --headless --path . --editor --import

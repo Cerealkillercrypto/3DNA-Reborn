@@ -101,7 +101,7 @@ func _ready() -> void:
 	add_child(sun)
 	create_player()
 	create_hud()
-	load_world("loft")
+	load_world("colonna")
 
 func create_player() -> void:
 	player = CharacterBody3D.new()
@@ -373,7 +373,7 @@ func load_world(id: String) -> void:
 	current_world = id
 	flying = false
 	fly_button.text = "VOLO"
-	fly_button.visible = id == "loft"
+	fly_button.visible = id in ["loft", "colonna"]
 	shortcut_labels.clear()
 	flight_touch.clear()
 	lift_time = 0.0
@@ -394,19 +394,24 @@ func load_world(id: String) -> void:
 	tower.name = "NavigatorTower"
 	world.add_child(tower)
 	tower_visible = true
-	tower_button.visible = id == "loft"
-	world_environment.background_mode = Environment.BG_SKY if id == "loft" else Environment.BG_COLOR
+	tower_button.visible = id in ["loft", "colonna"]
+	world_environment.background_mode = Environment.BG_SKY if id in ["loft", "colonna"] else Environment.BG_COLOR
 	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
-	if id == "loft":
+	if id in ["loft", "colonna"]:
 		create_mountain_landscape()
 		create_water()
 		decorate_lighting()
 		create_nature()
-		create_hinterland()
+		if id == "colonna":
+			create_colonna_hill()
+			create_garden_water()
+			create_colonna_trees()
+		else:
+			create_hinterland()
+			create_sanctuary_lights()
 		create_rockscape()
-		create_sanctuary_lights()
 		create_stars()
 		create_rain()
 		climate_rng.randomize()
@@ -476,7 +481,7 @@ func make_box(item: Dictionary) -> void:
 	if item.has("texture"):
 		var tex_name := str(item["texture"])
 		if not textures.has(tex_name):
-			textures[tex_name] = load("res://materials/" + tex_name + ".svg")
+			textures[tex_name] = surface_texture(tex_name)
 		if textures[tex_name] is Texture2D:
 			mat.albedo_texture = textures[tex_name]
 			if tex_name in ["brick", "wood", "beam", "stone"]:
@@ -509,6 +514,15 @@ func make_box(item: Dictionary) -> void:
 	mesh.material_override = mat
 	if item.get("visible", true):
 		body.add_child(mesh)
+		if item.has("lamp"):
+			var lamp := OmniLight3D.new()
+			lamp.light_color = Color("#ffd5a1")
+			lamp.light_energy = float(item.get("lamp_energy", 1.0))
+			lamp.omni_range = float(item.get("lamp_range", 5.0))
+			body.add_child(lamp)
+			if item["lamp"] == "sanctuary": sanctuary_lights.append(lamp)
+			elif item["lamp"] == "outside": exterior_lights.append(lamp)
+			else: room_lights.append(lamp)
 		if item.get("orb", false):
 			orb = body
 			orb_base = body.position
@@ -583,7 +597,7 @@ func set_tower_collision(enabled: bool) -> void:
 				part.set_deferred("disabled", not enabled)
 
 func toggle_tower() -> void:
-	if current_world != "loft" or not is_instance_valid(tower):
+	if current_world not in ["loft", "colonna"] or not is_instance_valid(tower):
 		return
 	if tower_tween != null and tower_tween.is_valid():
 		tower_tween.kill()
@@ -697,7 +711,7 @@ func _physics_process(delta: float) -> void:
 			lift_time -= delta
 			vertical = maxf(vertical, 1.0)
 		player.velocity.y = clampf(vertical, -1.0, 1.0) * 3.8
-		if player.position.y > 85.0: player.velocity.y = minf(player.velocity.y, 0.0)
+		if player.position.y > 120.0: player.velocity.y = minf(player.velocity.y, 0.0)
 		if player.position.y < -1.0: player.velocity.y = maxf(player.velocity.y, 0.0)
 	else:
 		if not player.is_on_floor():
@@ -986,7 +1000,7 @@ func load_original_preview() -> void:
 	menu.hide()
 
 func toggle_flight() -> void:
-	if current_world != "loft":
+	if current_world not in ["loft", "colonna"]:
 		return
 	flying = not flying
 	fly_button.text = "ATTERRA" if flying else "VOLO"
@@ -1000,6 +1014,7 @@ func toggle_flight() -> void:
 func mountain_point(a: float, t: float) -> Vector3:
 	var r := lerpf(34.0, 142.0, t)
 	var ridge := 30.0 + 13.0 * sin(a * 3.0 + 0.7) + 8.0 * sin(a * 7.0 - 0.5) + 4.0 * cos(a * 13.0)
+	if current_world == "colonna": ridge = ridge * 1.48 + 14.0 * pow(absf(sin(a * 5.0 + 0.7)), 7.0)
 	var profile := pow(maxf(0.0, sin(t * PI)), 1.18)
 	var detail := (sin(a * 19.0 + t * 9.0) + cos(a * 11.0 - t * 21.0)) * 2.0 * profile
 	detail += 1.8 * sin(a * 39.0 + t * 36.0) * profile
@@ -1013,6 +1028,7 @@ func mountain_vertex(st: SurfaceTool, p: Vector3) -> void:
 	var shade := 0.82 + 0.18 * sin(p.x * 0.18 + p.z * 0.11) + 0.07 * cos(p.z * 0.9 - p.x * 0.5)
 	var strata := 0.5 + 0.5 * sin(p.x * 0.17 + p.z * 0.21 + p.y * 0.72)
 	var color := low.lerp(high, clampf(mix_value * 1.2 + strata * 0.16, 0.0, 1.0))
+	if current_world == "colonna": color = Color("#80945e").lerp(Color("#b4b1a7"), smoothstep(13.0, 42.0, p.y)).lerp(Color("#e7ebef"), smoothstep(42.0, 66.0, p.y + strata * 5.0))
 	st.set_color(color * Color(shade, shade, shade))
 	st.set_uv(Vector2(p.x, p.z) * 0.24)
 	st.add_vertex(p)
@@ -1037,7 +1053,10 @@ func create_mountain_landscape() -> void:
 	terrain.mesh = st.commit()
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
-	mat.albedo_texture = load("res://materials/meadow.svg") as Texture2D
+	mat.albedo_texture = surface_texture("meadow")
+	if current_world == "colonna":
+		mat.albedo_texture = surface_texture("rockface")
+		mat.uv1_scale = Vector3(0.7,0.7,0.7)
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.roughness = 1.0
 	terrain.material_override = mat
@@ -1094,7 +1113,7 @@ func refresh_poster(id: String) -> void:
 
 func show_posters() -> void:
 	start_menu("GALLERIA PERSONALE")
-	if current_world != "loft":
+	if current_world not in ["loft", "colonna"]:
 		add_menu_button(menu_body, "Vai al Loft", choose_world.bind("loft"))
 	else:
 		for id in poster_sprites:
@@ -1174,7 +1193,7 @@ func show_atmosphere() -> void:
 func set_atmosphere(mode: String) -> void:
 	prefs.set_value("loft", "atmosphere", mode)
 	prefs.save("user://reborn.cfg")
-	if current_world == "loft":
+	if current_world in ["loft", "colonna"]:
 		time_mode = mode
 		auto_day = false
 		prefs.set_value("loft", "auto_day", false)
@@ -1335,12 +1354,20 @@ func _process(delta: float) -> void:
 		orb.position = orb_base + Vector3(0, sin(scene_clock * 1.8) * 0.12, 0)
 	if water_material != null:
 		water_material.set_shader_parameter("phase", scene_clock)
-	if current_world == "loft":
+	if current_world in ["loft", "colonna"]:
 		update_climate(delta)
 		update_sanctuary_lights()
 
 func show_exterior() -> void:
-	start_menu("MONDO ESTERNO / LOFT")
+	start_menu("MONDO ESTERNO")
+	if current_world == "colonna":
+		add_menu_button(menu_body, "Giardino", visit_point.bind(Vector3(0,0.12,12), PI, false))
+		add_menu_button(menu_body, "Ponte", visit_point.bind(Vector3(-12,0.25,12), PI/2, false))
+		add_menu_button(menu_body, "Terrazza", visit_point.bind(Vector3(-4,3.32,8.5), PI, false))
+		add_menu_button(menu_body, "Sorvola le montagne", visit_point.bind(Vector3(0,65,85), PI, true))
+		add_menu_button(menu_body, "Rientra nella villa", visit_point.bind(Vector3(0,0.12,5.6), 0.0, false))
+		add_menu_button(menu_body, "Torna", show_kiosk)
+		return
 	add_menu_button(menu_body, "Terrazza panoramica", visit_point.bind(Vector3(3.1, 3.25, 9.3), PI, false))
 	add_menu_button(menu_body, "Lato lago", visit_point.bind(Vector3(0, 0.15, 15.0), PI, false))
 	add_menu_button(menu_body, "Sorvola le colline", visit_point.bind(Vector3(0, 32, 85), PI, true))
@@ -1411,6 +1438,7 @@ func create_nature() -> void:
 	for i in range(300):
 		var a := rng.randf_range(0.0, TAU)
 		var t := rng.randf_range(0.08, 0.82)
+		if current_world == "colonna": t = rng.randf_range(0.045, 0.32)
 		var p := mountain_point(a, t)
 		var s := rng.randf_range(0.65, 1.55)
 		trunks.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), p + Vector3(0, 0.8*s, 0)))
@@ -1459,7 +1487,7 @@ func set_weather(value: String) -> void:
 	prefs.set_value("loft", "weather", weather)
 	prefs.set_value("loft", "auto_weather", false)
 	prefs.save("user://reborn.cfg")
-	if current_world == "loft": apply_climate(true)
+	if current_world in ["loft", "colonna"]: apply_climate(true)
 	menu.hide()
 
 func update_climate(delta: float) -> void:
@@ -1481,6 +1509,8 @@ func update_climate(delta: float) -> void:
 	if changed: apply_climate(true)
 	if is_instance_valid(rain):
 		var inside := (absf(player.position.x) < 8.0 and player.position.z > -11.5 and player.position.z < 7.5 and player.position.y < 6.6) or (absf(player.position.x-162.0) < 5.0 and absf(player.position.z+32.0) < 7.0 and player.position.y < 13.0) or (player.position.x > 145.0 and player.position.y < 5.9)
+		if current_world == "colonna":
+			inside = (absf(player.position.x) < 8.0 and player.position.z > -9.0 and player.position.z < 7.0 and player.position.y < 6.4) or (player.position.x > 145.0 and player.position.y < 16.0) or (absf(player.position.x-162.0)<6.0 and absf(player.position.z+32.0)<6.5 and player.position.y < 30.0)
 		rain.position = player.position + Vector3(0, 7.0, 0)
 		rain.emitting = not inside and weather in ["rain", "storm"]
 
@@ -1651,7 +1681,7 @@ func create_rockscape() -> void:
 	rock_mesh.radial_segments = 7
 	rock_mesh.rings = 4
 	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = load("res://materials/rockface.svg") as Texture2D
+	mat.albedo_texture = surface_texture("rockface")
 	mat.albedo_color = Color("#d0c9b3")
 	mat.roughness = 1.0
 	mat.uv1_triplanar = true
@@ -1727,4 +1757,119 @@ func update_sanctuary_lights() -> void:
 	var near := player.position.x > 139.0
 	for lamp in sanctuary_lights:
 		if is_instance_valid(lamp):
-			lamp.visible = near and lamp.position.distance_squared_to(player.position) < 400.0
+			lamp.visible = near and lamp.global_position.distance_squared_to(player.global_position) < 150.0
+
+func surface_texture(key: String) -> Texture2D:
+	var photo := "res://materials/photo/" + key + ".jpg"
+	if ResourceLoader.exists(photo):
+		return load(photo) as Texture2D
+	var fallback := "res://materials/" + key + ".svg"
+	if ResourceLoader.exists(fallback):
+		return load(fallback) as Texture2D
+	return null
+
+func create_colonna_hill() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ix in range(32):
+		for iz in range(36):
+			var x := 130.0 + ix * 2.0
+			var z := -68.0 + iz * 2.0
+			# Foundation opening avoids terrain inside the house and stair shaft.
+			if x >= 156.0 and x < 168.0 and z >= -38.0 and z < -26.0:
+				continue
+			var p := Vector3(x,colonna_hill_height(x,z),z)
+			var q := Vector3(x+2,colonna_hill_height(x+2,z),z)
+			var r := Vector3(x,colonna_hill_height(x,z+2),z+2)
+			var s := Vector3(x+2,colonna_hill_height(x+2,z+2),z+2)
+			for vertex in [p,q,r,r,q,s]:
+				st.set_color(Color("#a5ae83"))
+				st.set_uv(Vector2(vertex.x,vertex.z)*0.20)
+				st.add_vertex(vertex)
+	st.generate_normals()
+	var land := MeshInstance3D.new()
+	land.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = surface_texture("meadow")
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	land.material_override = mat
+	world.add_child(land)
+	land.create_trimesh_collision()
+	for shape_node in land.find_children("*","CollisionShape3D",true,false):
+		if shape_node.shape is ConcavePolygonShape3D: shape_node.shape.backface_collision = true
+
+func colonna_hill_height(x: float,z: float) -> float:
+	var d := maxf(absf(x-162.0)/24.0,absf(z+38.0)/27.0)
+	return lerpf(16.0,-2.3,smoothstep(0.58,1.0,d))
+
+func create_garden_water() -> void:
+	if water_material == null: return
+	var river := MeshInstance3D.new()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(52):
+		var z := -26.0 + i
+		var zz := z+1.0
+		var x := -16.0 + 1.2*sin(z*0.15)
+		var xx := -16.0 + 1.2*sin(zz*0.15)
+		for p in [Vector3(x-2,-0.75,z),Vector3(x+2,-0.75,z),Vector3(xx-2,-0.75,zz),Vector3(xx-2,-0.75,zz),Vector3(x+2,-0.75,z),Vector3(xx+2,-0.75,zz)]:
+			st.add_vertex(p)
+	st.generate_normals()
+	river.mesh = st.commit()
+	river.material_override = water_material
+	river.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(river)
+	var pond := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(6.5,5.0)
+	pond.mesh = plane
+	pond.position = Vector3(-16,-0.75,-23)
+	pond.material_override = water_material
+	world.add_child(pond)
+
+func create_colonna_trees() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1226
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.10
+	trunk_mesh.bottom_radius = 0.24
+	trunk_mesh.height = 3.0
+	trunk_mesh.radial_segments = 8
+	var bark := StandardMaterial3D.new()
+	bark.albedo_color = Color("#66503a")
+	trunk_mesh.material = bark
+	var leaves := SphereMesh.new()
+	leaves.radius = 1.0
+	leaves.height = 2.0
+	leaves.radial_segments = 9
+	leaves.rings = 5
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("#52713a")
+	mat.roughness = 1.0
+	leaves.material = mat
+	var trunks := MultiMesh.new()
+	trunks.transform_format = MultiMesh.TRANSFORM_3D
+	trunks.mesh = trunk_mesh
+	trunks.instance_count = 60
+	var crowns := MultiMesh.new()
+	crowns.transform_format = MultiMesh.TRANSFORM_3D
+	crowns.mesh = leaves
+	crowns.instance_count = 180
+	for i in range(60):
+		var a := rng.randf_range(0.0,TAU)
+		var p := Vector3(cos(a)*26.5,0.0,sin(a)*26.5)
+		if i >= 24:
+			var r := rng.randf_range(10.5,19.5)
+			p = Vector3(162.0+cos(a)*r,0.0,-32.0+sin(a)*r)
+			p.y = colonna_hill_height(p.x,p.z)
+		var size := rng.randf_range(0.75,1.45)
+		trunks.set_instance_transform(i,Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*size),p+Vector3(0,1.5*size,0)))
+		for j in range(3):
+			var shift := Vector3(cos(a+j*2.1)*0.75,2.7+j*0.65,sin(a+j*2.1)*0.75)*size
+			crowns.set_instance_transform(i*3+j,Transform3D(Basis.IDENTITY.scaled(Vector3(1.7,1.25,1.55)*size),p+shift))
+	for mm in [trunks,crowns]:
+		var group := MultiMeshInstance3D.new()
+		group.multimesh = mm
+		group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		world.add_child(group)
