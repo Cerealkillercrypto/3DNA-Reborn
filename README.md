@@ -25,3 +25,7 @@ Three console alcoves with editable glass tiles and physical shortcut props; exp
 ## 0.8 Living Worlds
 
 Real wall openings and transparent panoramic glazing; revised stair clearance and mezzanine rail; wide wrap-around deck, furnished upper terrace, animated water and navigator orb, textured collidable mountain terrain with instanced trees, stronger day/night contrast, exterior destinations and ChatGPT launcher. Android app launching changed to try package manager then explicit launcher intent; voice launch is not integrated. Photo issue not yet resolved, hermitage and licensed external landscape assets deferred. Device verification required.
+
+## 0.9 Beyond the Valley
+
+Godot 4.6.1 (SAF file access); native photo selection with local storage and Android launcher on UI thread. Independent automatic day/night and randomized weather with 8-second sky/light/fog transitions, clear/cloudy/fog/rain/storm presets and lightweight outdoor rain, three graphics quality profiles, irregular instanced forest canopy, expanded terrain, an explorable stone hermitage beyond the basin, new original stone/slate textures and console details. Hermitage has a simple interior; crypt and path across the lake remain future work. Style B is an artistic direction, not a fully achieved rendering. No external proprietary assets. Android device tests and persistent signing remain outstanding.

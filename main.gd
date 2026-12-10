@@ -54,6 +54,17 @@ var orb_base := Vector3.ZERO
 var scene_clock := 0.0
 var water_material: ShaderMaterial
 var exterior_lights: Array[OmniLight3D] = []
+var weather := "clear"
+var time_mode := "day"
+var auto_weather := true
+var auto_day := true
+var weather_left := 0.0
+var day_left := 0.0
+var climate_rng := RandomNumberGenerator.new()
+var climate_tween: Tween
+var rain: CPUParticles3D
+var nature_groups: Array[MultiMeshInstance3D] = []
+var graphics_quality := "balanced"
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -299,6 +310,8 @@ func show_options() -> void:
 	add_menu_button(menu_body, "Salva collegamento", save_url.bind(edit))
 	add_menu_button(menu_body, "Poster e fotografie", show_posters)
 	add_menu_button(menu_body, "Atmosfera e cielo", show_atmosphere)
+	add_menu_button(menu_body, "Meteo e mondo vivo", show_climate)
+	add_menu_button(menu_body, "Qualità grafica", show_quality)
 	add_menu_button(menu_body, "Stili del Loft", show_styles)
 	add_menu_button(menu_body, "Modifica oggetti: " + ("ON" if object_edit else "OFF"), toggle_edit)
 	add_menu_button(menu_body, "Risorse originali / importazione", show_import_menu)
@@ -367,6 +380,10 @@ func load_world(id: String) -> void:
 	poster_sprites.clear()
 	room_lights.clear()
 	exterior_lights.clear()
+	nature_groups.clear()
+	rain = null
+	if climate_tween != null and climate_tween.is_valid(): climate_tween.kill()
+	world_environment.fog_enabled = false
 	orb = null
 	water_material = null
 	player.collision_mask = 1
@@ -385,9 +402,19 @@ func load_world(id: String) -> void:
 		create_water()
 		decorate_lighting()
 		create_nature()
+		create_hinterland()
 		create_stars()
+		create_rain()
+		climate_rng.randomize()
 		apply_style(str(prefs.get_value("loft", "style", "classic")))
-		apply_atmosphere(str(prefs.get_value("loft", "atmosphere", "day")))
+		time_mode = str(prefs.get_value("loft", "atmosphere", "day"))
+		weather = str(prefs.get_value("loft", "weather", "clear"))
+		auto_weather = bool(prefs.get_value("loft", "auto_weather", true))
+		auto_day = bool(prefs.get_value("loft", "auto_day", true))
+		weather_left = climate_rng.randf_range(180.0, 360.0)
+		day_left = climate_rng.randf_range(150.0, 300.0)
+		apply_climate(false)
+		apply_quality(str(prefs.get_value("loft", "quality", "balanced")))
 	else:
 		sun_light.light_energy = 0.75
 		world_environment.ambient_light_energy = 0.8
@@ -674,7 +701,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			player.velocity.y = 0
 	player.move_and_slide()
-	if player.position.y < -6.0 or absf(player.position.x) > 195.0 or absf(player.position.z) > 195.0:
+	if player.position.y < -6.0 or absf(player.position.x) > 210.0 or absf(player.position.z) > 210.0:
 		player.position = Vector3(0, 0.2, 5.6)
 		player.velocity = Vector3.ZERO
 	var origin := camera.global_position
@@ -710,6 +737,8 @@ func interact() -> void:
 			show_exterior()
 		"elara":
 			show_elara()
+		"climate":
+			show_climate()
 		"edit_slot":
 			var key := str(action.get("key", ""))
 			edit_shortcut(key.get_slice("_", 0), key, str(action.get("name", "Collegamento")), str(action.get("target", "")))
@@ -786,28 +815,34 @@ func open_shortcut(key: String, fallback: String) -> void:
 		if OS.shell_open(target) == OK:
 			menu.hide()
 		return
-	if OS.get_name() == "Android" and Engine.has_singleton("AndroidRuntime") and Engine.has_singleton("JavaClassWrapper"):
+	if OS.get_name() == "Android" and Engine.has_singleton("AndroidRuntime") and Engine.has_singleton("JavaClassWrapper") and not target.is_empty():
 		var runtime = Engine.get_singleton("AndroidRuntime")
-		var wrapper = Engine.get_singleton("JavaClassWrapper")
-		var intent_class = wrapper.wrap("android.content.Intent")
 		var activity = runtime.getActivity()
-		var launch_intent = activity.getPackageManager().getLaunchIntentForPackage(target)
-		if launch_intent == null:
-			launch_intent = intent_class.Intent()
-			launch_intent.setAction("android.intent.action.MAIN")
-			launch_intent.addCategory("android.intent.category.LAUNCHER")
-			launch_intent.setPackage(target)
-		activity.startActivity(launch_intent)
-		if wrapper.get_exception() == null:
-			menu.hide()
-			return
-	if not menu.visible:
-		start_menu("COLLEGAMENTO NON DISPONIBILE")
-		add_menu_button(menu_body, "Chiudi", menu.hide)
+		var task := func():
+			var wrapper = Engine.get_singleton("JavaClassWrapper")
+			var intent_class = wrapper.wrap("android.content.Intent")
+			var launch_intent = activity.getPackageManager().getLaunchIntentForPackage(target)
+			if launch_intent == null:
+				launch_intent = intent_class.Intent()
+				launch_intent.setAction("android.intent.action.MAIN")
+				launch_intent.addCategory("android.intent.category.LAUNCHER")
+				launch_intent.setPackage(target)
+			activity.startActivity(launch_intent)
+			launch_finished.call_deferred(target, wrapper.get_exception() == null)
+		activity.runOnUiThread(runtime.createRunnableFromGodotCallable(task))
+		return
+	launch_finished(target, false)
+
+func launch_finished(target: String, success: bool) -> void:
+	if success:
+		menu.hide()
+		return
+	start_menu("COLLEGAMENTO NON DISPONIBILE")
 	var notice := Label.new()
-	notice.text = "Impossibile aprire " + target + ". Verifica che l'app sia installata e che il pacchetto sia corretto."
+	notice.text = "Non riesco ad aprire " + target + ". Controlla che l'app sia installata oppure usa un indirizzo web."
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	menu_body.add_child(notice)
+	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func show_import_menu() -> void:
 	start_menu("RISORSE ORIGINALI DEL LOFT")
@@ -961,14 +996,15 @@ func mountain_point(a: float, t: float) -> Vector3:
 	var r := lerpf(34.0, 142.0, t)
 	var ridge := 23.0 + 9.0 * sin(a * 3.0 + 0.7) + 5.5 * sin(a * 7.0 - 0.5) + 2.0 * cos(a * 13.0)
 	var profile := pow(maxf(0.0, sin(t * PI)), 1.55)
-	var detail := (sin(a * 19.0 + t * 9.0) + cos(a * 11.0 - t * 21.0)) * 1.2 * profile
+	var detail := (sin(a * 19.0 + t * 9.0) + cos(a * 11.0 - t * 21.0)) * 2.0 * profile
+	detail += 0.65 * sin(a * 39.0 + t * 36.0) * profile
 	return Vector3(cos(a) * r, -2.35 + ridge * profile + detail, sin(a) * r)
 
 func mountain_vertex(st: SurfaceTool, p: Vector3) -> void:
 	var mix_value := clampf((p.y + 2.0) / 28.0, 0.0, 1.0)
 	var low := Color("#779358")
 	var high := Color("#b0a89a")
-	var shade := 0.90 + 0.10 * sin(p.x * 0.18 + p.z * 0.11)
+	var shade := 0.82 + 0.18 * sin(p.x * 0.18 + p.z * 0.11) + 0.07 * cos(p.z * 0.9 - p.x * 0.5)
 	st.set_color(low.lerp(high, mix_value) * Color(shade, shade, shade))
 	st.set_uv(Vector2(p.x, p.z) * 0.24)
 	st.add_vertex(p)
@@ -999,6 +1035,8 @@ func create_mountain_landscape() -> void:
 	terrain.material_override = mat
 	world.add_child(terrain)
 	terrain.create_trimesh_collision()
+	for shape_node in terrain.find_children("*", "CollisionShape3D", true, false):
+		if shape_node.shape is ConcavePolygonShape3D: shape_node.shape.backface_collision = true
 
 func classic_theme() -> Theme:
 	var th := Theme.new()
@@ -1072,7 +1110,11 @@ func show_poster(id: String) -> void:
 
 func pick_poster() -> void:
 	import_mode = "poster"
-	import_dialog.filters = PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini;image/*"])
+	var filters := PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini;image/png,image/jpeg,image/webp"])
+	if OS.get_name() == "Android" and DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
+		var err := DisplayServer.file_dialog_show("Scegli una foto", OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), "", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, filters, photo_picker_result)
+		if err == OK: return
+	import_dialog.filters = filters
 	import_dialog.popup_centered_ratio(0.85)
 
 func import_poster(path: String) -> void:
@@ -1123,7 +1165,11 @@ func set_atmosphere(mode: String) -> void:
 	prefs.set_value("loft", "atmosphere", mode)
 	prefs.save("user://reborn.cfg")
 	if current_world == "loft":
-		apply_atmosphere(mode)
+		time_mode = mode
+		auto_day = false
+		prefs.set_value("loft", "auto_day", false)
+		prefs.save("user://reborn.cfg")
+		apply_climate(true)
 	menu.hide()
 
 func apply_atmosphere(mode: String) -> void:
@@ -1188,6 +1234,8 @@ func show_kiosk() -> void:
 	add_menu_button(menu_body, "Mondi", show_worlds)
 	add_menu_button(menu_body, "Cieli e atmosfera", show_atmosphere)
 	add_menu_button(menu_body, "Mondo esterno", show_exterior)
+	add_menu_button(menu_body, "Meteo e mondo vivo", show_climate)
+	add_menu_button(menu_body, "Qualità grafica", show_quality)
 	add_menu_button(menu_body, "Elara", show_elara)
 	add_menu_button(menu_body, "Browser", show_panel.bind("browser"))
 	add_menu_button(menu_body, "Stili appartamento", show_styles)
@@ -1234,19 +1282,6 @@ func read_photo(path: String) -> Image:
 		if length > 0 and length <= 52428800:
 			bytes = f.get_buffer(length)
 		f.close()
-	if bytes.is_empty() and path.begins_with("content://") and OS.get_name() == "Android" and Engine.has_singleton("JavaClassWrapper") and Engine.has_singleton("AndroidRuntime"):
-		var java = Engine.get_singleton("JavaClassWrapper")
-		var activity = Engine.get_singleton("AndroidRuntime").getActivity()
-		var uri = java.wrap("android.net.Uri").parse(path)
-		var stream = activity.getContentResolver().openInputStream(uri)
-		if stream != null:
-			var output = java.wrap("java.io.ByteArrayOutputStream").ByteArrayOutputStream()
-			stream.transferTo(output)
-			stream.close()
-			var raw = output.toByteArray()
-			if raw is PackedByteArray and raw.size() <= 52428800:
-				bytes = raw
-			output.close()
 	var image := Image.new()
 	if not bytes.is_empty():
 		if image.load_jpg_from_buffer(bytes) == OK: return image
@@ -1290,6 +1325,8 @@ func _process(delta: float) -> void:
 		orb.position = orb_base + Vector3(0, sin(scene_clock * 1.8) * 0.12, 0)
 	if water_material != null:
 		water_material.set_shader_parameter("phase", scene_clock)
+	if current_world == "loft":
+		update_climate(delta)
 
 func show_exterior() -> void:
 	start_menu("MONDO ESTERNO / LOFT")
@@ -1326,7 +1363,7 @@ func create_water() -> void:
 	water.mesh = plane
 	water.position = Vector3(0, -2.35, 0)
 	var shader := Shader.new()
-	shader.code = "shader_type spatial; render_mode cull_disabled; uniform float phase; varying vec2 world_xz; void vertex(){world_xz=VERTEX.xz;} void fragment(){float wave=sin(world_xz.x*1.1+world_xz.y*0.4+phase*0.65)*sin(world_xz.y*1.5-phase*0.45); float ripple=sin(world_xz.x*3.1+world_xz.y*1.8+phase*0.8); ALBEDO=mix(vec3(0.10,0.27,0.34),vec3(0.29,0.48,0.52),0.50+wave*0.18+ripple*0.06); ROUGHNESS=0.36; SPECULAR=0.45;}"
+	shader.code = "shader_type spatial; render_mode cull_disabled; uniform float phase; uniform float roughness_amount=0.36; varying vec2 world_xz; void vertex(){world_xz=VERTEX.xz;} void fragment(){float wave=sin(world_xz.x*1.1+world_xz.y*0.4+phase*0.65)*sin(world_xz.y*1.5-phase*0.45); float ripple=sin(world_xz.x*3.1+world_xz.y*1.8+phase*0.8); ALBEDO=mix(vec3(0.10,0.27,0.34),vec3(0.29,0.48,0.52),0.50+wave*0.18+ripple*0.06); ROUGHNESS=roughness_amount; SPECULAR=0.45;}"
 	water_material = ShaderMaterial.new()
 	water_material.shader = shader
 	water.material_override = water_material
@@ -1346,31 +1383,29 @@ func create_nature() -> void:
 	var bark := StandardMaterial3D.new()
 	bark.albedo_color = Color("#68543b")
 	trunk_mesh.material = bark
-	var crown_mesh := CylinderMesh.new()
-	crown_mesh.top_radius = 0.02
-	crown_mesh.bottom_radius = 1.15
-	crown_mesh.height = 3.4
-	crown_mesh.radial_segments = 8
+	var crown_mesh := create_foliage_mesh()
 	var foliage := StandardMaterial3D.new()
 	foliage.albedo_color = Color("#426b39")
 	foliage.roughness = 1.0
-	crown_mesh.material = foliage
-	for pair in [[trunks, trunk_mesh, 120], [crowns, crown_mesh, 360]]:
+	foliage.cull_mode = BaseMaterial3D.CULL_DISABLED
+	crown_mesh.surface_set_material(0, foliage)
+	for pair in [[trunks, trunk_mesh, 300], [crowns, crown_mesh, 900]]:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = pair[1]
 		mm.instance_count = pair[2]
 		pair[0].multimesh = mm
 		world.add_child(pair[0])
-	for i in range(120):
+		nature_groups.append(pair[0])
+	for i in range(300):
 		var a := rng.randf_range(0.0, TAU)
-		var t := rng.randf_range(0.22, 0.85)
+		var t := rng.randf_range(0.08, 0.82)
 		var p := mountain_point(a, t)
-		var s := rng.randf_range(0.55, 1.3)
+		var s := rng.randf_range(0.65, 1.55)
 		trunks.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), p + Vector3(0, 0.8*s, 0)))
 		for j in range(3):
 			var k := s * (1.0 - 0.19 * j)
-			crowns.multimesh.set_instance_transform(i*3+j, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*k), p + Vector3(0, (1.9+j*0.8)*s, 0)))
+			crowns.multimesh.set_instance_transform(i*3+j, Transform3D(Basis(Vector3.UP, a+j*0.7).scaled(Vector3.ONE*k), p + Vector3(0, (1.9+j*0.8)*s, 0)))
 	for p in [Vector3(-11, 1.5, 6), Vector3(11, 1.5, 6), Vector3(-11, 1.5, -12), Vector3(11, 1.5, -12), Vector3(2, 4.8, 9)]:
 		var lamp := OmniLight3D.new()
 		lamp.position = p
@@ -1378,3 +1413,217 @@ func create_nature() -> void:
 		lamp.omni_range = 5.5
 		world.add_child(lamp)
 		exterior_lights.append(lamp)
+
+func photo_picker_result(ok: bool, paths: PackedStringArray, _filter: int) -> void:
+	if ok and not paths.is_empty():
+		import_poster.call_deferred(paths[0])
+
+func show_climate() -> void:
+	start_menu("MONDO VIVO / METEO")
+	var status := Label.new()
+	status.text = "Cielo: " + time_mode + " / Meteo: " + weather
+	menu_body.add_child(status)
+	add_menu_button(menu_body, "Ciclo giorno/notte: " + ("AUTO" if auto_day else "MANUALE"), toggle_auto.bind("day"))
+	add_menu_button(menu_body, "Meteo casuale: " + ("AUTO" if auto_weather else "MANUALE"), toggle_auto.bind("weather"))
+	for item in [["Sereno", "clear"], ["Nuvoloso", "cloudy"], ["Nebbia", "fog"], ["Pioggia", "rain"], ["Temporale", "storm"]]:
+		add_menu_button(menu_body, item[0], set_weather.bind(item[1]))
+	add_menu_button(menu_body, "Ora del giorno / cieli", show_atmosphere)
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func toggle_auto(kind: String) -> void:
+	if kind == "day":
+		auto_day = not auto_day
+		day_left = climate_rng.randf_range(120.0, 240.0)
+	else:
+		auto_weather = not auto_weather
+		weather_left = climate_rng.randf_range(120.0, 240.0)
+	prefs.set_value("loft", "auto_day", auto_day)
+	prefs.set_value("loft", "auto_weather", auto_weather)
+	prefs.save("user://reborn.cfg")
+	show_climate()
+
+func set_weather(value: String) -> void:
+	weather = value
+	auto_weather = false
+	prefs.set_value("loft", "weather", weather)
+	prefs.set_value("loft", "auto_weather", false)
+	prefs.save("user://reborn.cfg")
+	if current_world == "loft": apply_climate(true)
+	menu.hide()
+
+func update_climate(delta: float) -> void:
+	var changed := false
+	if auto_day:
+		day_left -= delta
+		if day_left <= 0.0:
+			var cycle := ["dawn", "day", "dusk", "night"]
+			time_mode = cycle[(cycle.find(time_mode) + 1) % cycle.size()]
+			day_left = climate_rng.randf_range(150.0, 300.0)
+			changed = true
+	if auto_weather:
+		weather_left -= delta
+		if weather_left <= 0.0:
+			var choices := ["clear", "clear", "cloudy", "cloudy", "fog", "rain", "rain", "storm"]
+			weather = choices[climate_rng.randi_range(0, choices.size()-1)]
+			weather_left = climate_rng.randf_range(180.0, 360.0)
+			changed = true
+	if changed: apply_climate(true)
+	if is_instance_valid(rain):
+		var inside := absf(player.position.x) < 8.0 and player.position.z > -11.5 and player.position.z < 7.5 and player.position.y < 6.6
+		rain.position = player.position + Vector3(0, 7.0, 0)
+		rain.emitting = not inside and weather in ["rain", "storm"]
+
+func apply_climate(animated: bool) -> void:
+	if climate_tween != null and climate_tween.is_valid(): climate_tween.kill()
+	var sky := world_environment.sky.sky_material as ProceduralSkyMaterial
+	var start_top := sky.sky_top_color
+	var start_horizon := sky.sky_horizon_color
+	var start_ambient := world_environment.ambient_light_energy
+	var start_sun := sun_light.light_energy
+	var start_color := sun_light.light_color
+	var start_fog := world_environment.fog_density
+	apply_atmosphere(time_mode)
+	var dark := time_mode in ["night", "violet"]
+	var density := 0.0025
+	var cloud := 0.0
+	match weather:
+		"cloudy":
+			density = 0.006
+			cloud = 0.48
+		"fog":
+			density = 0.026
+			cloud = 0.35
+		"rain":
+			density = 0.011
+			cloud = 0.72
+		"storm":
+			density = 0.017
+			cloud = 0.9
+	var grey := Color("#212e44") if dark else Color("#a7b2b8")
+	sky.sky_top_color = sky.sky_top_color.lerp(grey, cloud)
+	sky.sky_horizon_color = sky.sky_horizon_color.lerp(grey, cloud)
+	sun_light.light_energy *= 1.0 - cloud * 0.68
+	world_environment.ambient_light_energy *= 1.0 - cloud * 0.3
+	world_environment.fog_enabled = true
+	world_environment.fog_light_color = sky.sky_horizon_color
+	world_environment.fog_density = density
+	if is_instance_valid(star_field):
+		star_field.visible = dark and weather in ["clear", "fog"]
+	if water_material != null:
+		water_material.set_shader_parameter("roughness_amount", 0.35 + cloud * 0.4)
+	if not animated: return
+	var target_top := sky.sky_top_color
+	var target_horizon := sky.sky_horizon_color
+	var target_ambient := world_environment.ambient_light_energy
+	var target_sun := sun_light.light_energy
+	var target_color := sun_light.light_color
+	sky.sky_top_color = start_top
+	sky.sky_horizon_color = start_horizon
+	world_environment.ambient_light_energy = start_ambient
+	sun_light.light_energy = start_sun
+	sun_light.light_color = start_color
+	world_environment.fog_density = start_fog
+	climate_tween = create_tween().set_parallel(true)
+	climate_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	climate_tween.tween_property(sky, "sky_top_color", target_top, 8.0)
+	climate_tween.tween_property(sky, "sky_horizon_color", target_horizon, 8.0)
+	climate_tween.tween_property(world_environment, "ambient_light_energy", target_ambient, 8.0)
+	climate_tween.tween_property(sun_light, "light_energy", target_sun, 8.0)
+	climate_tween.tween_property(sun_light, "light_color", target_color, 8.0)
+	climate_tween.tween_property(world_environment, "fog_density", density, 8.0)
+
+func create_rain() -> void:
+	rain = CPUParticles3D.new()
+	rain.emitting = false
+	rain.amount = 180
+	rain.lifetime = 1.0
+	rain.local_coords = false
+	rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	rain.emission_box_extents = Vector3(7, 0.5, 7)
+	rain.direction = Vector3(0.10, -1.0, 0)
+	rain.spread = 4.0
+	rain.gravity = Vector3(0, -6.0, 0)
+	rain.initial_velocity_min = 12.0
+	rain.initial_velocity_max = 16.0
+	var drop := BoxMesh.new()
+	drop.size = Vector3(0.018, 0.36, 0.018)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color("#a4b9cc")
+	drop.material = mat
+	rain.mesh = drop
+	rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(rain)
+
+func show_quality() -> void:
+	start_menu("QUALITÀ GRAFICA / " + graphics_quality.to_upper())
+	for item in [["Leggero", "light"], ["Bilanciato", "balanced"], ["Alto", "high"]]:
+		add_menu_button(menu_body, item[0], select_quality.bind(item[1]))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func select_quality(mode: String) -> void:
+	prefs.set_value("loft", "quality", mode)
+	prefs.save("user://reborn.cfg")
+	apply_quality(mode)
+	menu.hide()
+
+func apply_quality(mode: String) -> void:
+	graphics_quality = mode
+	var count := 300 if mode == "high" else (110 if mode == "light" else 210)
+	for i in range(nature_groups.size()):
+		if is_instance_valid(nature_groups[i]):
+			nature_groups[i].multimesh.visible_instance_count = count if i == 0 else count * 3
+	sun_light.shadow_enabled = mode != "light"
+	sun_light.directional_shadow_max_distance = 85.0 if mode == "high" else 48.0
+	if is_instance_valid(rain): rain.amount = 90 if mode == "light" else (320 if mode == "high" else 180)
+
+func create_foliage_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(12):
+		var a := TAU * float(i) / 12.0
+		var b := TAU * float(i+1) / 12.0
+		var r := 1.12 + 0.17 * sin(a * 5.0)
+		var s := 1.12 + 0.17 * sin(b * 5.0)
+		var p := Vector3(cos(a)*r, -0.75 + 0.13*sin(a*7.0), sin(a)*r)
+		var q := Vector3(cos(b)*s, -0.75 + 0.13*sin(b*7.0), sin(b)*s)
+		var m := Vector3(cos(a)*r*0.57, 0.25, sin(a)*r*0.57)
+		var n := Vector3(cos(b)*s*0.57, 0.25, sin(b)*s*0.57)
+		for point in [Vector3(0,-1.2,0), q,p,p,q,m,m,q,n,m,n,Vector3(0,1.3,0)]:
+			st.add_vertex(point)
+	st.generate_normals()
+	return st.commit()
+
+func hinterland_height(x: float, z: float) -> float:
+	var d := Vector2((x-161.0)/27.0, (z+32.0)/24.0).length()
+	var h := 8.0 * maxf(0.0, 1.0-d)
+	if absf(x-162.0) < 7.5 and absf(z+32.0) < 7.5:
+		return 6.0
+	var blend := clampf((maxf(absf(x-162.0),absf(z+32.0))-7.5)/7.0,0.0,1.0)
+	return lerpf(6.0, -1.8+h, blend)
+
+func create_hinterland() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ix in range(30):
+		for iz in range(28):
+			var x := 130.0 + ix * 2.0
+			var z := -60.0 + iz * 2.0
+			var p := Vector3(x,hinterland_height(x,z),z)
+			var q := Vector3(x+2,hinterland_height(x+2,z),z)
+			var r := Vector3(x,hinterland_height(x,z+2),z+2)
+			var s := Vector3(x+2,hinterland_height(x+2,z+2),z+2)
+			for vertex in [p,q,r,r,q,s]:
+				mountain_vertex(st,vertex)
+	st.generate_normals()
+	var land := MeshInstance3D.new()
+	land.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = load("res://materials/meadow.svg") as Texture2D
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	land.material_override = mat
+	world.add_child(land)
+	land.create_trimesh_collision()
+	for shape_node in land.find_children("*", "CollisionShape3D", true, false):
+		if shape_node.shape is ConcavePolygonShape3D: shape_node.shape.backface_collision = true
