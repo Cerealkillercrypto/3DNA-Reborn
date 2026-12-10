@@ -49,6 +49,11 @@ var lift_time := 0.0
 var theme_materials: Array[StandardMaterial3D] = []
 var object_edit := false
 var star_field: Node3D
+var orb: Node3D
+var orb_base := Vector3.ZERO
+var scene_clock := 0.0
+var water_material: ShaderMaterial
+var exterior_lights: Array[OmniLight3D] = []
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -361,6 +366,9 @@ func load_world(id: String) -> void:
 	theme_materials.clear()
 	poster_sprites.clear()
 	room_lights.clear()
+	exterior_lights.clear()
+	orb = null
+	water_material = null
 	player.collision_mask = 1
 	player.collision_layer = 1
 	tower = Node3D.new()
@@ -374,7 +382,9 @@ func load_world(id: String) -> void:
 		make_box(item)
 	if id == "loft":
 		create_mountain_landscape()
+		create_water()
 		decorate_lighting()
+		create_nature()
 		create_stars()
 		apply_style(str(prefs.get_value("loft", "style", "classic")))
 		apply_atmosphere(str(prefs.get_value("loft", "atmosphere", "day")))
@@ -452,7 +462,10 @@ func make_box(item: Dictionary) -> void:
 				mat.uv1_offset = Vector3(0, 0, 0)
 	if item.get("glass", false):
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.albedo_color.a = 0.70
+		mat.albedo_color.a = float(item.get("opacity", 0.70))
+		if item.get("window", false):
+			mat.roughness = 0.2
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if item.get("unlit", false):
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if item.get("tint", false):
@@ -465,6 +478,9 @@ func make_box(item: Dictionary) -> void:
 	mesh.material_override = mat
 	if item.get("visible", true):
 		body.add_child(mesh)
+		if item.get("orb", false):
+			orb = body
+			orb_base = body.position
 	else:
 		mesh.free()
 	if item.has("poster_id"):
@@ -650,7 +666,7 @@ func _physics_process(delta: float) -> void:
 			lift_time -= delta
 			vertical = maxf(vertical, 1.0)
 		player.velocity.y = clampf(vertical, -1.0, 1.0) * 3.8
-		if player.position.y > 55.0: player.velocity.y = minf(player.velocity.y, 0.0)
+		if player.position.y > 85.0: player.velocity.y = minf(player.velocity.y, 0.0)
 		if player.position.y < -1.0: player.velocity.y = maxf(player.velocity.y, 0.0)
 	else:
 		if not player.is_on_floor():
@@ -658,7 +674,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			player.velocity.y = 0
 	player.move_and_slide()
-	if player.position.y < -6.0 or absf(player.position.x) > 105.0 or absf(player.position.z) > 105.0:
+	if player.position.y < -6.0 or absf(player.position.x) > 195.0 or absf(player.position.z) > 195.0:
 		player.position = Vector3(0, 0.2, 5.6)
 		player.velocity = Vector3.ZERO
 	var origin := camera.global_position
@@ -690,6 +706,10 @@ func interact() -> void:
 			show_styles()
 		"sky":
 			show_atmosphere()
+		"outside":
+			show_exterior()
+		"elara":
+			show_elara()
 		"edit_slot":
 			var key := str(action.get("key", ""))
 			edit_shortcut(key.get_slice("_", 0), key, str(action.get("name", "Collegamento")), str(action.get("target", "")))
@@ -761,7 +781,7 @@ func edit_shortcut(kind: String, key: String, default_name: String, default_targ
 	add_menu_button(menu_body, "Annulla", show_panel.bind(kind))
 
 func open_shortcut(key: String, fallback: String) -> void:
-	var target := str(prefs.get_value("shortcuts", key, fallback))
+	var target := str(prefs.get_value("shortcuts", key, fallback)).strip_edges()
 	if target.begins_with("https://") or target.begins_with("http://"):
 		if OS.shell_open(target) == OK:
 			menu.hide()
@@ -771,10 +791,12 @@ func open_shortcut(key: String, fallback: String) -> void:
 		var wrapper = Engine.get_singleton("JavaClassWrapper")
 		var intent_class = wrapper.wrap("android.content.Intent")
 		var activity = runtime.getActivity()
-		var launch_intent = intent_class.Intent()
-		launch_intent.setAction("android.intent.action.MAIN")
-		launch_intent.addCategory("android.intent.category.LAUNCHER")
-		launch_intent.setPackage(target)
+		var launch_intent = activity.getPackageManager().getLaunchIntentForPackage(target)
+		if launch_intent == null:
+			launch_intent = intent_class.Intent()
+			launch_intent.setAction("android.intent.action.MAIN")
+			launch_intent.addCategory("android.intent.category.LAUNCHER")
+			launch_intent.setPackage(target)
 		activity.startActivity(launch_intent)
 		if wrapper.get_exception() == null:
 			menu.hide()
@@ -936,29 +958,30 @@ func toggle_flight() -> void:
 
 # Irregular ridge mesh with continuous slopes and per-vertex shading.
 func mountain_point(a: float, t: float) -> Vector3:
-	var r := lerpf(37.0, 115.0, t)
-	var ridge := 17.0 + 7.0 * sin(a * 3.0 + 0.7) + 4.5 * sin(a * 7.0 - 0.5) + 2.0 * cos(a * 13.0)
+	var r := lerpf(34.0, 142.0, t)
+	var ridge := 23.0 + 9.0 * sin(a * 3.0 + 0.7) + 5.5 * sin(a * 7.0 - 0.5) + 2.0 * cos(a * 13.0)
 	var profile := pow(maxf(0.0, sin(t * PI)), 1.55)
 	var detail := (sin(a * 19.0 + t * 9.0) + cos(a * 11.0 - t * 21.0)) * 1.2 * profile
 	return Vector3(cos(a) * r, -2.35 + ridge * profile + detail, sin(a) * r)
 
 func mountain_vertex(st: SurfaceTool, p: Vector3) -> void:
 	var mix_value := clampf((p.y + 2.0) / 28.0, 0.0, 1.0)
-	var low := Color("#485b50")
-	var high := Color("#92908c")
+	var low := Color("#779358")
+	var high := Color("#b0a89a")
 	var shade := 0.90 + 0.10 * sin(p.x * 0.18 + p.z * 0.11)
 	st.set_color(low.lerp(high, mix_value) * Color(shade, shade, shade))
+	st.set_uv(Vector2(p.x, p.z) * 0.24)
 	st.add_vertex(p)
 
 func create_mountain_landscape() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in range(96):
-		var a := TAU * float(i) / 96.0
-		var b := TAU * float(i + 1) / 96.0
-		for j in range(12):
-			var t := float(j) / 12.0
-			var u := float(j + 1) / 12.0
+	for i in range(160):
+		var a := TAU * float(i) / 160.0
+		var b := TAU * float(i + 1) / 160.0
+		for j in range(24):
+			var t := float(j) / 24.0
+			var u := float(j + 1) / 24.0
 			var p := mountain_point(a, t)
 			var q := mountain_point(b, t)
 			var r := mountain_point(a, u)
@@ -970,10 +993,12 @@ func create_mountain_landscape() -> void:
 	terrain.mesh = st.commit()
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = load("res://materials/meadow.svg") as Texture2D
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.roughness = 1.0
 	terrain.material_override = mat
 	world.add_child(terrain)
+	terrain.create_trimesh_collision()
 
 func classic_theme() -> Theme:
 	var th := Theme.new()
@@ -1083,7 +1108,7 @@ func decorate_lighting() -> void:
 		light.position = p
 		light.light_color = Color("#ffe4b9")
 		light.light_energy = 1.0
-		light.omni_range = 10.0
+		light.omni_range = 6.5
 		light.omni_attenuation = 1.4
 		world.add_child(light)
 		room_lights.append(light)
@@ -1136,9 +1161,16 @@ func apply_atmosphere(mode: String) -> void:
 			sun_light.light_color = Color("#fff1da")
 			sun_light.light_energy = 0.72
 			world_environment.ambient_light_energy = 0.62
+	var dark := mode in ["night", "violet"]
+	world_environment.ambient_light_color = Color("#7590b5") if dark else Color("#fff0d6")
+	world_environment.ambient_light_energy = 0.13 if dark else (0.50 if mode in ["dawn", "dusk"] else 0.85)
+	sun_light.light_energy = 0.07 if dark else (0.65 if mode in ["dawn", "dusk"] else 1.15)
+	sun_light.rotation_degrees = Vector3(-18, -55, 0) if mode in ["dawn", "dusk"] else Vector3(-55, -25, 0)
 	for light in room_lights:
 		if is_instance_valid(light):
-			light.light_energy = 1.6 if mode == "night" else 0.85
+			light.light_energy = 0.8 if dark else 0.13
+	for light in exterior_lights:
+		if is_instance_valid(light): light.light_energy = 1.0 if dark else 0.0
 
 func open_or_edit(kind: String, key: String, name_value: String, target: String) -> void:
 	if str(prefs.get_value("shortcuts", key, target)).is_empty():
@@ -1155,6 +1187,9 @@ func show_kiosk() -> void:
 	start_menu("3DNA / TORRE DI CONTROLLO")
 	add_menu_button(menu_body, "Mondi", show_worlds)
 	add_menu_button(menu_body, "Cieli e atmosfera", show_atmosphere)
+	add_menu_button(menu_body, "Mondo esterno", show_exterior)
+	add_menu_button(menu_body, "Elara", show_elara)
+	add_menu_button(menu_body, "Browser", show_panel.bind("browser"))
 	add_menu_button(menu_body, "Stili appartamento", show_styles)
 	add_menu_button(menu_body, "Applicazioni personali", show_panel.bind("quick"))
 	add_menu_button(menu_body, "Modifica collegamenti", toggle_edit)
@@ -1248,3 +1283,98 @@ func create_stars() -> void:
 		mult.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * size), p))
 	stars.multimesh = mult
 	star_field.add_child(stars)
+
+func _process(delta: float) -> void:
+	scene_clock += delta
+	if is_instance_valid(orb):
+		orb.position = orb_base + Vector3(0, sin(scene_clock * 1.8) * 0.12, 0)
+	if water_material != null:
+		water_material.set_shader_parameter("phase", scene_clock)
+
+func show_exterior() -> void:
+	start_menu("MONDO ESTERNO / LOFT")
+	add_menu_button(menu_body, "Terrazza panoramica", visit_point.bind(Vector3(3.1, 3.25, 9.3), PI, false))
+	add_menu_button(menu_body, "Lato lago", visit_point.bind(Vector3(0, 0.15, 15.0), PI, false))
+	add_menu_button(menu_body, "Sorvola le colline", visit_point.bind(Vector3(0, 32, 85), PI, true))
+	add_menu_button(menu_body, "Rientra nel Loft", visit_point.bind(Vector3(0, 0.15, 5.6), 0.0, false))
+	add_menu_button(menu_body, "Torna", show_kiosk)
+
+func visit_point(point: Vector3, yaw: float, fly: bool) -> void:
+	menu.hide()
+	player.position = point
+	player.rotation.y = yaw
+	camera.rotation.x = 0.0
+	player.velocity = Vector3.ZERO
+	flying = fly
+	lift_time = 0.0
+	fly_button.text = "ATTERRA" if flying else "VOLO"
+
+func show_elara() -> void:
+	start_menu("ELARA / ASSISTENTE")
+	var info := Label.new()
+	info.text = "Apri ChatGPT e attiva la voce dall'app. L'avvio diretto del vocale non è ancora integrato."
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(info)
+	add_menu_button(menu_body, "Apri ChatGPT", open_shortcut.bind("elara", "com.openai.chatgpt"))
+	add_menu_button(menu_body, "Apri ChatGPT sul web", func(): OS.shell_open("https://chatgpt.com/"))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func create_water() -> void:
+	var water := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(365, 365)
+	water.mesh = plane
+	water.position = Vector3(0, -2.35, 0)
+	var shader := Shader.new()
+	shader.code = "shader_type spatial; render_mode cull_disabled; uniform float phase; varying vec2 world_xz; void vertex(){world_xz=VERTEX.xz;} void fragment(){float wave=sin(world_xz.x*1.1+world_xz.y*0.4+phase*0.65)*sin(world_xz.y*1.5-phase*0.45); float ripple=sin(world_xz.x*3.1+world_xz.y*1.8+phase*0.8); ALBEDO=mix(vec3(0.10,0.27,0.34),vec3(0.29,0.48,0.52),0.50+wave*0.18+ripple*0.06); ROUGHNESS=0.36; SPECULAR=0.45;}"
+	water_material = ShaderMaterial.new()
+	water_material.shader = shader
+	water.material_override = water_material
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(water)
+
+func create_nature() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8328
+	var trunks := MultiMeshInstance3D.new()
+	var crowns := MultiMeshInstance3D.new()
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.12
+	trunk_mesh.bottom_radius = 0.18
+	trunk_mesh.height = 1.6
+	trunk_mesh.radial_segments = 6
+	var bark := StandardMaterial3D.new()
+	bark.albedo_color = Color("#68543b")
+	trunk_mesh.material = bark
+	var crown_mesh := CylinderMesh.new()
+	crown_mesh.top_radius = 0.02
+	crown_mesh.bottom_radius = 1.15
+	crown_mesh.height = 3.4
+	crown_mesh.radial_segments = 8
+	var foliage := StandardMaterial3D.new()
+	foliage.albedo_color = Color("#426b39")
+	foliage.roughness = 1.0
+	crown_mesh.material = foliage
+	for pair in [[trunks, trunk_mesh, 120], [crowns, crown_mesh, 360]]:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = pair[1]
+		mm.instance_count = pair[2]
+		pair[0].multimesh = mm
+		world.add_child(pair[0])
+	for i in range(120):
+		var a := rng.randf_range(0.0, TAU)
+		var t := rng.randf_range(0.22, 0.85)
+		var p := mountain_point(a, t)
+		var s := rng.randf_range(0.55, 1.3)
+		trunks.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * s), p + Vector3(0, 0.8*s, 0)))
+		for j in range(3):
+			var k := s * (1.0 - 0.19 * j)
+			crowns.multimesh.set_instance_transform(i*3+j, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*k), p + Vector3(0, (1.9+j*0.8)*s, 0)))
+	for p in [Vector3(-11, 1.5, 6), Vector3(11, 1.5, 6), Vector3(-11, 1.5, -12), Vector3(11, 1.5, -12), Vector3(2, 4.8, 9)]:
+		var lamp := OmniLight3D.new()
+		lamp.position = p
+		lamp.light_color = Color("#ffce88")
+		lamp.omni_range = 5.5
+		world.add_child(lamp)
+		exterior_lights.append(lamp)

@@ -21,3 +21,7 @@ Six individually customizable wall posters, native image file selection, local p
 ## 0.7 Fidelity update
 
 Three console alcoves with editable glass tiles and physical shortcut props; expanded navigator (worlds, skies, styles, apps, options); three material styles and five sky presets; direct touch flight lift and native image byte-decoding fallback; upper terrace, outdoor stair and wrap-around walkway. All graphics are original approximate reconstruction; device tests for photo picker, touch flight, stairs and app launching remain necessary.
+
+## 0.8 Living Worlds
+
+Real wall openings and transparent panoramic glazing; revised stair clearance and mezzanine rail; wide wrap-around deck, furnished upper terrace, animated water and navigator orb, textured collidable mountain terrain with instanced trees, stronger day/night contrast, exterior destinations and ChatGPT launcher. Android app launching changed to try package manager then explicit launcher intent; voice launch is not integrated. Photo issue not yet resolved, hermitage and licensed external landscape assets deferred. Device verification required.
