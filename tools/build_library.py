@@ -12,7 +12,7 @@ def mat(name,color,rough=.7,metal=0,tex=None):
             path=root/"materials"/"photo"/(tex+suff+".jpg")
             if not path.exists():continue
             image=n.new("ShaderNodeTexImage");image.image=bpy.data.images.load(str(path),check_existing=True)
-            if suff: image.image.colorspace_settings="Non-Color"
+            if suff: image.image.colorspace_settings.name="Non-Color"
             if suff=="_normal":
                 norm=n.new("ShaderNodeNormalMap");norm.inputs["Strength"].default_value=.55;l.new(image.outputs["Color"],norm.inputs["Color"]);l.new(norm.outputs["Normal"],p.inputs[socket])
             else:l.new(image.outputs["Color"],p.inputs[socket])

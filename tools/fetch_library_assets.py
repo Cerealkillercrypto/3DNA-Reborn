@@ -12,9 +12,13 @@ def maps(pair):
     key,asset=pair
     try:
         meta=json.loads(get("https://api.polyhaven.com/files/"+asset))
-        for kind,suffix in [("diff",""),("nor_gl","_normal"),("rough","_rough")]:
+        print("Available maps",asset,list(meta),flush=True)
+        for aliases,suffix in [(("diff","diffuse","albedo","base_color","basecolor","color"),""),(("nor_gl","normal_gl"),"_normal"),(("rough","roughness"),"_rough")]:
+            kind=next((k for k in aliases if k in meta),aliases[0])
             try:
-                entry=meta[kind]["1k"]["jpg"]
+                formats=meta[kind]["1k"]
+                entry=formats.get("jpg") or formats.get("jpeg")
+                if not entry: raise ValueError("No JPEG format")
                 data=get(entry["url"],5_000_000)
                 if data[:2]!=b"\xff\xd8": raise ValueError("not JPEG")
                 (root/(key+suffix+".jpg")).write_bytes(data)
