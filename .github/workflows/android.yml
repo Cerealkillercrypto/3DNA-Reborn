@@ -8,7 +8,7 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       GODOT_VERSION: 4.6.1-stable
     steps:
@@ -54,11 +54,23 @@ jobs:
           EOF
       - name: Fetch optional CC0 photo textures
         run: python3 tools/fetch_photo_textures.py
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender xvfb xauth
+          blender --version
+      - name: Build library models with Blender
+        run: |
+          python3 tools/fetch_library_assets.py
+          blender --background --factory-startup --python-exit-code 1 --python tools/build_library.py
+          test -s models/library_lab.glb
       - name: Import and smoke test
         run: |
           godot --headless --path . --editor --import
           godot --headless --path . --quit-after 60 2>&1 | tee /tmp/reborn-smoke.log
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/reborn-smoke.log; then exit 1; fi
+          godot --headless --path . --quit-after 60 -- --library-test 2>&1 | tee /tmp/reborn-library.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|Library model missing' /tmp/reborn-library.log; then exit 1; fi
       - name: Export and verify APK
         run: |
           mkdir -p build
@@ -70,4 +82,30 @@ jobs:
           name: 3DNA-Reborn-debug
           path: build/3DNA-Reborn-debug.apk
           if-no-files-found: error
+          retention-days: 7
+      - name: Capture actual Godot library preview
+        continue-on-error: true
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --library-test --capture
+          test -s library-godot-preview.png
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('library-godot-preview.png') != '' }}
+        with:
+          name: library-Godot-preview
+          path: library-godot-preview.png
+          retention-days: 7
+      - name: Export experimental Mobile Vulkan APK
+        continue-on-error: true
+        run: |
+          sed -i 's/"GL Compatibility"/"Mobile"/g;s/"gl_compatibility"/"mobile"/g' project.godot
+          sed -i 's/org.reborn.desktop.classic/org.reborn.desktop.vulkan/g;s/package\/name="3DNA Reborn"/package\/name="3DNA Reborn Vulkan"/g' export_presets.cfg
+          godot --headless --path . --editor --import
+          godot --headless --path . --export-debug Android build/3DNA-Reborn-vulkan.apk
+          test -s build/3DNA-Reborn-vulkan.apk
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/3DNA-Reborn-vulkan.apk
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('build/3DNA-Reborn-vulkan.apk') != '' }}
+        with:
+          name: 3DNA-Reborn-Vulkan-experimental
+          path: build/3DNA-Reborn-vulkan.apk
           retention-days: 7

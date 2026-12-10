@@ -101,7 +101,11 @@ func _ready() -> void:
 	add_child(sun)
 	create_player()
 	create_hud()
-	load_world("colonna")
+	if "--library-test" in OS.get_cmdline_user_args():
+		load_world("library_lab")
+		if "--capture" in OS.get_cmdline_user_args(): capture_library.call_deferred()
+	else:
+		load_world("colonna")
 
 func create_player() -> void:
 	player = CharacterBody3D.new()
@@ -399,6 +403,8 @@ func load_world(id: String) -> void:
 	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
+	if id == "library_lab":
+		load_library_lab()
 	if id in ["loft", "colonna"]:
 		create_mountain_landscape()
 		create_water()
@@ -484,6 +490,15 @@ func make_box(item: Dictionary) -> void:
 			textures[tex_name] = surface_texture(tex_name)
 		if textures[tex_name] is Texture2D:
 			mat.albedo_texture = textures[tex_name]
+			if current_world == "library_lab":
+				var normal_path := "res://materials/photo/" + tex_name + "_normal.jpg"
+				var rough_path := "res://materials/photo/" + tex_name + "_rough.jpg"
+				if ResourceLoader.exists(normal_path):
+					mat.normal_enabled = true
+					mat.normal_texture = load(normal_path) as Texture2D
+					mat.normal_scale = 0.6
+				if ResourceLoader.exists(rough_path):
+					mat.roughness_texture = load(rough_path) as Texture2D
 			if tex_name in ["brick", "wood", "beam", "stone"]:
 				mat.set_meta("theme_texture", tex_name)
 				mat.set_meta("original_texture", mat.albedo_texture)
@@ -1873,3 +1888,30 @@ func create_colonna_trees() -> void:
 		group.multimesh = mm
 		group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		world.add_child(group)
+
+func load_library_lab() -> void:
+	var model_path := "res://models/library_lab.glb"
+	if ResourceLoader.exists(model_path):
+		var packed := load(model_path) as PackedScene
+		if packed != null:
+			world.add_child(packed.instantiate())
+	else:
+		push_warning("Library model missing; generate it with Blender")
+	world_environment.background_color = Color("#19232e")
+	for p in [Vector3(-3.2,2.7,-2.8),Vector3(3.2,2.7,-2.8),Vector3(0,3.0,2.0)]:
+		var lamp := OmniLight3D.new()
+		lamp.position = p
+		lamp.light_color = Color("#ffd2a1")
+		lamp.light_energy = 2.0
+		lamp.omni_range = 6.0
+		lamp.shadow_enabled = true
+		world.add_child(lamp)
+
+func capture_library() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image != null and not image.is_empty():
+		image.save_png("res://library-godot-preview.png")
+	get_tree().quit()
