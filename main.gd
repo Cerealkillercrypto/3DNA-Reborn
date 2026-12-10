@@ -430,7 +430,7 @@ func load_world(id: String) -> void:
 		day_left = climate_rng.randf_range(150.0, 300.0)
 		apply_climate(false)
 		apply_quality(str(prefs.get_value("loft", "quality", "balanced")))
-	else:
+	elif id != "library_lab":
 		sun_light.light_energy = 0.75
 		world_environment.ambient_light_energy = 0.8
 	apply_tint()
@@ -499,6 +499,7 @@ func make_box(item: Dictionary) -> void:
 					mat.normal_scale = 0.6
 				if ResourceLoader.exists(rough_path):
 					mat.roughness_texture = load(rough_path) as Texture2D
+					mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
 			if tex_name in ["brick", "wood", "beam", "stone"]:
 				mat.set_meta("theme_texture", tex_name)
 				mat.set_meta("original_texture", mat.albedo_texture)
@@ -1898,12 +1899,16 @@ func load_library_lab() -> void:
 	else:
 		push_warning("Library model missing; generate it with Blender")
 	world_environment.background_color = Color("#19232e")
-	for p in [Vector3(-3.2,2.7,-2.8),Vector3(3.2,2.7,-2.8),Vector3(0,3.0,2.0)]:
+	world_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	world_environment.ambient_light_color = Color("#b5c3db")
+	world_environment.ambient_light_energy = 0.24
+	sun_light.light_energy = 0.0
+	for p in [Vector3(-3.0,2.85,-3.15),Vector3(3.0,2.85,-3.15),Vector3(0.65,1.35,-0.65),Vector3(0,3.0,2.2)]:
 		var lamp := OmniLight3D.new()
 		lamp.position = p
 		lamp.light_color = Color("#ffd2a1")
-		lamp.light_energy = 2.0
-		lamp.omni_range = 6.0
+		lamp.light_energy = 1.65
+		lamp.omni_range = 7.0
 		lamp.shadow_enabled = true
 		world.add_child(lamp)
 

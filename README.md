@@ -45,3 +45,7 @@ New default world, Villa Colonna: contemporary two-floor villa, panoramic glass,
 ## 0.13-lab — Blender pipeline
 
 GitHub Actions installs Blender from Ubuntu, builds a textured GLB library with bevelled furniture, individually modeled book covers and grouped meshes, and optionally imports the CC0 Poly Haven Wooden Bookshelf Worn (Ulan Cabanilla). Optional 1K CC0 diffuse/normal/roughness maps from Poly Haven; missing assets fall back to original materials. Library lab is selectable via MONDI; Villa Colonna is unchanged. CI attempts a real Godot viewport screenshot, not a concept image. Standard GL Compatibility APK and experimental Mobile Vulkan APK with distinct Android package ID; Vulkan test remains device-dependent. Temporary debug signing still applies. No paid runners or assets.
+
+## 0.13.1 — photographic library test
+
+Required CC0 Poly Haven 1K color, normal and roughness maps (wood_planks, rock_wall_02); case-insensitive API map names. Required real assets: Wooden Bookshelf Worn, Book Encyclopedia Set 01, Wooden Table 02, Dining Chair 02, Wooden Lantern 01. Blender uses linked imported meshes and generates furniture collision bounds; no replacement by primitive furniture on download failure. Isolated library materials, lower ambient light, warm shadow-casting lights. Other worlds retain their prior materials. Assets manifest and actual Godot preview in CI. Runtime rendering and appearance still require tablet verification.

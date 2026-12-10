@@ -1,51 +1,51 @@
-# Download optional CC0 assets; all data is kept inside the build runner.
-import pathlib, urllib.request, json, concurrent.futures
-from urllib.parse import urlparse
-root=pathlib.Path("materials/photo"); root.mkdir(parents=True,exist_ok=True)
-def get(url,cap=20_000_000):
-    if urlparse(url).scheme!="https": raise ValueError("https required")
-    req=urllib.request.Request(url,headers={"User-Agent":"3DNA-Reborn open source project"})
-    with urllib.request.urlopen(req,timeout=22) as r: data=r.read(cap+1)
-    if len(data)>cap: raise ValueError("oversized")
-    return data
+"""Required CC0 library assets; fail if any core file cannot be downloaded."""
+import pathlib, urllib.request, json, concurrent.futures, time
+from urllib.parse import urlparse,urljoin,unquote
+from PIL import Image
+from io import BytesIO
+root=pathlib.Path("materials/photo");root.mkdir(parents=True,exist_ok=True)
+cache=pathlib.Path("tools/cache");cache.mkdir(parents=True,exist_ok=True)
+def get(url,cap=45_000_000):
+    if urlparse(url).scheme!="https":raise ValueError("https required")
+    req=urllib.request.Request(url,headers={"User-Agent":"3DNA-Reborn open source Android project"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=35) as r:data=r.read(cap+1)
+            if len(data)>cap:raise ValueError("oversized")
+            return data
+        except Exception:
+            if attempt==2:raise
+            time.sleep(2**attempt)
+def meta(asset):
+    return json.loads(get("https://api.polyhaven.com/files/"+asset))
 def maps(pair):
-    key,asset=pair
-    try:
-        meta=json.loads(get("https://api.polyhaven.com/files/"+asset))
-        print("Available maps",asset,list(meta),flush=True)
-        for aliases,suffix in [(("diff","diffuse","albedo","base_color","basecolor","color"),""),(("nor_gl","normal_gl"),"_normal"),(("rough","roughness"),"_rough")]:
-            kind=next((k for k in aliases if k in meta),aliases[0])
-            try:
-                formats=meta[kind]["1k"]
-                entry=formats.get("jpg") or formats.get("jpeg")
-                if not entry: raise ValueError("No JPEG format")
-                data=get(entry["url"],5_000_000)
-                if data[:2]!=b"\xff\xd8": raise ValueError("not JPEG")
-                (root/(key+suffix+".jpg")).write_bytes(data)
-                print("PBR",key,kind,len(data),flush=True)
-            except Exception as e: print("Map unavailable",asset,kind,e,flush=True)
-    except Exception as e: print("Asset unavailable",asset,e,flush=True)
-with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-    list(pool.map(maps,[("wood","wood_planks"),("beam","wood_planks"),("chapel_stone","rock_wall_02")]))
-# Download the shelf glTF and its referenced files; import via Blender below.
-try:
-    meta=json.loads(get("https://api.polyhaven.com/files/wooden_bookshelf_worn"))
-    entry=meta["gltf"]["1k"]["gltf"]
-    folder=pathlib.Path("tools/cache/shelf");folder.mkdir(parents=True,exist_ok=True)
-    gltf=get(entry["url"]); doc=json.loads(gltf)
-    (folder/"shelf.gltf").write_bytes(gltf)
-    includes=entry.get("include",{})
-    from urllib.parse import urljoin,unquote
+    key,asset=pair;m=meta(asset);lookup={k.lower():k for k in m}
+    result=[]
+    for aliases,suffix in [(("diff","diffuse","albedo"),""),(("nor_gl","normal_gl"),"_normal"),(("rough","roughness"),"_rough")]:
+        kind=next(lookup[a] for a in aliases if a in lookup)
+        formats=m[kind]["1k"];entry=formats.get("jpg") or formats.get("png") or formats.get("jpeg")
+        data=get(entry["url"]);im=Image.open(BytesIO(data)).convert("RGB")
+        path=root/(key+suffix+".jpg");im.save(path,quality=92)
+        print("VERIFIED_PBR",key,kind,im.size,path.stat().st_size,flush=True)
+        result.append(str(path))
+    return result
+def model(pair):
+    key,asset=pair;m=meta(asset)
+    entry=m["gltf"]["1k"]["gltf"]
+    folder=cache/key;folder.mkdir(parents=True,exist_ok=True)
+    gltf=get(entry["url"]);doc=json.loads(gltf);includes=entry.get("include",{})
     for part in doc.get("buffers",[])+doc.get("images",[]):
         uri=part.get("uri","")
-        if not uri or uri.startswith("data:"): continue
+        if not uri or uri.startswith("data:"):continue
         dest=(folder/unquote(uri)).resolve()
-        if not dest.is_relative_to(folder.resolve()): raise ValueError("unsafe URI")
+        if not dest.is_relative_to(folder.resolve()):raise ValueError("unsafe URI")
         dest.parent.mkdir(parents=True,exist_ok=True)
         info=includes.get(uri,{})
         dest.write_bytes(get(info.get("url") or urljoin(entry["url"],uri)))
-    print("CC0 shelf downloaded",flush=True)
-except Exception as e:
-    print("Shelf unavailable; use original Blender shelf",e,flush=True)
-    p=pathlib.Path("tools/cache/shelf/shelf.gltf")
-    if p.exists(): p.unlink()
+    (folder/"asset.gltf").write_bytes(gltf)
+    print("VERIFIED_MODEL",key,asset,flush=True)
+    return asset
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    textures=list(pool.map(maps,[("lab_wood","wood_planks"),("lab_stone","rock_wall_02")]))
+    assets=list(pool.map(model,[("shelf","wooden_bookshelf_worn"),("books","book_encyclopedia_set_01"),("desk","wooden_table_02"),("chair","dining_chair_02"),("lantern","wooden_lantern_01")]))
+(cache/"manifest.json").write_text(json.dumps({"assets":assets,"textures":textures},indent=2))
