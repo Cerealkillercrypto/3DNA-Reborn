@@ -1,5 +1,5 @@
 {
- "name": "Loft — Beyond the Valley 0.9",
+ "name": "Loft — Exterior Fidelity 0.10",
  "spawn": [
   0,
   0.12,
@@ -13239,745 +13239,6 @@
   },
   {
    "position": [
-    162,
-    6.1,
-    -32
-   ],
-   "size": [
-    6.4,
-    0.2,
-    7.4
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    159.15,
-    7.95,
-    -32
-   ],
-   "size": [
-    0.4,
-    3.8,
-    7
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    164.85,
-    7.95,
-    -32
-   ],
-   "size": [
-    0.4,
-    3.8,
-    7
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    162,
-    7.95,
-    -35.3
-   ],
-   "size": [
-    5.7,
-    3.8,
-    0.4
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    160.15,
-    7.95,
-    -28.7
-   ],
-   "size": [
-    1.95,
-    3.8,
-    0.4
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    163.85,
-    7.95,
-    -28.7
-   ],
-   "size": [
-    1.95,
-    3.8,
-    0.4
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    162,
-    9.379999999999999,
-    -28.7
-   ],
-   "size": [
-    1.8,
-    0.94,
-    0.4
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    161.1,
-    7.35,
-    -28.5
-   ],
-   "size": [
-    0.19,
-    2.4,
-    0.2
-   ],
-   "color": "#9d876f",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    162.9,
-    7.35,
-    -28.5
-   ],
-   "size": [
-    0.19,
-    2.4,
-    0.2
-   ],
-   "color": "#9d876f",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    162.91,
-    8.28,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    -90
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    162.84073037458526,
-    8.628241923452231,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    -67.5
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    162.64346717087975,
-    8.923467170879757,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    -45
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    162.34824192345224,
-    9.120730374585271,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    -22.5
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    162,
-    9.19,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    161.65175807654776,
-    9.120730374585271,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    22.5
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    161.35653282912025,
-    8.923467170879757,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    45
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    161.15926962541474,
-    8.628241923452231,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    67.5
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    161.09,
-    8.28,
-    -28.490000000000002
-   ],
-   "size": [
-    0.34,
-    0.31,
-    0.22
-   ],
-   "color": "#b8a189",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75,
-   "rotation": [
-    0,
-    0,
-    90
-   ],
-   "solid": false
-  },
-  {
-   "position": [
-    160.5,
-    10.52,
-    -32
-   ],
-   "size": [
-    3.55,
-    0.18,
-    7.8
-   ],
-   "color": "#fff",
-   "texture": "slate",
-   "rotation": [
-    0,
-    0,
-    30
-   ]
-  },
-  {
-   "position": [
-    163.5,
-    10.52,
-    -32
-   ],
-   "size": [
-    3.55,
-    0.18,
-    7.8
-   ],
-   "color": "#fff",
-   "texture": "slate",
-   "rotation": [
-    0,
-    0,
-    -30
-   ]
-  },
-  {
-   "position": [
-    162,
-    11.48,
-    -28.75
-   ],
-   "size": [
-    0.16,
-    0.85,
-    0.16
-   ],
-   "color": "#82735d"
-  },
-  {
-   "position": [
-    162,
-    11.530000000000001,
-    -28.75
-   ],
-   "size": [
-    0.55,
-    0.14,
-    0.14
-   ],
-   "color": "#82735d"
-  },
-  {
-   "position": [
-    162,
-    7.1,
-    -34.4
-   ],
-   "size": [
-    1.65,
-    0.18,
-    0.72
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    162,
-    6.5600000000000005,
-    -34.4
-   ],
-   "size": [
-    0.24,
-    1,
-    0.4
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    160.45,
-    6.48,
-    -32.9
-   ],
-   "size": [
-    1.55,
-    0.13,
-    0.48
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    160.45,
-    6.24,
-    -32.9
-   ],
-   "size": [
-    1.15,
-    0.42,
-    0.13
-   ],
-   "color": "#fff",
-   "texture": "beam"
-  },
-  {
-   "position": [
-    160.45,
-    6.48,
-    -31.45
-   ],
-   "size": [
-    1.55,
-    0.13,
-    0.48
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    160.45,
-    6.24,
-    -31.45
-   ],
-   "size": [
-    1.15,
-    0.42,
-    0.13
-   ],
-   "color": "#fff",
-   "texture": "beam"
-  },
-  {
-   "position": [
-    160.45,
-    6.48,
-    -30
-   ],
-   "size": [
-    1.55,
-    0.13,
-    0.48
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    160.45,
-    6.24,
-    -30
-   ],
-   "size": [
-    1.15,
-    0.42,
-    0.13
-   ],
-   "color": "#fff",
-   "texture": "beam"
-  },
-  {
-   "position": [
-    163.55,
-    6.48,
-    -32.9
-   ],
-   "size": [
-    1.55,
-    0.13,
-    0.48
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    163.55,
-    6.24,
-    -32.9
-   ],
-   "size": [
-    1.15,
-    0.42,
-    0.13
-   ],
-   "color": "#fff",
-   "texture": "beam"
-  },
-  {
-   "position": [
-    163.55,
-    6.48,
-    -31.45
-   ],
-   "size": [
-    1.55,
-    0.13,
-    0.48
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    163.55,
-    6.24,
-    -31.45
-   ],
-   "size": [
-    1.15,
-    0.42,
-    0.13
-   ],
-   "color": "#fff",
-   "texture": "beam"
-  },
-  {
-   "position": [
-    163.55,
-    6.48,
-    -30
-   ],
-   "size": [
-    1.55,
-    0.13,
-    0.48
-   ],
-   "color": "#fff",
-   "texture": "wood"
-  },
-  {
-   "position": [
-    163.55,
-    6.24,
-    -30
-   ],
-   "size": [
-    1.15,
-    0.42,
-    0.13
-   ],
-   "color": "#fff",
-   "texture": "beam"
-  },
-  {
-   "position": [
-    161.35,
-    7.35,
-    -34.4
-   ],
-   "size": [
-    0.09,
-    0.32,
-    0.09
-   ],
-   "color": "#e3cfaa",
-   "shape": "cylinder",
-   "solid": false
-  },
-  {
-   "position": [
-    161.35,
-    7.5600000000000005,
-    -34.4
-   ],
-   "size": [
-    0.055,
-    0.1,
-    0.055
-   ],
-   "color": "#ffd07b",
-   "shape": "sphere",
-   "glow": true,
-   "solid": false
-  },
-  {
-   "position": [
-    162.65,
-    7.35,
-    -34.4
-   ],
-   "size": [
-    0.09,
-    0.32,
-    0.09
-   ],
-   "color": "#e3cfaa",
-   "shape": "cylinder",
-   "solid": false
-  },
-  {
-   "position": [
-    162.65,
-    7.5600000000000005,
-    -34.4
-   ],
-   "size": [
-    0.055,
-    0.1,
-    0.055
-   ],
-   "color": "#ffd07b",
-   "shape": "sphere",
-   "glow": true,
-   "solid": false
-  },
-  {
-   "position": [
-    162,
-    7.8,
-    -28.35
-   ],
-   "size": [
-    1.15,
-    0.21,
-    0.08
-   ],
-   "color": "#544a39",
-   "action": {
-    "type": "outside",
-    "target": ""
-   },
-   "label": "EREMO",
-   "label_size": 0.004
-  },
-  {
-   "position": [
-    162,
-    6.11,
-    -27.85
-   ],
-   "size": [
-    2.4,
-    0.22,
-    1.25
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    157.4,
-    6.5,
-    -30
-   ],
-   "size": [
-    0.8,
-    1,
-    0.8
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    157.4,
-    7.07,
-    -30
-   ],
-   "size": [
-    0.27,
-    0.2,
-    0.27
-   ],
-   "color": "#f5c984",
-   "glow": true
-  },
-  {
-   "position": [
-    166.6,
-    6.5,
-    -30
-   ],
-   "size": [
-    0.8,
-    1,
-    0.8
-   ],
-   "color": "#fff",
-   "texture": "chapel_stone",
-   "tile_scale": 0.75
-  },
-  {
-   "position": [
-    166.6,
-    7.07,
-    -30
-   ],
-   "size": [
-    0.27,
-    0.2,
-    0.27
-   ],
-   "color": "#f5c984",
-   "glow": true
-  },
-  {
-   "position": [
     0,
     0.12,
     0.06
@@ -14288,6 +13549,5142 @@
     -90,
     0
    ]
+  },
+  {
+   "position": [
+    162,
+    6.15,
+    -32.9
+   ],
+   "size": [
+    6.1,
+    0.3,
+    7
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    159.15,
+    8.55,
+    -32.9
+   ],
+   "size": [
+    0.48,
+    4.8,
+    6.65
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    164.85,
+    8.55,
+    -32.9
+   ],
+   "size": [
+    0.48,
+    4.8,
+    6.65
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    8.55,
+    -36.15
+   ],
+   "size": [
+    5.7,
+    4.8,
+    0.46
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160,
+    8.55,
+    -29.6
+   ],
+   "size": [
+    1.7,
+    4.8,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    164,
+    8.55,
+    -29.6
+   ],
+   "size": [
+    1.7,
+    4.8,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    9,
+    -29.6
+   ],
+   "size": [
+    2.3,
+    0.52,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    161.14,
+    10.15,
+    -29.6
+   ],
+   "size": [
+    0.62,
+    1.8,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162.86,
+    10.15,
+    -29.6
+   ],
+   "size": [
+    0.62,
+    1.8,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    10.870000000000001,
+    -29.6
+   ],
+   "size": [
+    0.9,
+    0.45,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    10.16,
+    -29.82
+   ],
+   "size": [
+    0.79,
+    1.43,
+    0.09
+   ],
+   "color": "#181b1a"
+  },
+  {
+   "position": [
+    162.47737050977676,
+    10.230173662368474,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -84
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.45650712782168,
+    10.328328157299975,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.41569219381654,
+    10.42,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -60
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.35670951622916,
+    10.501182691052252,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -48
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.28213692110037,
+    10.568328157299973,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.1952335886764,
+    10.618501819668449,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.09979761159252,
+    10.649510848352225,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162,
+    10.66,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -1.4210854715202004e-14
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.90020238840748,
+    10.649510848352225,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.8047664113236,
+    10.618501819668449,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.71786307889963,
+    10.568328157299973,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.64329048377084,
+    10.501182691052252,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    47.99999999999997
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.58430780618346,
+    10.42,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    60.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.54349287217832,
+    10.328328157299975,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.52262949022324,
+    10.230173662368474,
+    -29.27
+   ],
+   "size": [
+    0.23,
+    0.16553096491487337,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    84.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162,
+    11.059999999999999,
+    -36.18
+   ],
+   "size": [
+    5.8,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.28,
+    -36.18
+   ],
+   "size": [
+    5.08,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.5,
+    -36.18
+   ],
+   "size": [
+    4.359999999999999,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.719999999999999,
+    -36.18
+   ],
+   "size": [
+    3.6399999999999997,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.94,
+    -36.18
+   ],
+   "size": [
+    2.92,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    12.16,
+    -36.18
+   ],
+   "size": [
+    2.2,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    12.379999999999999,
+    -36.18
+   ],
+   "size": [
+    1.4799999999999995,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    12.6,
+    -36.18
+   ],
+   "size": [
+    0.7599999999999998,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.059999999999999,
+    -29.6
+   ],
+   "size": [
+    5.8,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.28,
+    -29.6
+   ],
+   "size": [
+    5.08,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.5,
+    -29.6
+   ],
+   "size": [
+    4.359999999999999,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.719999999999999,
+    -29.6
+   ],
+   "size": [
+    3.6399999999999997,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    11.94,
+    -29.6
+   ],
+   "size": [
+    2.92,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    12.16,
+    -29.6
+   ],
+   "size": [
+    2.2,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    12.379999999999999,
+    -29.6
+   ],
+   "size": [
+    1.4799999999999995,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    12.6,
+    -29.6
+   ],
+   "size": [
+    0.7599999999999998,
+    0.235,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.41,
+    11.719999999999999,
+    -32.9
+   ],
+   "size": [
+    3.75,
+    0.28,
+    7.45
+   ],
+   "color": "#fff",
+   "texture": "slate",
+   "tile_scale": 1.15,
+   "rotation": [
+    0,
+    0,
+    28
+   ]
+  },
+  {
+   "position": [
+    158.79,
+    10.92,
+    -32.9
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.7
+   ],
+   "color": "#624c35",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    163.59,
+    11.719999999999999,
+    -32.9
+   ],
+   "size": [
+    3.75,
+    0.28,
+    7.45
+   ],
+   "color": "#fff",
+   "texture": "slate",
+   "tile_scale": 1.15,
+   "rotation": [
+    0,
+    0,
+    -28
+   ]
+  },
+  {
+   "position": [
+    165.21,
+    10.92,
+    -32.9
+   ],
+   "size": [
+    0.23,
+    0.23,
+    7.7
+   ],
+   "color": "#624c35",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    162,
+    12.7,
+    -32.9
+   ],
+   "size": [
+    0.19,
+    0.28,
+    7.6
+   ],
+   "color": "#66523b",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    162,
+    13.05,
+    -29.88
+   ],
+   "size": [
+    0.15,
+    0.85,
+    0.14
+   ],
+   "color": "#302f2a"
+  },
+  {
+   "position": [
+    162,
+    13.14,
+    -29.88
+   ],
+   "size": [
+    0.62,
+    0.14,
+    0.14
+   ],
+   "color": "#302f2a"
+  },
+  {
+   "position": [
+    162,
+    6.14,
+    -28.1
+   ],
+   "size": [
+    4.15,
+    0.28,
+    3
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.04,
+    7.47,
+    -28.2
+   ],
+   "size": [
+    0.34,
+    2.65,
+    2.8
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.88,
+    6.23,
+    -26.88
+   ],
+   "size": [
+    0.24,
+    0.25,
+    0.27
+   ],
+   "color": "#b8a78c",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.88,
+    7.17,
+    -26.88
+   ],
+   "size": [
+    0.15,
+    1.7,
+    0.15
+   ],
+   "color": "#c5b495",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "shape": "cylinder"
+  },
+  {
+   "position": [
+    160.88,
+    8.08,
+    -26.88
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.27
+   ],
+   "color": "#b5a17e",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.63,
+    6.23,
+    -26.88
+   ],
+   "size": [
+    0.24,
+    0.25,
+    0.27
+   ],
+   "color": "#b8a78c",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.63,
+    7.17,
+    -26.88
+   ],
+   "size": [
+    0.15,
+    1.7,
+    0.15
+   ],
+   "color": "#c5b495",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "shape": "cylinder"
+  },
+  {
+   "position": [
+    160.63,
+    8.08,
+    -26.88
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.27
+   ],
+   "color": "#b5a17e",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.38,
+    6.23,
+    -26.88
+   ],
+   "size": [
+    0.24,
+    0.25,
+    0.27
+   ],
+   "color": "#b8a78c",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.38,
+    7.17,
+    -26.88
+   ],
+   "size": [
+    0.15,
+    1.7,
+    0.15
+   ],
+   "color": "#c5b495",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "shape": "cylinder"
+  },
+  {
+   "position": [
+    160.38,
+    8.08,
+    -26.88
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.27
+   ],
+   "color": "#b5a17e",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.3,
+    8.4,
+    -26.88
+   ],
+   "size": [
+    0.65,
+    0.53,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.96,
+    7.47,
+    -28.2
+   ],
+   "size": [
+    0.34,
+    2.65,
+    2.8
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.12,
+    6.23,
+    -26.88
+   ],
+   "size": [
+    0.24,
+    0.25,
+    0.27
+   ],
+   "color": "#b8a78c",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.12,
+    7.17,
+    -26.88
+   ],
+   "size": [
+    0.15,
+    1.7,
+    0.15
+   ],
+   "color": "#c5b495",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "shape": "cylinder"
+  },
+  {
+   "position": [
+    163.12,
+    8.08,
+    -26.88
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.27
+   ],
+   "color": "#b5a17e",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.37,
+    6.23,
+    -26.88
+   ],
+   "size": [
+    0.24,
+    0.25,
+    0.27
+   ],
+   "color": "#b8a78c",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.37,
+    7.17,
+    -26.88
+   ],
+   "size": [
+    0.15,
+    1.7,
+    0.15
+   ],
+   "color": "#c5b495",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "shape": "cylinder"
+  },
+  {
+   "position": [
+    163.37,
+    8.08,
+    -26.88
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.27
+   ],
+   "color": "#b5a17e",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.62,
+    6.23,
+    -26.88
+   ],
+   "size": [
+    0.24,
+    0.25,
+    0.27
+   ],
+   "color": "#b8a78c",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.62,
+    7.17,
+    -26.88
+   ],
+   "size": [
+    0.15,
+    1.7,
+    0.15
+   ],
+   "color": "#c5b495",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "shape": "cylinder"
+  },
+  {
+   "position": [
+    163.62,
+    8.08,
+    -26.88
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.27
+   ],
+   "color": "#b5a17e",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.7,
+    8.4,
+    -26.88
+   ],
+   "size": [
+    0.65,
+    0.53,
+    0.45
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    163.01441233327563,
+    8.096619032533006,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -84
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.97007764662106,
+    8.305197334262447,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.88334591186012,
+    8.5,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -60
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.75800772198693,
+    8.672513218486035,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -48
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.59954095733832,
+    8.815197334262447,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.4148713759373,
+    8.921816366795452,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.2120699246341,
+    8.987710552748482,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162,
+    9.01,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -1.4210854715202004e-14
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.7879300753659,
+    8.987710552748482,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.5851286240627,
+    8.921816366795452,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.40045904266168,
+    8.815197334262447,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.24199227801307,
+    8.672513218486035,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    47.99999999999997
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.11665408813988,
+    8.5,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    60.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.02992235337894,
+    8.305197334262447,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.98558766672437,
+    8.096619032533006,
+    -26.84
+   ],
+   "size": [
+    0.25,
+    0.2786283004441059,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    84.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.2729880260714,
+    8.123796432982596,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -84
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.2173523408578,
+    8.385541752799933,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.1085125168441,
+    8.629999999999999,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -60
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.95122537661106,
+    8.846487176139338,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -48
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.75236512293438,
+    9.025541752799933,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.52062290313702,
+    9.159338185782529,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.26612696424672,
+    9.242028928939272,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162,
+    9.27,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -1.4210854715202004e-14
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.73387303575328,
+    9.242028928939272,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.47937709686298,
+    9.159338185782529,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.24763487706562,
+    9.025541752799933,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.04877462338894,
+    8.846487176139338,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    47.99999999999997
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.8914874831559,
+    8.629999999999999,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    60.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.7826476591422,
+    8.385541752799933,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.7270119739286,
+    8.123796432982596,
+    -26.7
+   ],
+   "size": [
+    0.23,
+    0.33308257310632905,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    84.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.52161849991344,
+    8.14992854879951,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -84
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.4551164699316,
+    8.46279600139367,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.3250188677902,
+    8.754999999999999,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -60
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    163.13701158298042,
+    9.013769827729053,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -48
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.89931143600748,
+    9.22779600139367,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.62230706390596,
+    9.38772455019318,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.31810488695118,
+    9.486565829122723,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162,
+    9.52,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    -1.4210854715202004e-14
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.68189511304882,
+    9.486565829122723,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    12
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.37769293609404,
+    9.38772455019318,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    24
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.10068856399252,
+    9.22779600139367,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    36
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.86298841701958,
+    9.013769827729053,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    47.99999999999997
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.6749811322098,
+    8.754999999999999,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    60.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.5448835300684,
+    8.46279600139367,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    72
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.47838150008653,
+    8.14992854879951,
+    -26.64
+   ],
+   "size": [
+    0.2,
+    0.3854424506661589,
+    0.37
+   ],
+   "color": "#c0a682",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    84.00000000000003
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162,
+    9.66,
+    -26.95
+   ],
+   "size": [
+    3.9,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    9.82,
+    -26.95
+   ],
+   "size": [
+    3.37,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    9.98,
+    -26.95
+   ],
+   "size": [
+    2.84,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    10.14,
+    -26.95
+   ],
+   "size": [
+    2.3099999999999996,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    10.3,
+    -26.95
+   ],
+   "size": [
+    1.7799999999999998,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    10.46,
+    -26.95
+   ],
+   "size": [
+    1.2499999999999996,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    10.620000000000001,
+    -26.95
+   ],
+   "size": [
+    0.7199999999999998,
+    0.18,
+    0.4
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.86,
+    9.78,
+    -28.22
+   ],
+   "size": [
+    2.68,
+    0.22,
+    3.35
+   ],
+   "color": "#fff",
+   "texture": "slate",
+   "rotation": [
+    0,
+    0,
+    32
+   ]
+  },
+  {
+   "position": [
+    163.14,
+    9.78,
+    -28.22
+   ],
+   "size": [
+    2.68,
+    0.22,
+    3.35
+   ],
+   "color": "#fff",
+   "texture": "slate",
+   "rotation": [
+    0,
+    0,
+    -32
+   ]
+  },
+  {
+   "position": [
+    162,
+    6.24,
+    -26.25
+   ],
+   "size": [
+    2.25,
+    0.16,
+    0.46
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    6.2,
+    -25.82
+   ],
+   "size": [
+    2.37,
+    0.16,
+    0.46
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    6.16,
+    -25.39
+   ],
+   "size": [
+    2.49,
+    0.16,
+    0.46
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    6.12,
+    -24.96
+   ],
+   "size": [
+    2.61,
+    0.16,
+    0.46
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    162,
+    6.08,
+    -24.53
+   ],
+   "size": [
+    2.73,
+    0.16,
+    0.46
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    159.8,
+    6.23,
+    -27.1
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -12,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.8,
+    6.59,
+    -27.1
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -12,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.8,
+    6.95,
+    -27.1
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -12,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.66,
+    6.23,
+    -26.67
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -9,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.66,
+    6.59,
+    -26.67
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -9,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.66,
+    6.95,
+    -26.67
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -9,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.52,
+    6.23,
+    -26.24
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -6,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.52,
+    6.59,
+    -26.24
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -6,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.52,
+    6.95,
+    -26.24
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -6,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.38,
+    6.23,
+    -25.81
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -3,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.38,
+    6.59,
+    -25.81
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -3,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.38,
+    6.95,
+    -25.81
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    -3,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.24,
+    6.23,
+    -25.38
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.24,
+    6.59,
+    -25.38
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.24,
+    6.95,
+    -25.38
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.1,
+    6.23,
+    -24.95
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.1,
+    6.59,
+    -24.95
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "position": [
+    159.1,
+    6.95,
+    -24.95
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.2,
+    6.23,
+    -27.1
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.2,
+    6.59,
+    -27.1
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.2,
+    6.95,
+    -27.1
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.34,
+    6.23,
+    -26.67
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.34,
+    6.59,
+    -26.67
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.34,
+    6.95,
+    -26.67
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    15,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.48,
+    6.23,
+    -26.24
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    18,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.48,
+    6.59,
+    -26.24
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    18,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.48,
+    6.95,
+    -26.24
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    18,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.62,
+    6.23,
+    -25.81
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    21,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.62,
+    6.59,
+    -25.81
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    21,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.62,
+    6.95,
+    -25.81
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    21,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.76,
+    6.23,
+    -25.38
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    24,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.76,
+    6.59,
+    -25.38
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    24,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.76,
+    6.95,
+    -25.38
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    24,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.9,
+    6.23,
+    -24.95
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    27,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.9,
+    6.59,
+    -24.95
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    27,
+    0
+   ]
+  },
+  {
+   "position": [
+    164.9,
+    6.95,
+    -24.95
+   ],
+   "size": [
+    0.76,
+    0.34,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9,
+   "rotation": [
+    0,
+    27,
+    0
+   ]
+  },
+  {
+   "position": [
+    162,
+    7.15,
+    -35.15
+   ],
+   "size": [
+    2,
+    0.18,
+    0.77
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    162,
+    6.64,
+    -35.15
+   ],
+   "size": [
+    0.55,
+    0.9,
+    0.48
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    160.52,
+    6.57,
+    -33.6
+   ],
+   "size": [
+    1.6,
+    0.16,
+    0.52
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    160.52,
+    6.3,
+    -33.6
+   ],
+   "size": [
+    1.3,
+    0.41,
+    0.13
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    160.52,
+    6.57,
+    -31.9
+   ],
+   "size": [
+    1.6,
+    0.16,
+    0.52
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    160.52,
+    6.3,
+    -31.9
+   ],
+   "size": [
+    1.3,
+    0.41,
+    0.13
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    163.48,
+    6.57,
+    -33.6
+   ],
+   "size": [
+    1.6,
+    0.16,
+    0.52
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    163.48,
+    6.3,
+    -33.6
+   ],
+   "size": [
+    1.3,
+    0.41,
+    0.13
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    163.48,
+    6.57,
+    -31.9
+   ],
+   "size": [
+    1.6,
+    0.16,
+    0.52
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    163.48,
+    6.3,
+    -31.9
+   ],
+   "size": [
+    1.3,
+    0.41,
+    0.13
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    161.35,
+    7.4,
+    -35.15
+   ],
+   "size": [
+    0.1,
+    0.32,
+    0.1
+   ],
+   "color": "#ddc9a0",
+   "shape": "cylinder",
+   "solid": false
+  },
+  {
+   "position": [
+    161.35,
+    7.62,
+    -35.15
+   ],
+   "size": [
+    0.06,
+    0.12,
+    0.06
+   ],
+   "color": "#ffd28b",
+   "shape": "sphere",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    162.65,
+    7.4,
+    -35.15
+   ],
+   "size": [
+    0.1,
+    0.32,
+    0.1
+   ],
+   "color": "#ddc9a0",
+   "shape": "cylinder",
+   "solid": false
+  },
+  {
+   "position": [
+    162.65,
+    7.62,
+    -35.15
+   ],
+   "size": [
+    0.06,
+    0.12,
+    0.06
+   ],
+   "color": "#ffd28b",
+   "shape": "sphere",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    159.65,
+    6.32,
+    -35.2
+   ],
+   "size": [
+    0.64,
+    0.12,
+    0.9
+   ],
+   "color": "#614f36",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    170.5,
+    3.3,
+    -32
+   ],
+   "size": [
+    4.4,
+    6,
+    4.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    12,
+    0,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    154.99499713246115,
+    3.9499999999999997,
+    -25.58284059526548
+   ],
+   "size": [
+    5.4,
+    7,
+    5.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    19,
+    37,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    162.9179653036983,
+    4.6,
+    -42.45979635084766
+   ],
+   "size": [
+    6.4,
+    8,
+    6.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    26,
+    74,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    168.99705319104794,
+    3.3,
+    -22.873596182414136
+   ],
+   "size": [
+    4.4,
+    9,
+    7.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    33,
+    111,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    153.6299340143265,
+    3.9499999999999997,
+    -33.480538886848834
+   ],
+   "size": [
+    5.4,
+    6,
+    4.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    12,
+    148,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    170.0156694438764,
+    4.6,
+    -37.09892570709816
+   ],
+   "size": [
+    6.4,
+    7,
+    5.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    19,
+    185,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    159.27416877523962,
+    3.3,
+    -21.859987961835486
+   ],
+   "size": [
+    4.4,
+    8,
+    6.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    26,
+    222,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    156.69955280408035,
+    3.9499999999999997,
+    -42.205648412681455
+   ],
+   "size": [
+    5.4,
+    9,
+    7.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    33,
+    259,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    169.9842363775361,
+    4.6,
+    -29.084186311228155
+   ],
+   "size": [
+    6.4,
+    6,
+    4.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    12,
+    296,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    153.2187247111642,
+    3.3,
+    -28.375195963685474
+   ],
+   "size": [
+    4.4,
+    7,
+    5.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    19,
+    333,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    166.4503611003143,
+    3.9499999999999997,
+    -41.51022008561365
+   ],
+   "size": [
+    5.4,
+    8,
+    6.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    26,
+    370,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    165.4417921697581,
+    4.6,
+    -21.02712131388522
+   ],
+   "size": [
+    6.4,
+    9,
+    7.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    33,
+    407,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    154.64569296798132,
+    3.3,
+    -36.26194416655127
+   ],
+   "size": [
+    4.4,
+    6,
+    4.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    12,
+    444,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    171.27841375751646,
+    3.9499999999999997,
+    -34.039862285628466
+   ],
+   "size": [
+    5.4,
+    7,
+    5.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    19,
+    481,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    155.96116862012386,
+    4.6,
+    -23.41032506054954
+   ],
+   "size": [
+    6.4,
+    8,
+    6.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    26,
+    518,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    160.52208776771982,
+    3.3,
+    -43.40463832980584
+   ],
+   "size": [
+    4.4,
+    9,
+    7.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    33,
+    555,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    168.49953659585194,
+    3.9499999999999997,
+    -26.522224535527087
+   ],
+   "size": [
+    5.4,
+    6,
+    4.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    12,
+    592,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    152.5081140199432,
+    4.6,
+    -31.607443581632847
+   ],
+   "size": [
+    6.4,
+    7,
+    5.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    19,
+    629,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    169.4426782234313,
+    3.3,
+    -39.40652015878316
+   ],
+   "size": [
+    4.4,
+    8,
+    6.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    26,
+    666,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    161.46884851382293,
+    3.9499999999999997,
+    -20.512272718299243
+   ],
+   "size": [
+    5.4,
+    9,
+    7.2
+   ],
+   "color": "#a4a18c",
+   "texture": "rockface",
+   "shape": "sphere",
+   "rotation": [
+    33,
+    703,
+    9
+   ],
+   "solid": false
+  },
+  {
+   "position": [
+    -7.87,
+    3.3,
+    -10.7
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    -8.184800000000001,
+    6.45,
+    -10.7
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -7.87,
+    3.3,
+    -6.8
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    -8.184800000000001,
+    6.45,
+    -6.8
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -7.87,
+    3.3,
+    -2.8
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    -8.184800000000001,
+    6.45,
+    -2.8
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -7.87,
+    3.3,
+    1.5
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    -8.184800000000001,
+    6.45,
+    1.5
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -7.87,
+    3.3,
+    6.5
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    -8.184800000000001,
+    6.45,
+    6.5
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.87,
+    3.3,
+    -10.7
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    8.184800000000001,
+    6.45,
+    -10.7
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.87,
+    3.3,
+    -6.8
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    8.184800000000001,
+    6.45,
+    -6.8
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.87,
+    3.3,
+    -2.8
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    8.184800000000001,
+    6.45,
+    -2.8
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.87,
+    3.3,
+    1.5
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    8.184800000000001,
+    6.45,
+    1.5
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    7.87,
+    3.3,
+    6.5
+   ],
+   "size": [
+    0.3,
+    6.6,
+    0.26
+   ],
+   "color": "#fff",
+   "texture": "brick"
+  },
+  {
+   "position": [
+    8.184800000000001,
+    6.45,
+    6.5
+   ],
+   "size": [
+    0.75,
+    0.24,
+    0.28
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.32,
+    6.65,
+    -2
+   ],
+   "size": [
+    0.76,
+    0.24,
+    19.5
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -8.2,
+    0.17,
+    -2
+   ],
+   "size": [
+    0.3,
+    0.34,
+    19.25
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    8.32,
+    6.65,
+    -2
+   ],
+   "size": [
+    0.76,
+    0.24,
+    19.5
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    8.2,
+    0.17,
+    -2
+   ],
+   "size": [
+    0.3,
+    0.34,
+    19.25
+   ],
+   "color": "#fff",
+   "texture": "chapel_stone",
+   "tile_scale": 0.9
+  },
+  {
+   "position": [
+    0,
+    6.65,
+    -11.5
+   ],
+   "size": [
+    16.65,
+    0.24,
+    0.55
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    0,
+    6.65,
+    7.5
+   ],
+   "size": [
+    16.65,
+    0.24,
+    0.55
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -9.9,
+    0.32,
+    -9
+   ],
+   "size": [
+    1.3,
+    0.64,
+    0.58
+   ],
+   "color": "#a98c65",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -10.38,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -10.14,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.9,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.66,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.42,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.9,
+    0.32,
+    1
+   ],
+   "size": [
+    1.3,
+    0.64,
+    0.58
+   ],
+   "color": "#a98c65",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -10.38,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -10.14,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.9,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.66,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.42,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.9,
+    0.32,
+    6.3
+   ],
+   "size": [
+    1.3,
+    0.64,
+    0.58
+   ],
+   "color": "#a98c65",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -10.38,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -10.14,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.9,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.66,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -9.42,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.9,
+    0.32,
+    -9
+   ],
+   "size": [
+    1.3,
+    0.64,
+    0.58
+   ],
+   "color": "#a98c65",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    9.42,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.66,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.9,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    10.14,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    10.38,
+    0.78,
+    -9
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.9,
+    0.32,
+    1
+   ],
+   "size": [
+    1.3,
+    0.64,
+    0.58
+   ],
+   "color": "#a98c65",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    9.42,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.66,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.9,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    10.14,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    10.38,
+    0.78,
+    1
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.9,
+    0.32,
+    6.3
+   ],
+   "size": [
+    1.3,
+    0.64,
+    0.58
+   ],
+   "color": "#a98c65",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    9.42,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.66,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    9.9,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    10.14,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    10.38,
+    0.78,
+    6.3
+   ],
+   "size": [
+    0.3,
+    0.44,
+    0.36
+   ],
+   "color": "#527641",
+   "shape": "sphere",
+   "solid": false
+  },
+  {
+   "position": [
+    -10.8,
+    0.55,
+    -5
+   ],
+   "size": [
+    0.62,
+    0.18,
+    2
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    -11.07,
+    0.92,
+    -5
+   ],
+   "size": [
+    0.12,
+    0.6,
+    2
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    -10.8,
+    0.24,
+    -5.7
+   ],
+   "size": [
+    0.4,
+    0.48,
+    0.13
+   ],
+   "color": "#55524a"
+  },
+  {
+   "position": [
+    -10.8,
+    0.24,
+    -4.3
+   ],
+   "size": [
+    0.4,
+    0.48,
+    0.13
+   ],
+   "color": "#55524a"
+  },
+  {
+   "position": [
+    10.8,
+    0.55,
+    -5
+   ],
+   "size": [
+    0.62,
+    0.18,
+    2
+   ],
+   "color": "#fff",
+   "texture": "wood"
+  },
+  {
+   "position": [
+    11.07,
+    0.92,
+    -5
+   ],
+   "size": [
+    0.12,
+    0.6,
+    2
+   ],
+   "color": "#fff",
+   "texture": "beam"
+  },
+  {
+   "position": [
+    10.8,
+    0.24,
+    -5.7
+   ],
+   "size": [
+    0.4,
+    0.48,
+    0.13
+   ],
+   "color": "#55524a"
+  },
+  {
+   "position": [
+    10.8,
+    0.24,
+    -4.3
+   ],
+   "size": [
+    0.4,
+    0.48,
+    0.13
+   ],
+   "color": "#55524a"
+  },
+  {
+   "position": [
+    -11.65,
+    0.62,
+    -3
+   ],
+   "size": [
+    0.16,
+    1.24,
+    0.16
+   ],
+   "color": "#5e4d39"
+  },
+  {
+   "position": [
+    -11.65,
+    1.3,
+    -3
+   ],
+   "size": [
+    0.3,
+    0.28,
+    0.3
+   ],
+   "color": "#f2d5a1",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -11.65,
+    1.48,
+    -3
+   ],
+   "size": [
+    0.4,
+    0.08,
+    0.4
+   ],
+   "color": "#4b453a"
+  },
+  {
+   "position": [
+    11.65,
+    0.62,
+    -3
+   ],
+   "size": [
+    0.16,
+    1.24,
+    0.16
+   ],
+   "color": "#5e4d39"
+  },
+  {
+   "position": [
+    11.65,
+    1.3,
+    -3
+   ],
+   "size": [
+    0.3,
+    0.28,
+    0.3
+   ],
+   "color": "#f2d5a1",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    11.65,
+    1.48,
+    -3
+   ],
+   "size": [
+    0.4,
+    0.08,
+    0.4
+   ],
+   "color": "#4b453a"
+  },
+  {
+   "position": [
+    -11.65,
+    0.62,
+    10
+   ],
+   "size": [
+    0.16,
+    1.24,
+    0.16
+   ],
+   "color": "#5e4d39"
+  },
+  {
+   "position": [
+    -11.65,
+    1.3,
+    10
+   ],
+   "size": [
+    0.3,
+    0.28,
+    0.3
+   ],
+   "color": "#f2d5a1",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -11.65,
+    1.48,
+    10
+   ],
+   "size": [
+    0.4,
+    0.08,
+    0.4
+   ],
+   "color": "#4b453a"
+  },
+  {
+   "position": [
+    11.65,
+    0.62,
+    10
+   ],
+   "size": [
+    0.16,
+    1.24,
+    0.16
+   ],
+   "color": "#5e4d39"
+  },
+  {
+   "position": [
+    11.65,
+    1.3,
+    10
+   ],
+   "size": [
+    0.3,
+    0.28,
+    0.3
+   ],
+   "color": "#f2d5a1",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    11.65,
+    1.48,
+    10
+   ],
+   "size": [
+    0.4,
+    0.08,
+    0.4
+   ],
+   "color": "#4b453a"
+  },
+  {
+   "position": [
+    -5,
+    0.62,
+    18.1
+   ],
+   "size": [
+    0.16,
+    1.24,
+    0.16
+   ],
+   "color": "#5e4d39"
+  },
+  {
+   "position": [
+    -5,
+    1.3,
+    18.1
+   ],
+   "size": [
+    0.3,
+    0.28,
+    0.3
+   ],
+   "color": "#f2d5a1",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    -5,
+    1.48,
+    18.1
+   ],
+   "size": [
+    0.4,
+    0.08,
+    0.4
+   ],
+   "color": "#4b453a"
+  },
+  {
+   "position": [
+    5,
+    0.62,
+    18.1
+   ],
+   "size": [
+    0.16,
+    1.24,
+    0.16
+   ],
+   "color": "#5e4d39"
+  },
+  {
+   "position": [
+    5,
+    1.3,
+    18.1
+   ],
+   "size": [
+    0.3,
+    0.28,
+    0.3
+   ],
+   "color": "#f2d5a1",
+   "glow": true,
+   "solid": false
+  },
+  {
+   "position": [
+    5,
+    1.48,
+    18.1
+   ],
+   "size": [
+    0.4,
+    0.08,
+    0.4
+   ],
+   "color": "#4b453a"
+  },
+  {
+   "position": [
+    -6.6,
+    1.02,
+    -4.6
+   ],
+   "size": [
+    0.4,
+    0.12,
+    0.95
+   ],
+   "color": "#172d44",
+   "action": {
+    "type": "shortcut",
+    "key": "media_0",
+    "target": "com.spotify.music"
+   },
+   "label": "Musica",
+   "show_label": false
+  },
+  {
+   "position": [
+    6.6,
+    1.05,
+    -4.6
+   ],
+   "size": [
+    0.42,
+    0.15,
+    0.65
+   ],
+   "color": "#3b434e",
+   "action": {
+    "type": "shortcut",
+    "key": "games_0",
+    "target": ""
+   },
+   "label": "Gamepad",
+   "show_label": false
+  },
+  {
+   "position": [
+    0,
+    1.11,
+    -9.6
+   ],
+   "size": [
+    0.83,
+    0.08,
+    0.3
+   ],
+   "color": "#2a333b",
+   "action": {
+    "type": "panel",
+    "target": "apps"
+   },
+   "label": "Tastiera",
+   "show_label": false
+  },
+  {
+   "position": [
+    -0.312,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    -0.23399999999999999,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    -0.156,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    -0.078,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    0,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    0.078,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    0.156,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    0.23399999999999999,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
+  },
+  {
+   "position": [
+    0.312,
+    1.16,
+    -9.6
+   ],
+   "size": [
+    0.052,
+    0.02,
+    0.22
+   ],
+   "color": "#a6b0bd",
+   "solid": false
   }
  ]
 }

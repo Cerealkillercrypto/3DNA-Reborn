@@ -403,6 +403,7 @@ func load_world(id: String) -> void:
 		decorate_lighting()
 		create_nature()
 		create_hinterland()
+		create_rockscape()
 		create_stars()
 		create_rain()
 		climate_rng.randomize()
@@ -807,6 +808,7 @@ func edit_shortcut(kind: String, key: String, default_name: String, default_targ
 			shortcut_labels[key].text = name_edit.text.strip_edges()
 		show_panel(kind)
 	)
+	add_menu_button(menu_body, "Scegli app installata", open_installed_apps.bind(kind,key,default_name,default_target))
 	add_menu_button(menu_body, "Annulla", show_panel.bind(kind))
 
 func open_shortcut(key: String, fallback: String) -> void:
@@ -994,30 +996,33 @@ func toggle_flight() -> void:
 # Irregular ridge mesh with continuous slopes and per-vertex shading.
 func mountain_point(a: float, t: float) -> Vector3:
 	var r := lerpf(34.0, 142.0, t)
-	var ridge := 23.0 + 9.0 * sin(a * 3.0 + 0.7) + 5.5 * sin(a * 7.0 - 0.5) + 2.0 * cos(a * 13.0)
-	var profile := pow(maxf(0.0, sin(t * PI)), 1.55)
+	var ridge := 30.0 + 13.0 * sin(a * 3.0 + 0.7) + 8.0 * sin(a * 7.0 - 0.5) + 4.0 * cos(a * 13.0)
+	var profile := pow(maxf(0.0, sin(t * PI)), 1.18)
 	var detail := (sin(a * 19.0 + t * 9.0) + cos(a * 11.0 - t * 21.0)) * 2.0 * profile
-	detail += 0.65 * sin(a * 39.0 + t * 36.0) * profile
+	detail += 1.8 * sin(a * 39.0 + t * 36.0) * profile
+	detail += 1.4 * cos(a * 64.0 - t * 26.0) * profile
 	return Vector3(cos(a) * r, -2.35 + ridge * profile + detail, sin(a) * r)
 
 func mountain_vertex(st: SurfaceTool, p: Vector3) -> void:
 	var mix_value := clampf((p.y + 2.0) / 28.0, 0.0, 1.0)
-	var low := Color("#779358")
-	var high := Color("#b0a89a")
+	var low := Color("#80985b")
+	var high := Color("#c0b9a7")
 	var shade := 0.82 + 0.18 * sin(p.x * 0.18 + p.z * 0.11) + 0.07 * cos(p.z * 0.9 - p.x * 0.5)
-	st.set_color(low.lerp(high, mix_value) * Color(shade, shade, shade))
+	var strata := 0.5 + 0.5 * sin(p.x * 0.17 + p.z * 0.21 + p.y * 0.72)
+	var color := low.lerp(high, clampf(mix_value * 1.2 + strata * 0.16, 0.0, 1.0))
+	st.set_color(color * Color(shade, shade, shade))
 	st.set_uv(Vector2(p.x, p.z) * 0.24)
 	st.add_vertex(p)
 
 func create_mountain_landscape() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in range(160):
-		var a := TAU * float(i) / 160.0
-		var b := TAU * float(i + 1) / 160.0
-		for j in range(24):
-			var t := float(j) / 24.0
-			var u := float(j + 1) / 24.0
+	for i in range(224):
+		var a := TAU * float(i) / 224.0
+		var b := TAU * float(i + 1) / 224.0
+		for j in range(36):
+			var t := float(j) / 36.0
+			var u := float(j + 1) / 36.0
 			var p := mountain_point(a, t)
 			var q := mountain_point(b, t)
 			var r := mountain_point(a, u)
@@ -1105,11 +1110,13 @@ func show_poster(id: String) -> void:
 	preview.custom_minimum_size = Vector2(0, 210)
 	menu_body.add_child(preview)
 	add_menu_button(menu_body, "Scegli fotografia dal tablet", pick_poster)
+	add_menu_button(menu_body, "Apri file locale (alternativa)", pick_local_poster)
 	add_menu_button(menu_body, "Ripristina quadro originale Reborn", reset_poster.bind(id))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func pick_poster() -> void:
 	import_mode = "poster"
+	import_dialog.use_native_dialog = true
 	var filters := PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini;image/png,image/jpeg,image/webp"])
 	if OS.get_name() == "Android" and DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE):
 		var err := DisplayServer.file_dialog_show("Scegli una foto", OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), "", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, filters, photo_picker_result)
@@ -1121,7 +1128,7 @@ func import_poster(path: String) -> void:
 	var image := read_photo(path)
 	if image == null or image.is_empty():
 		var failure := Label.new()
-		failure.text = "Foto non leggibile. Prova un JPG o PNG salvato sul dispositivo."
+		failure.text = "Foto non leggibile. Prova un JPG o PNG in Download. Sorgente: " + ("URI Android" if path.begins_with("content://") else "file locale")
 		failure.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		menu_body.add_child(failure)
 		return
@@ -1627,3 +1634,73 @@ func create_hinterland() -> void:
 	land.create_trimesh_collision()
 	for shape_node in land.find_children("*", "CollisionShape3D", true, false):
 		if shape_node.shape is ConcavePolygonShape3D: shape_node.shape.backface_collision = true
+
+func create_rockscape() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11029
+	var rock_mesh := SphereMesh.new()
+	rock_mesh.radius = 1.0
+	rock_mesh.height = 2.0
+	rock_mesh.radial_segments = 7
+	rock_mesh.rings = 4
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = load("res://materials/rockface.svg") as Texture2D
+	mat.albedo_color = Color("#d0c9b3")
+	mat.roughness = 1.0
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	mat.uv1_scale = Vector3.ONE * 0.7
+	rock_mesh.material = mat
+	var group := MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = rock_mesh
+	mm.instance_count = 180
+	for i in range(180):
+		var a := rng.randf_range(0.0, TAU)
+		var t := rng.randf_range(0.12, 0.78)
+		var p := mountain_point(a,t)
+		var size := Vector3(rng.randf_range(0.6,3.8), rng.randf_range(0.5,2.4), rng.randf_range(0.8,3.5))
+		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP,a).scaled(size),p))
+	group.multimesh = mm
+	group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(group)
+
+func open_installed_apps(kind: String, key: String, name_value: String, target: String) -> void:
+	start_menu("SCEGLI APPLICAZIONE")
+	add_menu_button(menu_body, "Inserisci nome o indirizzo manualmente", edit_shortcut.bind(kind,key,name_value,target))
+	if OS.get_name() == "Android" and Engine.has_singleton("AndroidRuntime") and Engine.has_singleton("JavaClassWrapper"):
+		var runtime = Engine.get_singleton("AndroidRuntime")
+		var activity = runtime.getActivity()
+		var wrapper = Engine.get_singleton("JavaClassWrapper")
+		var manager = activity.getPackageManager()
+		var intent = wrapper.wrap("android.content.Intent").Intent()
+		intent.setAction("android.intent.action.MAIN")
+		intent.addCategory("android.intent.category.LAUNCHER")
+		var entries = manager.queryIntentActivities(intent, 0)
+		if entries != null:
+			for i in range(mini(int(entries.size()), 250)):
+				var entry = entries.get(i)
+				if entry == null: continue
+				var info = entry.activityInfo
+				if info == null: continue
+				var package_name := str(info.packageName)
+				var app_name := str(entry.loadLabel(manager))
+				add_menu_button(menu_body, app_name, assign_installed_app.bind(kind,key,app_name,package_name))
+	add_menu_button(menu_body, "Torna", show_panel.bind(kind))
+
+func assign_installed_app(kind: String, key: String, app_name: String, package_name: String) -> void:
+	prefs.set_value("shortcut_names",key,app_name)
+	prefs.set_value("shortcuts",key,package_name)
+	prefs.save("user://reborn.cfg")
+	if shortcut_labels.has(key) and is_instance_valid(shortcut_labels[key]):
+		shortcut_labels[key].text = app_name
+	show_panel(kind)
+
+func pick_local_poster() -> void:
+	import_mode = "poster"
+	import_dialog.use_native_dialog = false
+	import_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	import_dialog.filters = PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini"])
+	import_dialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	import_dialog.popup_centered_ratio(0.85)

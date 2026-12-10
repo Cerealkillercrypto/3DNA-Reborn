@@ -29,3 +29,7 @@ Real wall openings and transparent panoramic glazing; revised stair clearance an
 ## 0.9 Beyond the Valley
 
 Godot 4.6.1 (SAF file access); native photo selection with local storage and Android launcher on UI thread. Independent automatic day/night and randomized weather with 8-second sky/light/fog transitions, clear/cloudy/fog/rain/storm presets and lightweight outdoor rain, three graphics quality profiles, irregular instanced forest canopy, expanded terrain, an explorable stone hermitage beyond the basin, new original stone/slate textures and console details. Hermitage has a simple interior; crypt and path across the lake remain future work. Style B is an artistic direction, not a fully achieved rendering. No external proprietary assets. Android device tests and persistent signing remain outstanding.
+
+## 0.10 Exterior Fidelity
+
+Rebuilt chapel exterior following the supplied image: taller stone nave, gabled slate roof, recessed upper arch, projecting Romanesque entrance with concentric arches and columns, approach walls and rocks. Interior remains provisional until the floor plan arrives. Mountain mesh and rocky detail expanded; exterior timber trim, planters, seating, lanterns and console details. Added experimental installed-app selector (Android package visibility may limit results), alternate local photo picker and failure diagnostics. Climate retained. Still an approximate low-cost reconstruction, not the concept render. Device testing and stable signing outstanding.
