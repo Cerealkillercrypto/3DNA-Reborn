@@ -33,3 +33,7 @@ Godot 4.6.1 (SAF file access); native photo selection with local storage and And
 ## 0.10 Exterior Fidelity
 
 Rebuilt chapel exterior following the supplied image: taller stone nave, gabled slate roof, recessed upper arch, projecting Romanesque entrance with concentric arches and columns, approach walls and rocks. Interior remains provisional until the floor plan arrives. Mountain mesh and rocky detail expanded; exterior timber trim, planters, seating, lanterns and console details. Added experimental installed-app selector (Android package visibility may limit results), alternate local photo picker and failure diagnostics. Climate retained. Still an approximate low-cost reconstruction, not the concept render. Device testing and stable signing outstanding.
+
+## 0.11 Architectural Rebirth
+
+Reconstructed chamfered front facade with real glass, expanded upper terrace with umbrella and telescope, chamfered deck, pitched roof and roof observatory. Preserves working launcher niches and weather. Enlarged the image-inspired hermitage to fit furnished domestic rooms and a real staircase to eight connected underground chambers; the dungeon is in the same scene, not a teleport. Terrain has a stairwell opening. Dungeon floor plan is adapted from the image, not a dimensionally exact survey. CPU-side connectivity check passed for the floor-cell layout; device traversal, lighting, art fidelity and Android integrations still need testing. No paid assets or services.

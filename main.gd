@@ -65,6 +65,7 @@ var climate_tween: Tween
 var rain: CPUParticles3D
 var nature_groups: Array[MultiMeshInstance3D] = []
 var graphics_quality := "balanced"
+var sanctuary_lights: Array[OmniLight3D] = []
 
 func _ready() -> void:
 	var environment_node := WorldEnvironment.new()
@@ -380,6 +381,7 @@ func load_world(id: String) -> void:
 	poster_sprites.clear()
 	room_lights.clear()
 	exterior_lights.clear()
+	sanctuary_lights.clear()
 	nature_groups.clear()
 	rain = null
 	if climate_tween != null and climate_tween.is_valid(): climate_tween.kill()
@@ -404,6 +406,7 @@ func load_world(id: String) -> void:
 		create_nature()
 		create_hinterland()
 		create_rockscape()
+		create_sanctuary_lights()
 		create_stars()
 		create_rain()
 		climate_rng.randomize()
@@ -1334,6 +1337,7 @@ func _process(delta: float) -> void:
 		water_material.set_shader_parameter("phase", scene_clock)
 	if current_world == "loft":
 		update_climate(delta)
+		update_sanctuary_lights()
 
 func show_exterior() -> void:
 	start_menu("MONDO ESTERNO / LOFT")
@@ -1476,7 +1480,7 @@ func update_climate(delta: float) -> void:
 			changed = true
 	if changed: apply_climate(true)
 	if is_instance_valid(rain):
-		var inside := absf(player.position.x) < 8.0 and player.position.z > -11.5 and player.position.z < 7.5 and player.position.y < 6.6
+		var inside := (absf(player.position.x) < 8.0 and player.position.z > -11.5 and player.position.z < 7.5 and player.position.y < 6.6) or (absf(player.position.x-162.0) < 5.0 and absf(player.position.z+32.0) < 7.0 and player.position.y < 13.0) or (player.position.x > 145.0 and player.position.y < 5.9)
 		rain.position = player.position + Vector3(0, 7.0, 0)
 		rain.emitting = not inside and weather in ["rain", "storm"]
 
@@ -1604,9 +1608,9 @@ func create_foliage_mesh() -> ArrayMesh:
 func hinterland_height(x: float, z: float) -> float:
 	var d := Vector2((x-161.0)/27.0, (z+32.0)/24.0).length()
 	var h := 8.0 * maxf(0.0, 1.0-d)
-	if absf(x-162.0) < 7.5 and absf(z+32.0) < 7.5:
+	if absf(x-162.0) < 10.5 and absf(z+32.0) < 10.5:
 		return 6.0
-	var blend := clampf((maxf(absf(x-162.0),absf(z+32.0))-7.5)/7.0,0.0,1.0)
+	var blend := clampf((maxf(absf(x-162.0),absf(z+32.0))-10.5)/7.0,0.0,1.0)
 	return lerpf(6.0, -1.8+h, blend)
 
 func create_hinterland() -> void:
@@ -1616,6 +1620,9 @@ func create_hinterland() -> void:
 		for iz in range(28):
 			var x := 130.0 + ix * 2.0
 			var z := -60.0 + iz * 2.0
+			# Leave an actual hole for the stairwell through the terrain.
+			if x >= 164.0 and x < 166.0 and z >= -44.0 and z < -30.0:
+				continue
 			var p := Vector3(x,hinterland_height(x,z),z)
 			var q := Vector3(x+2,hinterland_height(x+2,z),z)
 			var r := Vector3(x,hinterland_height(x,z+2),z+2)
@@ -1704,3 +1711,20 @@ func pick_local_poster() -> void:
 	import_dialog.filters = PackedStringArray(["*.png,*.jpg,*.jpeg,*.webp;Immagini"])
 	import_dialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
 	import_dialog.popup_centered_ratio(0.85)
+
+func create_sanctuary_lights() -> void:
+	for p in [Vector3(158.9,8.0,-29.3),Vector3(159.0,8.1,-36.6),Vector3(162.6,8.2,-34.5),Vector3(165,4.1,-35.0),Vector3(165,1.4,-40.0),Vector3(165,0.5,-48),Vector3(154.5,0.5,-60),Vector3(173.5,0.5,-59),Vector3(153,0.5,-50.5),Vector3(174,0.5,-49.5),Vector3(151,0.5,-40.5),Vector3(175,0.5,-40.5),Vector3(160,0.5,-41.0)]:
+		var lamp := OmniLight3D.new()
+		lamp.position = p
+		lamp.light_color = Color("#ffc18c")
+		lamp.light_energy = 1.25
+		lamp.omni_range = 6.5
+		lamp.omni_attenuation = 1.1
+		world.add_child(lamp)
+		sanctuary_lights.append(lamp)
+
+func update_sanctuary_lights() -> void:
+	var near := player.position.x > 139.0
+	for lamp in sanctuary_lights:
+		if is_instance_valid(lamp):
+			lamp.visible = near and lamp.position.distance_squared_to(player.position) < 400.0
