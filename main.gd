@@ -855,7 +855,10 @@ func interact() -> void:
 	match action.get("type", ""):
 		"object_link":
 			var key := str(action.get("key",""))
-			if key in ["earth80_batmobile_terminal","earth80_suit_terminal","earth80_batwing_terminal"] or key.begins_with("earth80_import_capsule_"):
+			if key in ["earth80_batmobile_terminal","private_batmobile_1989"]:
+				show_batmobile_selector()
+				return
+			if key in ["earth80_suit_terminal","earth80_batwing_terminal"] or key.begins_with("earth80_import_capsule_"):
 				show_private_assets()
 				return
 			var target := str(prefs.get_value("shortcuts",key,""))
@@ -2194,6 +2197,13 @@ func reborn_places() -> void:
 
 func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> bool:
 	var key := str(item.get("model",""))
+	if key == "private_batmobile_1989" and current_world == "earth80_garage":
+		key = str(prefs.get_value("earth80", "vehicle", "private_batmobile_1989"))
+		if not VEHICLE_PREVIEWS.has(key):
+			key = "private_batmobile_1989"
+		if place_private_asset(body, key, dimensions):
+			return true
+		key = str(VEHICLE_PREVIEWS[key])
 	if key.begins_with("private_"):
 		if place_private_asset(body, key, dimensions): return true
 		key = str(item.get("fallback_model", ""))
@@ -2233,8 +2243,37 @@ func reborn_edit(key: String, default_name: String, default_target: String = "")
 	add_menu_button(menu_body,"Annulla",menu.hide)
 
 # Private models are imported on the device; never published in an APK or GitHub.
+const VEHICLE_PREVIEWS = {
+	"private_batmobile_1989": "preview_turbine_coupe",
+	"private_batmobile_retro": "preview_retro_roadster",
+	"private_batmobile_armored": "preview_armored_coupe"
+}
+
+func select_batmobile(key: String) -> void:
+	if not VEHICLE_PREVIEWS.has(key):
+		return
+	prefs.set_value("earth80", "vehicle", key)
+	prefs.save("user://reborn.cfg")
+	menu.hide()
+	load_world.call_deferred("earth80_garage")
+
+func show_batmobile_selector() -> void:
+	start_menu("GARAGE / SCEGLI VEICOLO")
+	var note := Label.new()
+	note.text = "Scegli una ricostruzione inclusa o sostituiscila con un GLB personale. Il modello resta sul piedistallo."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(note)
+	for key in VEHICLE_PREVIEWS:
+		var suffix := " (GLB personale)" if FileAccess.file_exists("user://private_assets/" + str(key) + ".glb") else " (ricostruzione inclusa)"
+		add_menu_button(menu_body, str(PRIVATE_ASSETS[key]) + suffix, select_batmobile.bind(str(key)))
+	add_menu_button(menu_body, "Importa modelli GLB", show_private_assets)
+	add_menu_button(menu_body, "Batmobile 1989 gratuita — itch.io", open_asset_source.bind("https://danielbeltrans2.itch.io/bat-mobile-1989"))
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
 const PRIVATE_ASSETS = {
 	"private_batmobile_1989": "Batmobile 1989",
+	"private_batmobile_retro": "Batmobile retro",
+	"private_batmobile_armored": "Batmobile corazzata",
 	"private_batwing_1989": "Batwing 1989",
 	"private_batsuit_1989": "Costume / armatura 1989",
 	"private_batsuit_classic": "Costume classico",
