@@ -5,7 +5,15 @@
     "gothic_bed": "GothicBed_01",
     "gothic_chandelier": "Chandelier_03",
     "grandfather_clock": "vintage_grandfather_clock_01",
-    "industrial_pipes": "modular_industrial_pipes_01"
+    "industrial_pipes": "modular_industrial_pipes_01",
+    "tool_chest": "metal_tool_chest",
+    "drill_press": "old_drill_press",
+    "power_box": "power_box_01",
+    "metal_desk": "metal_office_desk",
+    "steel_shelves": "steel_frame_shelves_03",
+    "security_camera": "security_camera_01",
+    "generator": "portable_generator",
+    "tool_cart": "tool_cart"
   },
   "ambientcg": {
     "gothic_parquet": "WoodFloor011",
@@ -79,7 +87,15 @@
     },
     {
       "key": "private_batsuit_1989",
-      "url": "https://sketchfab.com/tags/batman"
+      "url": "https://sketchfab.com/models/23336e8c3d3d4ab89e4a27a5836c3601"
+    },
+    {
+      "key": "private_batsuit_arkham",
+      "url": "https://sketchfab.com/3d-models/batsuit-v803-textured-and-rigged-f398f70b04714821b15dc68c18f1da15"
+    },
+    {
+      "key": "private_batsuit_modern",
+      "url": "https://sketchfab.com/3d-models/the-batman-suit-textured-and-rigged-dd74b89b034148c6a44d8f3b034219f3"
     }
   ]
 }

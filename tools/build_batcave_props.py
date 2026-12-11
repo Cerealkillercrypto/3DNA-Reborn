@@ -1,0 +1,122 @@
+"""Original stylized backup models. No third-party Batman meshes are downloaded.
+Blender coordinates are Z-up; export normalized props for the Godot asset engine.
+"""
+import bpy, math, pathlib
+from mathutils import Vector
+out=pathlib.Path("models");out.mkdir(exist_ok=True)
+def reset():
+    bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
+def mat(name,rgb,metal=0,rough=.45):
+    m=bpy.data.materials.new(name);m.diffuse_color=(*rgb,1);m.use_nodes=True
+    p=m.node_tree.nodes.get("Principled BSDF")
+    p.inputs["Base Color"].default_value=(*rgb,1)
+    p.inputs["Metallic"].default_value=metal;p.inputs["Roughness"].default_value=rough
+    return m
+def finish(o,m):
+    o.data.materials.append(m)
+    return o
+def ell(name,pos,scale,m):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=pos)
+    o=bpy.context.object;o.name=name;o.scale=scale
+    for p in o.data.polygons:p.use_smooth=True
+    return finish(o,m)
+def cyl(name,pos,r,depth,m,rot=(0,0,0),vertices=32):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices,radius=r,depth=depth,location=pos,rotation=rot)
+    o=bpy.context.object;o.name=name;return finish(o,m)
+def taper(name,a,b,r1,r2,m):
+    a,b=Vector(a),Vector(b);v=b-a
+    bpy.ops.mesh.primitive_cone_add(vertices=20,radius1=r1,radius2=r2,depth=v.length,location=(a+b)/2)
+    o=bpy.context.object;o.name=name;o.rotation_euler=v.to_track_quat("Z","Y").to_euler()
+    return finish(o,m)
+def mesh(name,verts,faces,m):
+    data=bpy.data.meshes.new(name);data.from_pydata(verts,[],faces);data.update()
+    o=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(o);return finish(o,m)
+def panel(name,verts,m):
+    o=mesh(name,verts,[tuple(range(len(verts)))],m)
+    mod=o.modifiers.new("Metal thickness","SOLIDIFY");mod.thickness=.035
+    return o
+def export(key):
+    bpy.context.view_layer.update()
+    objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+    points=[o.matrix_world@Vector(v) for o in objects for v in o.bound_box]
+    lo=Vector(tuple(min(v[i] for v in points) for i in range(3)))
+    hi=Vector(tuple(max(v[i] for v in points) for i in range(3)))
+    center=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+    for o in objects:
+        # Apply modifiers before transforming to normalized coordinates.
+        bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o
+        bpy.ops.object.convert(target="MESH")
+        mw=o.matrix_world.copy()
+        o.data.transform(mw)
+        from mathutils import Matrix
+        o.matrix_world=Matrix.Identity(4)
+        for v in o.data.vertices:
+            for i in range(3):v.co[i]=(v.co[i]-center[i])/max(hi[i]-lo[i],.001)
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.export_scene.gltf(filepath=str(out/("prop_"+key+".glb")),export_format="GLB",use_selection=True)
+    print("ORIGINAL_PREVIEW_MODEL",key,flush=True)
+black=mat("Graphite body",(.025,.032,.043),.78,.27)
+steel=mat("Machined steel",(.18,.22,.27),.85,.3)
+rubber=mat("Rubber",(.018,.019,.022),0,.87)
+glass=mat("Smoked canopy",(.035,.075,.11),.5,.12)
+red=mat("Rear lamps",(.58,.018,.02),.2,.22)
+white=mat("Headlights",(.72,.79,.83),.2,.2)
+gold=mat("Muted gold",(.54,.37,.09),.65,.4)
+# Long, sculpted turbine coupe; original approximation, not a licensed film mesh.
+reset()
+sections=[(-3.2,.42,.28,.53),(-2.75,.78,.26,.68),(-1.85,1.04,.22,.87),(-.7,1.12,.22,.94),(.5,1.08,.22,.88),(1.6,1.02,.22,.86),(2.65,.85,.25,.72),(3.1,.55,.31,.59)]
+verts=[]
+for y,w,b,t in sections:
+    for x,z in [(-w*.8,b),(-w,b+.16),(-w*.96,t-.12),(-w*.62,t),(w*.62,t),(w*.96,t-.12),(w,b+.16),(w*.8,b)]:verts.append((x,y,z))
+faces=[tuple(reversed(range(8))),tuple(range((len(sections)-1)*8,len(sections)*8))]
+for i in range(len(sections)-1):
+    for k in range(8):faces.append((i*8+k,i*8+(k+1)%8,(i+1)*8+(k+1)%8,(i+1)*8+k))
+o=mesh("Sculpted body",verts,faces,black)
+be=o.modifiers.new("Rounded bodywork","BEVEL");be.width=.10;be.segments=3
+o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
+ell("Canopy",(0,.38,.96),(.69,1.04,.39),glass)
+for x in [-1,1]:
+    for y in [-1.8,1.75]:
+        cyl("Tyre",(x,y,.43),.48,.38,rubber,(0,math.pi/2,0))
+        cyl("Wheel rim",(x*1.20,y,.43),.29,.07,steel,(0,math.pi/2,0))
+        cyl("Hub",(x*1.25,y,.43),.12,.08,black,(0,math.pi/2,0))
+    ell("Wheel housing",(x*.83,-1.7,.76),(.34,.95,.30),black)
+    ell("Rear wheel housing",(x*.83,1.78,.77),(.34,1.02,.31),black)
+    panel("Swept rear fin",[(x*.93,.65,.82),(x*.95,2.85,.72),(x*.95,3.05,1.7),(x*.95,2.22,1.36)],black)
+    ell("Headlamp",(x*.52,-2.79,.58),(.19,.13,.09),white)
+    ell("Tail lamp",(x*.48,2.91,.54),(.18,.08,.08),red)
+    for k in range(5):ell("Side intake",(x*1.035,-.55+k*.16,.58),(.035,.055,.12),steel)
+cyl("Intake rim",(0,-3.15,.59),.34,.14,steel,(math.pi/2,0,0))
+cyl("Turbine interior",(0,-3.24,.59),.25,.04,rubber,(math.pi/2,0,0))
+cyl("Turbine hub",(0,-3.28,.59),.09,.07,steel,(math.pi/2,0,0))
+for i in range(12):
+    a=i*math.tau/12
+    taper("Intake blade",(.08*math.cos(a),-3.28,.59+.08*math.sin(a)),(.22*math.cos(a+.2),-3.28,.59+.22*math.sin(a+.2)),.022,.025,steel)
+cyl("Rear exhaust",(0,3.06,.57),.23,.26,steel,(math.pi/2,0,0))
+export("preview_turbine_coupe")
+# Original armored mannequins, variations of finish and cape for display only.
+for key,colors in [("classic",((.16,.19,.25),(.025,.055,.12))),("1989",((.035,.037,.04),(.014,.017,.024))),("1992",((.065,.07,.08),(.022,.024,.03))),("animated",((.24,.26,.3),(.025,.045,.095))),("begins",((.06,.075,.08),(.028,.03,.036))),("modern",((.13,.14,.15),(.028,.03,.034))),("arkham",((.12,.14,.18),(.035,.045,.062))),("robin",((.29,.035,.043),(.06,.17,.075)))]:
+    reset()
+    suit=mat("Suit "+key,colors[0],.25,.48);cape=mat("Cape "+key,colors[1],0,.7)
+    ell("Torso",(0,0,1.39),(.32,.18,.38),suit)
+    ell("Waist",(0,0,1.11),(.22,.15,.22),suit)
+    ell("Pelvis",(0,0,.98),(.23,.15,.16),cape)
+    ell("Helmet",(0,-.015,1.94),(.145,.145,.20),cape)
+    taper("Neck",(0,0,1.65),(0,0,1.81),.115,.10,cape)
+    for x in [-1,1]:
+        ell("Chest plate",(x*.14,-.125,1.52),(.18,.08,.13),suit)
+        ell("Shoulder armor",(x*.34,0,1.57),(.14,.15,.17),suit)
+        taper("Upper arm",(x*.34,0,1.52),(x*.40,0,1.26),.11,.087,suit)
+        taper("Gauntlet",(x*.40,0,1.27),(x*.43,-.01,1.01),.09,.075,cape)
+        ell("Glove",(x*.43,-.01,.96),(.075,.075,.095),cape)
+        taper("Thigh",(x*.12,0,.99),(x*.15,0,.53),.14,.095,suit)
+        taper("Boot",(x*.15,0,.53),(x*.16,0,.12),.10,.09,cape)
+        ell("Foot",(x*.16,-.055,.09),(.11,.18,.09),cape)
+        ell("Eye",(x*.054,-.144,1.96),(.034,.009,.012),white)
+        if key!="robin":taper("Cowl ear",(x*.105,0,2.06),(x*.13,.015,2.27),.054,.004,cape)
+    for z in [1.32,1.22]:
+        for x in [-.075,.075]:ell("Abdominal plate",(x,-.15,z),(.075,.045,.047),suit)
+    ell("Utility belt",(0,0,1.05),(.25,.17,.063),gold)
+    for x in [-.15,-.08,0,.08,.15]:ell("Belt pouch",(x,-.14,1.05),(.038,.045,.05),gold)
+    panel("Draped cape",[(-.34,.12,1.67),(.34,.12,1.67),(.51,.25,.25),(.23,.29,.12),(0,.31,.24),(-.25,.29,.12),(-.51,.25,.25)],cape)
+    export("preview_suit_"+key)

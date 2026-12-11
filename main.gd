@@ -855,7 +855,7 @@ func interact() -> void:
 	match action.get("type", ""):
 		"object_link":
 			var key := str(action.get("key",""))
-			if key in ["earth80_batmobile_terminal","earth80_suit_terminal","earth80_batwing_terminal"]:
+			if key in ["earth80_batmobile_terminal","earth80_suit_terminal","earth80_batwing_terminal"] or key.begins_with("earth80_import_capsule_"):
 				show_private_assets()
 				return
 			var target := str(prefs.get_value("shortcuts",key,""))
@@ -2195,7 +2195,9 @@ func reborn_places() -> void:
 func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> bool:
 	var key := str(item.get("model",""))
 	if key.begins_with("private_"):
-		return place_private_asset(body, key, dimensions)
+		if place_private_asset(body, key, dimensions): return true
+		key = str(item.get("fallback_model", ""))
+		if key.is_empty(): return false
 	var path := "res://models/prop_"+key+".glb"
 	if not ResourceLoader.exists(path): return false
 	if not reborn_prop_cache.has(key): reborn_prop_cache[key] = load(path)
@@ -2234,7 +2236,14 @@ func reborn_edit(key: String, default_name: String, default_target: String = "")
 const PRIVATE_ASSETS = {
 	"private_batmobile_1989": "Batmobile 1989",
 	"private_batwing_1989": "Batwing 1989",
-	"private_batsuit_1989": "Costume / armatura 1989"
+	"private_batsuit_1989": "Costume / armatura 1989",
+	"private_batsuit_classic": "Costume classico",
+	"private_batsuit_1992": "Costume 1992",
+	"private_batsuit_animated": "Costume animato",
+	"private_batsuit_begins": "Costume Begins",
+	"private_batsuit_modern": "Costume moderno",
+	"private_batsuit_arkham": "Costume Arkham",
+	"private_batsuit_robin": "Costume Robin"
 }
 
 func show_private_assets() -> void:
@@ -2244,9 +2253,15 @@ func show_private_assets() -> void:
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	menu_body.add_child(note)
 	for key in PRIVATE_ASSETS:
-		var suffix := " (presente)" if FileAccess.file_exists("user://private_assets/" + str(key) + ".glb") else " (vuoto)"
+		var suffix := " (presente)" if FileAccess.file_exists("user://private_assets/" + str(key) + ".glb") else " (non importato)"
 		add_menu_button(menu_body, str(PRIVATE_ASSETS[key]) + suffix, pick_original.bind(str(key)))
+	add_menu_button(menu_body, "Scarica Batmobile — Sketchfab", open_asset_source.bind("https://sketchfab.com/3d-models/1989-batmobile-b447586dab194f688a99ac3ed8bd41c8"))
+	add_menu_button(menu_body, "Scarica Batwing — Sketchfab", open_asset_source.bind("https://sketchfab.com/3d-models/bat-wing-1989-b47259f8904f43c8892f30aa784831cc"))
+	add_menu_button(menu_body, "Costume Keaton — Sketchfab", open_asset_source.bind("https://sketchfab.com/models/23336e8c3d3d4ab89e4a27a5836c3601"))
 	add_menu_button(menu_body, "Torna ai mondi", show_worlds)
+
+func open_asset_source(url: String) -> void:
+	OS.shell_open(url)
 
 func import_private_asset(path: String) -> void:
 	if not PRIVATE_ASSETS.has(import_mode):
