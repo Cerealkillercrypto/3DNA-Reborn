@@ -99,10 +99,15 @@ def export_prop(key):
     bpy.context.view_layer.objects.active=created[0]
     bpy.ops.export_scene.gltf(filepath=str(out/("prop_"+key+".glb")),export_format="GLB",use_selection=True)
     for o in created:bpy.data.objects.remove(o,do_unlink=True)
-for k in ["shelf","books","desk","chair","lantern","sofa","bed","tree"]:
+extra_keys=list(json.loads((root/"tools/free_asset_catalog.json").read_text())["polyhaven"])
+for k in ["shelf","books","desk","chair","lantern","sofa","bed","tree"]+extra_keys:
     if k not in templates:
         p=root/"tools/cache"/k/"asset.gltf"
-        if p.exists():load_asset(k)
+        if p.exists():
+            try:load_asset(k)
+            except Exception as e:
+                print("OPTIONAL_PROP_IMPORT",k,str(e),flush=True)
+                continue
     if k in templates:
         if k=="tree":
             # Limit mobile mesh complexity before export.
