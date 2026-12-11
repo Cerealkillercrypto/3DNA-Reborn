@@ -101,6 +101,7 @@ jobs:
           grep EARTH80_CLIMATE_OK /tmp/earth80-suite.log
           grep GOTHAM_VISIBLE_MODELS_OK /tmp/earth80-suite.log
           grep GOTHAM_FLIGHT_AND_VEHICLES_OK /tmp/earth80-suite.log
+          grep GOTHAM_STAIR_RAMP_OK /tmp/earth80-suite.log
       - name: Export and verify APK
         run: |
           mkdir -p build

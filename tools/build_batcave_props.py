@@ -68,6 +68,17 @@ def export(key):
         o.matrix_world=Matrix.Identity(4)
         for v in o.data.vertices:
             for i in range(3):v.co[i]=(v.co[i]-center[i])/max(hi[i]-lo[i],.001)
+    groups={}
+    for o in bpy.context.scene.objects:
+        if o.type=="MESH":
+            m=o.data.materials[0].name if len(o.data.materials) else ""
+            groups.setdefault(m,[]).append(o)
+    for group in groups.values():
+        if len(group)<2:continue
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in group:o.select_set(True)
+        bpy.context.view_layer.objects.active=group[0]
+        bpy.ops.object.join()
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.export_scene.gltf(filepath=str(out/("prop_"+key+".glb")),export_format="GLB",use_selection=True)
     print("ORIGINAL_PREVIEW_MODEL",key,flush=True)

@@ -2490,6 +2490,7 @@ func earth_water_material(fall: bool) -> ShaderMaterial:
 	return mat
 
 func run_earth80_suite() -> void:
+	prefs.set_value("earth80", "vehicle", "private_batmobile_1989")
 	# Assert every area loads, has a floor and valid portal targets.
 	for id in EARTH_AREAS:
 		load_world(id)
@@ -2515,6 +2516,14 @@ func run_earth80_suite() -> void:
 		get_tree().quit(1)
 		return
 	print("EARTH80_ENTRANCE_OK")
+	var stair_ray := PhysicsRayQueryParameters3D.create(Vector3(0, 3.0, 10.5), Vector3(0, 0.2, 10.5), 1)
+	stair_ray.exclude = [player.get_rid()]
+	var stair_hit := get_world_3d().direct_space_state.intersect_ray(stair_ray)
+	if stair_hit.is_empty() or stair_hit.position.y < 0.6:
+		push_error("EARTH80_TEST_FAILED: missing stair collision ramp")
+		get_tree().quit(1)
+		return
+	print("GOTHAM_STAIR_RAMP_OK")
 	for mode in ["day","dusk","night","violet","dawn"]:
 		time_mode = mode
 		for condition in ["clear","cloudy","fog","rain","storm"]:
