@@ -1,0 +1,619 @@
+{
+  "name": "Batcaverna · Archivio e hangar",
+  "spawn": [
+    0,
+    0.12,
+    12
+  ],
+  "boxes": [
+    {
+      "position": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        36,
+        0.4,
+        30
+      ],
+      "color": "#55585e",
+      "texture": "concrete"
+    },
+    {
+      "position": [
+        0,
+        8.3,
+        0
+      ],
+      "size": [
+        36,
+        0.5,
+        30
+      ],
+      "color": "#343b45",
+      "texture": "lab_stone",
+      "tile_scale": 0.55
+    },
+    {
+      "position": [
+        -18,
+        4,
+        0
+      ],
+      "size": [
+        0.5,
+        8,
+        30
+      ],
+      "color": "#343b45",
+      "texture": "lab_stone",
+      "tile_scale": 0.55
+    },
+    {
+      "position": [
+        18,
+        4,
+        0
+      ],
+      "size": [
+        0.5,
+        8,
+        30
+      ],
+      "color": "#343b45",
+      "texture": "lab_stone",
+      "tile_scale": 0.55
+    },
+    {
+      "position": [
+        0,
+        4,
+        -15
+      ],
+      "size": [
+        36,
+        8,
+        0.5
+      ],
+      "color": "#343b45",
+      "texture": "lab_stone",
+      "tile_scale": 0.55
+    },
+    {
+      "position": [
+        0,
+        4,
+        15
+      ],
+      "size": [
+        36,
+        8,
+        0.5
+      ],
+      "color": "#343b45",
+      "texture": "lab_stone",
+      "tile_scale": 0.55
+    },
+    {
+      "position": [
+        -15,
+        3.2,
+        -12
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -15,
+        3.2,
+        -7.2
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        39,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -15,
+        3.2,
+        -2.4000000000000004
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        78,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -15,
+        3.2,
+        2.3999999999999986
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        117,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -15,
+        3.2,
+        7.199999999999999
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        156,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -15,
+        3.2,
+        12
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        195,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        15,
+        3.2,
+        -12
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        15,
+        3.2,
+        -7.2
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        39,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        15,
+        3.2,
+        -2.4000000000000004
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        78,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        15,
+        3.2,
+        2.3999999999999986
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        117,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        15,
+        3.2,
+        7.199999999999999
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        156,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        15,
+        3.2,
+        12
+      ],
+      "size": [
+        3.4,
+        6.4,
+        3.7
+      ],
+      "color": "#414754",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        195,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -10,
+        5,
+        -9
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#ffc28a",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_energy": 1.5,
+      "lamp_range": 12
+    },
+    {
+      "position": [
+        -10,
+        5,
+        0
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#ffc28a",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_energy": 1.5,
+      "lamp_range": 12
+    },
+    {
+      "position": [
+        -10,
+        5,
+        9
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#ffc28a",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_energy": 1.5,
+      "lamp_range": 12
+    },
+    {
+      "position": [
+        10,
+        5,
+        -9
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#ffc28a",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_energy": 1.5,
+      "lamp_range": 12
+    },
+    {
+      "position": [
+        10,
+        5,
+        0
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#ffc28a",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_energy": 1.5,
+      "lamp_range": 12
+    },
+    {
+      "position": [
+        10,
+        5,
+        9
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#ffc28a",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_energy": 1.5,
+      "lamp_range": 12
+    },
+    {
+      "position": [
+        -10,
+        1.4,
+        -12
+      ],
+      "size": [
+        2.4,
+        2.8,
+        0.8
+      ],
+      "color": "#64513b",
+      "model": "shelf",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_archivio_casi_10"
+      },
+      "label": "Archivio casi -10"
+    },
+    {
+      "position": [
+        -10,
+        0.45,
+        4
+      ],
+      "size": [
+        2.8,
+        0.9,
+        1.4
+      ],
+      "color": "#64513b",
+      "model": "desk",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_laboratorio_10"
+      },
+      "label": "Laboratorio -10"
+    },
+    {
+      "position": [
+        10,
+        1.4,
+        -12
+      ],
+      "size": [
+        2.4,
+        2.8,
+        0.8
+      ],
+      "color": "#64513b",
+      "model": "shelf",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_archivio_casi_10"
+      },
+      "label": "Archivio casi 10"
+    },
+    {
+      "position": [
+        10,
+        0.45,
+        4
+      ],
+      "size": [
+        2.8,
+        0.9,
+        1.4
+      ],
+      "color": "#64513b",
+      "model": "desk",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_laboratorio_10"
+      },
+      "label": "Laboratorio 10"
+    },
+    {
+      "position": [
+        -9,
+        2.4,
+        -7
+      ],
+      "size": [
+        4.6,
+        4.6,
+        0.35
+      ],
+      "color": "#a98841",
+      "shape": "cylinder",
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "metallic": 0.7,
+      "roughness": 0.4,
+      "action": {
+        "type": "object_link",
+        "key": "earth80_giant_coin"
+      },
+      "label": "MONETA GIGANTE"
+    },
+    {
+      "position": [
+        0,
+        0.12,
+        -7
+      ],
+      "size": [
+        8,
+        0.24,
+        7
+      ],
+      "color": "#303b44",
+      "shape": "cylinder",
+      "metallic": 0.6
+    },
+    {
+      "position": [
+        0,
+        0.08,
+        4
+      ],
+      "size": [
+        7,
+        0.16,
+        8
+      ],
+      "color": "#1b4755",
+      "metallic": 0.25,
+      "roughness": 0.12,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        1.2,
+        14
+      ],
+      "size": [
+        2,
+        2.4,
+        0.35
+      ],
+      "color": "#6b4e34",
+      "glow": true,
+      "action": {
+        "type": "world",
+        "target": "earth80_cave"
+      },
+      "label": "RITORNO · BATCOMPUTER"
+    }
+  ]
+}
