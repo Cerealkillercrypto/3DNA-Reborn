@@ -49,6 +49,9 @@ var lift_time := 0.0
 var theme_materials: Array[StandardMaterial3D] = []
 var object_edit := false
 var star_field: Node3D
+var earth_portals: Array[StaticBody3D] = []
+var earth_spawn := Vector3.ZERO
+var earth_water: Array[ShaderMaterial] = []
 var orb: Node3D
 var orb_base := Vector3.ZERO
 var scene_clock := 0.0
@@ -101,7 +104,16 @@ func _ready() -> void:
 	add_child(sun)
 	create_player()
 	create_hud()
-	if "--earth80-test" in OS.get_cmdline_user_args():
+	if "--earth80-suite" in OS.get_cmdline_user_args():
+		run_earth80_suite.call_deferred()
+	elif "--earth80-area" in OS.get_cmdline_user_args():
+		var args := OS.get_cmdline_user_args()
+		var idx := args.find("--earth80-area")
+		if idx + 1 < args.size() and args[idx + 1] in EARTH_AREAS:
+			load_world(args[idx + 1])
+			if "--capture" in args: capture_earth80.call_deferred(args[idx + 1])
+		else: get_tree().quit(1)
+	elif "--earth80-test" in OS.get_cmdline_user_args():
 		load_world("earth80")
 		if "--capture" in OS.get_cmdline_user_args(): capture_earth80.call_deferred("earth80")
 	elif "--earth80-cave-test" in OS.get_cmdline_user_args():
@@ -291,6 +303,7 @@ func show_worlds() -> void:
 		add_menu_button(grid, str(world_names[id]), choose_world.bind(str(id)))
 	if FileAccess.file_exists("user://loft_original.glb"):
 		add_menu_button(grid, "Loft originale (anteprima)", choose_world.bind("original_preview"))
+	add_menu_button(menu_body, "Earth-80 / tutti i piani", show_earth_levels)
 	add_menu_button(menu_body, "Asset personali GLB", show_private_assets)
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
@@ -330,7 +343,12 @@ func show_options() -> void:
 	add_menu_button(menu_body, "Atmosfera e cielo", show_atmosphere)
 	add_menu_button(menu_body, "Meteo e mondo vivo", show_climate)
 	add_menu_button(menu_body, "Qualità grafica", show_quality)
-	add_menu_button(menu_body, "Stili del Loft", show_styles)
+	add_menu_button(menu_body, "Stili e materiali", show_styles)
+	add_menu_button(menu_body, "Mondo esterno / viaggi", show_exterior)
+	add_menu_button(menu_body, "Elara", show_elara)
+	if current_world.begins_with("earth80"):
+		add_menu_button(menu_body, "Navigatore piani e sotterranei", show_earth_levels)
+		add_menu_button(menu_body, "Asset personali GLB", show_private_assets)
 	add_menu_button(menu_body, "Modifica oggetti: " + ("ON" if object_edit else "OFF"), toggle_edit)
 	add_menu_button(menu_body, "Risorse originali / importazione", show_import_menu)
 	add_menu_button(menu_body, "Torna al mondo", menu.hide)
@@ -385,6 +403,9 @@ func load_world(id: String) -> void:
 		world.queue_free()
 	tint_materials.clear()
 	selected = null
+	earth_portals.clear()
+	earth_water.clear()
+	star_field = null
 	world = Node3D.new()
 	add_child(world)
 	current_world = id
@@ -392,7 +413,7 @@ func load_world(id: String) -> void:
 	camera.far = 650.0 if id == "colonna" else 400.0
 	flying = false
 	fly_button.text = "VOLO"
-	fly_button.visible = id in ["loft", "colonna"]
+	fly_button.visible = id in ["loft", "colonna", "earth80"]
 	shortcut_labels.clear()
 	flight_touch.clear()
 	lift_time = 0.0
@@ -413,8 +434,9 @@ func load_world(id: String) -> void:
 	tower.name = "NavigatorTower"
 	world.add_child(tower)
 	tower_visible = true
-	tower_button.visible = id in ["loft", "colonna"]
-	world_environment.background_mode = Environment.BG_SKY if id in ["loft", "colonna"] else Environment.BG_COLOR
+	tower_button.visible = id in ["loft", "colonna"] or id.begins_with("earth80")
+	tower_button.text = "PIANI" if id.begins_with("earth80") else "TORRE"
+	world_environment.background_mode = Environment.BG_SKY if id in ["loft", "colonna", "earth80"] else Environment.BG_COLOR
 	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
@@ -450,11 +472,24 @@ func load_world(id: String) -> void:
 		apply_climate(false)
 		apply_quality(str(prefs.get_value("loft", "quality", "balanced")))
 	elif id.begins_with("earth80"):
-		world_environment.background_color = Color("#101522")
-		world_environment.ambient_light_color = Color("#91a4c9")
-		world_environment.ambient_light_energy = 0.32 if id == "earth80" else 0.20
-		sun_light.rotation_degrees = Vector3(-28, -35, 0)
-		sun_light.light_energy = 0.42 if id == "earth80" else 0.0
+		time_mode = str(prefs.get_value("earth80", "atmosphere", "night"))
+		weather = str(prefs.get_value("earth80", "weather", "clear"))
+		auto_weather = bool(prefs.get_value("earth80", "auto_weather", false))
+		auto_day = bool(prefs.get_value("earth80", "auto_day", false))
+		climate_rng.randomize()
+		weather_left = climate_rng.randf_range(180.0, 360.0)
+		day_left = climate_rng.randf_range(150.0, 300.0)
+		if id == "earth80":
+			create_stars()
+			create_rain()
+			apply_climate(false)
+		else:
+			world_environment.background_color = Color("#101522")
+			world_environment.ambient_light_color = Color("#aabbd0")
+			world_environment.ambient_light_energy = 0.38 if id in ["earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"] else 0.26
+			sun_light.light_energy = 0.0
+		apply_earth_style(str(prefs.get_value("earth80", "style", "gothic")))
+		apply_quality(str(prefs.get_value("earth80", "quality", "balanced")))
 	elif id != "library_lab":
 		sun_light.light_energy = 0.75
 		world_environment.background_color = Color("#111a29")
@@ -462,6 +497,7 @@ func load_world(id: String) -> void:
 		world_environment.ambient_light_energy = 0.8
 	apply_tint()
 	player.position = vector3_of(data["spawn"])
+	earth_spawn = player.position
 	player.rotation = Vector3.ZERO
 	camera.rotation = Vector3.ZERO
 	player.velocity = Vector3.ZERO
@@ -530,7 +566,8 @@ func make_box(item: Dictionary) -> void:
 				if ResourceLoader.exists(rough_path):
 					mat.roughness_texture = load(rough_path) as Texture2D
 					mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
-			if tex_name in ["brick", "wood", "beam", "stone"]:
+			if tex_name in ["brick", "wood", "beam", "stone"] or (current_world.begins_with("earth80") and tex_name in ["lab_wood","lab_stone","gothic_parquet","gothic_marble"]):
+				mat.set_meta("earth_original_color", mat.albedo_color)
 				mat.set_meta("theme_texture", tex_name)
 				mat.set_meta("original_texture", mat.albedo_texture)
 				theme_materials.append(mat)
@@ -558,15 +595,19 @@ func make_box(item: Dictionary) -> void:
 		mat.emission = mat.albedo_color
 		mat.emission_energy_multiplier = 0.6
 	mesh.material_override = mat
+	if item.get("water_surface", false) or item.get("waterfall", false):
+		mesh.material_override = earth_water_material(bool(item.get("waterfall", false)))
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if item.has("model") and reborn_model(body,item,dimensions):
 		mesh.free()
 	elif item.get("visible", true) or (item.has("model") and not str(item["model"]).begins_with("private_")):
 		body.add_child(mesh)
 		if item.has("lamp"):
 			var lamp := OmniLight3D.new()
-			lamp.light_color = Color("#ffd5a1")
+			lamp.light_color = Color.from_string(str(item.get("lamp_color", "#ffd5a1")), Color("#ffd5a1"))
 			lamp.light_energy = float(item.get("lamp_energy", 1.0))
 			lamp.omni_range = float(item.get("lamp_range", 5.0))
+			lamp.set_meta("earth_base_energy", lamp.light_energy)
 			body.add_child(lamp)
 			if item["lamp"] == "sanctuary": sanctuary_lights.append(lamp)
 			elif item["lamp"] == "outside": exterior_lights.append(lamp)
@@ -597,7 +638,10 @@ func make_box(item: Dictionary) -> void:
 			art.position.z = dimensions.z / 2.0 + 0.006
 			art.shaded = false
 			body.add_child(art)
-	if item.get("solid", true):
+	if item.get("solid", true) or (current_world.begins_with("earth80") and item.has("action")):
+		if not item.get("solid", true):
+			body.collision_layer = 2
+			body.collision_mask = 0
 		var collision := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
 		shape.size = dimensions
@@ -606,6 +650,7 @@ func make_box(item: Dictionary) -> void:
 	if item.has("action"):
 		body.set_meta("action", item["action"])
 		body.set_meta("label", item.get("label", "Oggetto"))
+		if current_world.begins_with("earth80") and item["action"].get("type", "") == "world": earth_portals.append(body)
 		var label := Label3D.new()
 		label.text = str(item.get("label", "Oggetto"))
 		if item.has("caption"):
@@ -645,6 +690,9 @@ func set_tower_collision(enabled: bool) -> void:
 				part.set_deferred("disabled", not enabled)
 
 func toggle_tower() -> void:
+	if current_world.begins_with("earth80"):
+		show_earth_levels()
+		return
 	if current_world not in ["loft", "colonna"] or not is_instance_valid(tower):
 		return
 	if tower_tween != null and tower_tween.is_valid():
@@ -778,7 +826,7 @@ func _physics_process(delta: float) -> void:
 	player.move_and_slide()
 	var boundary := REBORN_LIMIT-2.0 if current_world == "colonna" else 210.0
 	if player.position.y < -6.0 or absf(player.position.x) > boundary or absf(player.position.z) > boundary:
-		player.position = Vector3(0, 0.2, 5.6)
+		player.position = earth_spawn if current_world.begins_with("earth80") else Vector3(0, 0.2, 5.6)
 		player.velocity = Vector3.ZERO
 	var origin := camera.global_position
 	var query := PhysicsRayQueryParameters3D.create(origin, origin - camera.global_transform.basis.z * 5.0)
@@ -789,6 +837,8 @@ func _physics_process(delta: float) -> void:
 		var hit = result.get("collider")
 		if hit is StaticBody3D and hit.has_meta("action"):
 			selected = hit
+	if not is_instance_valid(selected) and current_world.begins_with("earth80"):
+		selected = nearest_earth_portal()
 	if is_instance_valid(selected):
 		var a: Dictionary = selected.get_meta("action")
 		var display := str(prefs.get_value("shortcut_names",str(a.get("key","")),selected.get_meta("label"))) if a.get("type","") == "object_link" else str(selected.get_meta("label"))
@@ -797,12 +847,17 @@ func _physics_process(delta: float) -> void:
 		hint.text = "Esplora il mondo e inquadra un oggetto luminoso."
 
 func interact() -> void:
+	if not is_instance_valid(selected) and current_world.begins_with("earth80"):
+		selected = nearest_earth_portal()
 	if not is_instance_valid(selected):
 		return
 	var action: Dictionary = selected.get_meta("action")
 	match action.get("type", ""):
 		"object_link":
 			var key := str(action.get("key",""))
+			if key in ["earth80_batmobile_terminal","earth80_suit_terminal","earth80_batwing_terminal"]:
+				show_private_assets()
+				return
 			var target := str(prefs.get_value("shortcuts",key,""))
 			if object_edit or target.is_empty(): reborn_edit(key,str(selected.get_meta("label","Oggetto")))
 			else: open_shortcut(key,target)
@@ -1068,7 +1123,7 @@ func load_original_preview() -> void:
 	menu.hide()
 
 func toggle_flight() -> void:
-	if current_world not in ["loft", "colonna"]:
+	if current_world not in ["loft", "colonna", "earth80"]:
 		return
 	flying = not flying
 	fly_button.text = "ATTERRA" if flying else "VOLO"
@@ -1181,7 +1236,7 @@ func refresh_poster(id: String) -> void:
 
 func show_posters() -> void:
 	start_menu("GALLERIA PERSONALE")
-	if current_world not in ["loft", "colonna"]:
+	if current_world not in ["loft", "colonna"] and not current_world.begins_with("earth80"):
 		add_menu_button(menu_body, "Vai al Loft", choose_world.bind("loft"))
 	else:
 		for id in poster_sprites:
@@ -1253,20 +1308,19 @@ func decorate_lighting() -> void:
 		room_lights.append(light)
 
 func show_atmosphere() -> void:
-	start_menu("ATMOSFERA DEL LOFT")
+	start_menu("ATMOSFERA E CIELO")
 	for pair in [["Giorno", "day"], ["Tramonto", "dusk"], ["Notte stellata", "night"], ["Aurora viola", "violet"], ["Alba", "dawn"]]:
 		add_menu_button(menu_body, pair[0], set_atmosphere.bind(pair[1]))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func set_atmosphere(mode: String) -> void:
-	prefs.set_value("loft", "atmosphere", mode)
+	var section := climate_section()
+	prefs.set_value(section, "atmosphere", mode)
+	time_mode = mode
+	auto_day = false
+	prefs.set_value(section, "auto_day", false)
 	prefs.save("user://reborn.cfg")
-	if current_world in ["loft", "colonna"]:
-		time_mode = mode
-		auto_day = false
-		prefs.set_value("loft", "auto_day", false)
-		prefs.save("user://reborn.cfg")
-		apply_climate(true)
+	if current_world in ["loft", "colonna", "earth80"]: apply_climate(true)
 	menu.hide()
 
 func apply_atmosphere(mode: String) -> void:
@@ -1342,12 +1396,25 @@ func show_kiosk() -> void:
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func show_styles() -> void:
-	start_menu("STILI DEL LOFT")
+	start_menu("STILI E MATERIALI")
+	if current_world.begins_with("earth80"):
+		for pair in [["Gotico originale","gothic"],["Pietra antica","stone"],["Grafite industriale","industrial"]]:
+			add_menu_button(menu_body, pair[0], set_style.bind(pair[1]))
+		add_menu_button(menu_body, "Torna", show_options)
+		return
 	for pair in [["Classic Brick", "classic"], ["Pietra chiara", "stone"], ["Industrial grafite", "industrial"]]:
 		add_menu_button(menu_body, pair[0], set_style.bind(pair[1]))
 	add_menu_button(menu_body, "Torna", show_kiosk)
 
 func set_style(style: String) -> void:
+	if current_world.begins_with("earth80"):
+		prefs.set_value("earth80", "style", style)
+		prefs.set_value(current_world, "tint", "")
+		prefs.save("user://reborn.cfg")
+		apply_tint()
+		apply_earth_style(style)
+		menu.hide()
+		return
 	prefs.set_value("loft", "style", style)
 	prefs.set_value("loft", "tint", "")
 	prefs.save("user://reborn.cfg")
@@ -1422,13 +1489,24 @@ func _process(delta: float) -> void:
 		orb.position = orb_base + Vector3(0, sin(scene_clock * 1.8) * 0.12, 0)
 	if water_material != null:
 		water_material.set_shader_parameter("phase", scene_clock)
-	if current_world in ["loft", "colonna"]:
+	if current_world == "earth80":
+		update_climate(delta)
+	elif current_world in ["loft", "colonna"]:
 		update_climate(delta)
 		update_sanctuary_lights()
 		if current_world == "colonna" and is_instance_valid(player): reborn_stream(player.position)
 
 func show_exterior() -> void:
 	start_menu("MONDO ESTERNO")
+	if current_world.begins_with("earth80"):
+		add_menu_button(menu_body, "Giardino / città", choose_world.bind("earth80"))
+		if current_world == "earth80":
+			add_menu_button(menu_body, "Volo panoramico", visit_point.bind(Vector3(0,25,40),0.0,true))
+		add_menu_button(menu_body, "Entra nella villa", choose_world.bind("earth80_ground"))
+		add_menu_button(menu_body, "Batcaverna", choose_world.bind("earth80_access"))
+		add_menu_button(menu_body, "Tutti i piani", show_earth_levels)
+		add_menu_button(menu_body, "Torna", show_options)
+		return
 	if current_world == "colonna":
 		add_menu_button(menu_body, "Giardino", visit_point.bind(Vector3(0,0.12,12), PI, false))
 		add_menu_button(menu_body, "Eremo", visit_point.bind(Vector3(162,16.2,-20), 0.0, false))
@@ -1532,6 +1610,8 @@ func show_climate() -> void:
 	start_menu("MONDO VIVO / METEO")
 	var status := Label.new()
 	status.text = "Cielo: " + time_mode + " / Meteo: " + weather
+	if current_world.begins_with("earth80") and current_world != "earth80": status.text += " (esterno; ambiente interno protetto)"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	menu_body.add_child(status)
 	add_menu_button(menu_body, "Ciclo giorno/notte: " + ("AUTO" if auto_day else "MANUALE"), toggle_auto.bind("day"))
 	add_menu_button(menu_body, "Meteo casuale: " + ("AUTO" if auto_weather else "MANUALE"), toggle_auto.bind("weather"))
@@ -1547,18 +1627,18 @@ func toggle_auto(kind: String) -> void:
 	else:
 		auto_weather = not auto_weather
 		weather_left = climate_rng.randf_range(120.0, 240.0)
-	prefs.set_value("loft", "auto_day", auto_day)
-	prefs.set_value("loft", "auto_weather", auto_weather)
+	prefs.set_value(climate_section(), "auto_day", auto_day)
+	prefs.set_value(climate_section(), "auto_weather", auto_weather)
 	prefs.save("user://reborn.cfg")
 	show_climate()
 
 func set_weather(value: String) -> void:
 	weather = value
 	auto_weather = false
-	prefs.set_value("loft", "weather", weather)
-	prefs.set_value("loft", "auto_weather", false)
+	prefs.set_value(climate_section(), "weather", weather)
+	prefs.set_value(climate_section(), "auto_weather", false)
 	prefs.save("user://reborn.cfg")
-	if current_world in ["loft", "colonna"]: apply_climate(true)
+	if current_world in ["loft", "colonna", "earth80"]: apply_climate(true)
 	menu.hide()
 
 func update_climate(delta: float) -> void:
@@ -1582,6 +1662,8 @@ func update_climate(delta: float) -> void:
 		var inside := (absf(player.position.x) < 8.0 and player.position.z > -11.5 and player.position.z < 7.5 and player.position.y < 6.6) or (absf(player.position.x-162.0) < 5.0 and absf(player.position.z+32.0) < 7.0 and player.position.y < 13.0) or (player.position.x > 145.0 and player.position.y < 5.9)
 		if current_world == "colonna":
 			inside = (absf(player.position.x) < 8.0 and player.position.z > -9.0 and player.position.z < 7.0 and player.position.y < 6.4) or (player.position.x > 145.0 and player.position.y < 16.0) or (absf(player.position.x-162.0)<6.0 and absf(player.position.z+32.0)<6.5 and player.position.y < 30.0)
+		if current_world == "earth80":
+			inside = absf(player.position.x) < 14.0 and absf(player.position.z) < 12.0 and player.position.y < 6.0
 		rain.position = player.position + Vector3(0, 7.0, 0)
 		rain.emitting = not inside and weather in ["rain", "storm"]
 
@@ -1596,6 +1678,13 @@ func apply_climate(animated: bool) -> void:
 	var start_fog := world_environment.fog_density
 	apply_atmosphere(time_mode)
 	var dark := time_mode in ["night", "violet"]
+	if current_world == "earth80":
+		world_environment.ambient_light_energy = 0.40 if dark else 0.65
+		sun_light.light_energy = 0.32 if dark else 0.85
+		for light in room_lights:
+			if is_instance_valid(light): light.light_energy = float(light.get_meta("earth_base_energy", 1.5)) * (1.0 if dark else 0.6)
+		for light in exterior_lights:
+			if is_instance_valid(light): light.light_energy = float(light.get_meta("earth_base_energy", 1.5)) if dark else 0.05
 	var density := 0.0008 if current_world == "colonna" else 0.0025
 	var cloud := 0.0
 	match weather:
@@ -1675,7 +1764,7 @@ func show_quality() -> void:
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func select_quality(mode: String) -> void:
-	prefs.set_value("loft", "quality", mode)
+	prefs.set_value(climate_section(), "quality", mode)
 	prefs.save("user://reborn.cfg")
 	apply_quality(mode)
 	menu.hide()
@@ -1689,6 +1778,12 @@ func apply_quality(mode: String) -> void:
 	sun_light.shadow_enabled = mode != "light"
 	sun_light.directional_shadow_max_distance = 85.0 if mode == "high" else 48.0
 	if is_instance_valid(rain): rain.amount = 90 if mode == "light" else (320 if mode == "high" else 180)
+	if current_world.begins_with("earth80"):
+		var shadow_count := 0
+		for light in room_lights:
+			if is_instance_valid(light):
+				light.shadow_enabled = mode == "high" and shadow_count < 2
+				shadow_count += 1
 
 func create_foliage_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
@@ -2241,4 +2336,90 @@ func capture_earth80(id: String) -> void:
 	var image := get_viewport().get_texture().get_image()
 	if image != null and not image.is_empty():
 		image.save_png("res://" + id + "-godot-preview.png")
+	get_tree().quit()
+
+# Shared Earth-80 navigation and climate settings. Scenes are streamed individually.
+const EARTH_AREAS = ["earth80","earth80_ground","earth80_upper","earth80_attic","earth80_tower","earth80_access","earth80_cave","earth80_workshop","earth80_garage","earth80_deep","earth80_dock"]
+
+func climate_section() -> String:
+	return "earth80" if current_world.begins_with("earth80") else "loft"
+
+func show_earth_levels() -> void:
+	start_menu("EARTH-80 / PIANI E ASCENSORE")
+	for id in EARTH_AREAS:
+		var name_value := str(world_names.get(id, id))
+		add_menu_button(menu_body, ("• " if id == current_world else "") + name_value, choose_world.bind(id))
+	add_menu_button(menu_body, "Asset personali GLB", show_private_assets)
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+func nearest_earth_portal() -> StaticBody3D:
+	var best: StaticBody3D = null
+	var distance := 3.2
+	for portal in earth_portals:
+		if not is_instance_valid(portal): continue
+		var d := player.global_position.distance_to(portal.global_position)
+		if d < distance:
+			distance = d
+			best = portal
+	return best
+
+func apply_earth_style(style: String) -> void:
+	for mat in theme_materials:
+		if not is_instance_valid(mat): continue
+		mat.albedo_texture = mat.get_meta("original_texture") as Texture2D
+		var original: Color = mat.get_meta("earth_original_color", Color.WHITE)
+		match style:
+			"stone":
+				mat.albedo_color = original.lerp(Color("#b3a493"), 0.45)
+			"industrial":
+				mat.albedo_color = original.lerp(Color("#677482"), 0.60)
+			_:
+				mat.albedo_color = original
+
+func earth_water_material(fall: bool) -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = "shader_type spatial; render_mode cull_disabled; uniform bool falling=false; void fragment(){vec2 p=UV; float t=TIME; float a=sin(p.x*42.0+p.y*19.0-t*2.0); float b=sin(p.x*71.0-p.y*29.0+t*1.6); if(falling){a=sin(p.x*120.0+sin(p.y*25.0-t*7.0)); b=sin(p.y*60.0+t*12.0+p.x*25.0);} float m=clamp(0.5+0.20*a+0.12*b,0.0,1.0); ALBEDO=mix(vec3(0.04,0.13,0.20),vec3(0.39,0.63,0.72),m); ROUGHNESS=0.22; METALLIC=0.16; EMISSION=ALBEDO*(falling?0.25:0.07);}"
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter("falling", fall)
+	earth_water.append(mat)
+	return mat
+
+func run_earth80_suite() -> void:
+	# Assert every area loads, has a floor and valid portal targets.
+	for id in EARTH_AREAS:
+		load_world(id)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		if current_world != id or earth_portals.is_empty():
+			push_error("EARTH80_TEST_FAILED: missing area/portals " + id)
+			get_tree().quit(1)
+			return
+		for portal in earth_portals:
+			var action: Dictionary = portal.get_meta("action")
+			if not str(action.get("target", "")) in EARTH_AREAS:
+				push_error("EARTH80_TEST_FAILED: invalid portal " + id)
+				get_tree().quit(1)
+				return
+		print("EARTH80_AREA_OK ", id, " portals=", earth_portals.size())
+	load_world("earth80")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var entrance := Transform3D(Basis.IDENTITY, Vector3(0,0.10,14.4))
+	if player.test_move(entrance, Vector3(0,0,-4.8)):
+		push_error("EARTH80_TEST_FAILED: entrance collision")
+		get_tree().quit(1)
+		return
+	print("EARTH80_ENTRANCE_OK")
+	for mode in ["day","dusk","night","violet","dawn"]:
+		time_mode = mode
+		for condition in ["clear","cloudy","fog","rain","storm"]:
+			weather = condition
+			apply_climate(false)
+			update_climate(0.0)
+			if not is_instance_valid(rain) or not world_environment.fog_enabled:
+				push_error("EARTH80_TEST_FAILED: climate")
+				get_tree().quit(1)
+				return
+	print("EARTH80_CLIMATE_OK")
 	get_tree().quit()

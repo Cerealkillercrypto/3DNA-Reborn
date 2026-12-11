@@ -21,3 +21,6 @@ In the Navigator select **Asset personali GLB**, select Batmobile, Batwing or ar
 
 ## Next
 Review Android performance and screenshots. Refine architecture with modular Gothic meshes, separate floors, actual stairs, cave rock meshes, lighting and optimized vehicles. Do not merge this experimental branch until build is green.
+
+## 0.18 combined update
+Four above-ground floors, six cave sectors and a separate exterior/urban scene, linked by portals and PIANI navigator. The street-level hall has a flush floor and a collision test; the entrance portal is also accessible via the interaction button. Climate uses separate Earth-80 settings and only the outdoor scene emits rain; indoor levels are sheltered. Night default; selectable sky/weather, quality and style. Water shader, CC0 textured rock meshes, existing Poly Haven props, PBR ambientCG materials. Batman-specific GLBs remain local-only. These are authored mobile-friendly scene approximations, not literal scans of the concept art or an Arkham game; stairs and elevators use scene transitions. Both GL Compatibility and experimental Vulkan builds use Godot. Device usability and visual checks remain necessary. The CI includes a scripted area/portal/entrance/weather smoke test.

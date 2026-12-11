@@ -81,13 +81,14 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/reborn-smoke.log; then exit 1; fi
           godot --headless --path . --quit-after 60 -- --library-test 2>&1 | tee /tmp/reborn-library.log
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|Library model missing' /tmp/reborn-library.log; then exit 1; fi
-      - name: Smoke test Earth-80 prototype
+      - name: Smoke test Earth-80 full navigation, entrance and climate
         run: |
           set -o pipefail
-          for mode in earth80-test earth80-cave-test earth80-upper-test earth80-attic-test earth80-deep-test; do
-            godot --headless --path . --quit-after 60 -- --$mode 2>&1 | tee /tmp/$mode.log
-            if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/$mode.log; then exit 1; fi
-          done
+          godot --headless --path . -- --earth80-suite 2>&1 | tee /tmp/earth80-suite.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|EARTH80_TEST_FAILED' /tmp/earth80-suite.log; then exit 1; fi
+          test "$(grep -c EARTH80_AREA_OK /tmp/earth80-suite.log)" -eq 11
+          grep EARTH80_ENTRANCE_OK /tmp/earth80-suite.log
+          grep EARTH80_CLIMATE_OK /tmp/earth80-suite.log
       - name: Export and verify APK
         run: |
           mkdir -p build
@@ -96,7 +97,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/3DNA-Reborn-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: 3DNA-Reborn-debug
+          name: 3DNA-Earth80-0.18-standard
           path: build/3DNA-Reborn-debug.apk
           if-no-files-found: error
           retention-days: 7
@@ -116,15 +117,14 @@ jobs:
       - name: Capture actual Earth-80 Godot previews
         continue-on-error: true
         run: |
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --earth80-test --capture
-          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --earth80-cave-test --capture
+          for area in earth80 earth80_ground earth80_upper earth80_attic earth80_tower earth80_access earth80_cave earth80_workshop earth80_garage earth80_deep earth80_dock; do
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 40s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --earth80-area "$area" --capture || echo "Preview failed: $area"
+          done
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('earth80-godot-preview.png') != '' }}
         with:
           name: Earth80-Godot-previews
-          path: |
-            earth80-godot-preview.png
-            earth80_cave-godot-preview.png
+          path: earth80*-godot-preview.png
           retention-days: 7
       - name: Export experimental Mobile Vulkan APK
         continue-on-error: true
@@ -138,6 +138,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('build/3DNA-Reborn-vulkan.apk') != '' }}
         with:
-          name: 3DNA-Reborn-Vulkan-experimental
+          name: 3DNA-Earth80-0.18-Vulkan
           path: build/3DNA-Reborn-vulkan.apk
           retention-days: 7
