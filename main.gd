@@ -10,6 +10,7 @@ var world_names: Dictionary = {}
 var tint_materials: Array[StandardMaterial3D] = []
 var config_url := "https://www.google.com/"
 var world: Node3D
+var bat_signal: Node3D
 var player: CharacterBody3D
 var camera: Camera3D
 var heading: Label
@@ -406,6 +407,7 @@ func load_world(id: String) -> void:
 	earth_portals.clear()
 	earth_water.clear()
 	star_field = null
+	bat_signal = null
 	world = Node3D.new()
 	add_child(world)
 	current_world = id
@@ -481,6 +483,7 @@ func load_world(id: String) -> void:
 		day_left = climate_rng.randf_range(150.0, 300.0)
 		if id == "earth80":
 			create_stars()
+			create_bat_signal()
 			create_rain()
 			apply_climate(false)
 		else:
@@ -1681,6 +1684,8 @@ func apply_climate(animated: bool) -> void:
 	var start_fog := world_environment.fog_density
 	apply_atmosphere(time_mode)
 	var dark := time_mode in ["night", "violet"]
+	if is_instance_valid(bat_signal):
+		bat_signal.visible = dark or time_mode == "dusk"
 	if current_world == "earth80":
 		world_environment.ambient_light_energy = 0.40 if dark else 0.65
 		sun_light.light_energy = 0.32 if dark else 0.85
@@ -2273,7 +2278,6 @@ func show_batmobile_selector() -> void:
 	add_menu_button(menu_body, "Importa modelli GLB", show_private_assets)
 	add_menu_button(menu_body, "Batmobile 1989 gratuita — itch.io", open_asset_source.bind("https://danielbeltrans2.itch.io/bat-mobile-1989"))
 	add_menu_button(menu_body, "Serie animata 1992 — modello gratuito", open_asset_source.bind("https://sketchfab.com/3d-models/1992-btas-batmobile-03aaa027e7404efd909689c428ac7744"))
-	add_menu_button(menu_body, "Batmobile 2022 — modello gratuito", open_asset_source.bind("https://sketchfab.com/3d-models/the-batman-2022-batmobile-53ee4c6aa8df4315993a99f0fddb35c9"))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 const PRIVATE_ASSETS = {
@@ -2486,3 +2490,52 @@ func run_earth80_suite() -> void:
 				return
 	print("EARTH80_CLIMATE_OK")
 	get_tree().quit()
+
+# Stylized sky projection: emissive disc with silhouette and translucent beam.
+func create_bat_signal() -> void:
+	bat_signal = Node3D.new()
+	world.add_child(bat_signal)
+	var screen := MeshInstance3D.new()
+	var disc := QuadMesh.new()
+	disc.size = Vector2(14.0, 9.0)
+	screen.mesh = disc
+	screen.position = Vector3(25, 42, -48)
+	screen.rotation_degrees = Vector3(-18, -12, 0)
+	var shader := Shader.new()
+	shader.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, blend_mix, depth_draw_never;
+void fragment(){
+ vec2 p=(UV-vec2(0.5))*2.0;
+ float r=length(p);
+ float a=1.0-smoothstep(0.82,1.0,r);
+ float x=abs(p.x);
+ float top=0.25+0.24*smoothstep(0.15,0.8,x);
+ if(x<0.16) top=0.38-0.9*x;
+ float bottom=-0.30+0.18*cos(x*19.0);
+ float bat=step(x,0.82)*step(bottom,p.y)*step(p.y,top);
+ ALBEDO=mix(vec3(0.86,0.84,0.69),vec3(0.035,0.045,0.07),bat);
+ ALPHA=a*0.87;
+}"""
+	var projection := ShaderMaterial.new()
+	projection.shader = shader
+	screen.material_override = projection
+	screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bat_signal.add_child(screen)
+	var origin := Vector3(32, 20, -34)
+	var axis := screen.position - origin
+	var beam := MeshInstance3D.new()
+	var cone := CylinderMesh.new()
+	cone.bottom_radius = 0.35
+	cone.top_radius = 5.0
+	cone.height = axis.length()
+	cone.radial_segments = 24
+	beam.mesh = cone
+	var haze := StandardMaterial3D.new()
+	haze.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	haze.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	haze.albedo_color = Color(0.72, 0.78, 0.88, 0.055)
+	beam.material_override = haze
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bat_signal.add_child(beam)
+	beam.position = origin + axis * 0.5
+	beam.quaternion = Quaternion(Vector3.UP, axis.normalized())
