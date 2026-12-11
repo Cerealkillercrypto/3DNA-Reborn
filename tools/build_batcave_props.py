@@ -173,3 +173,41 @@ tail=[(0,1.0,2.15),(0,2.05,2.02),(0,3.0,1.88),(.13,3.8,1.92),(.3,4.5,2.10)]
 for i in range(len(tail)-1):
     taper("Tail segment",tail[i],tail[i+1],.46*(1-i/4),.46*(1-(i+1)/4)+.015,hide)
 export("preview_theropod_trophy")
+
+# Distinct original preview vehicles for the animated and modern muscle-car eras.
+for key,animated in [("preview_animated_batmobile",True),("preview_muscle_batmobile",False)]:
+    reset()
+    blue=mat("Midnight blue",(.035,.065,.13),.55,.32)
+    paint=blue if animated else black
+    length=3.3 if animated else 2.65
+    ell("Long body",(0,0,.64),(1.02,length,.39),paint)
+    ell("Cabin",(0,1.0 if animated else .24,1.0),(.62,.72 if animated else .98,.36),glass)
+    for x in [-1,1]:
+        for y in [-length*.62,length*.59]:
+            cyl("Tire",(x*.87,y,.42),.44,.39,rubber,(0,math.pi/2,0))
+            cyl("Rim",(x*1.08,y,.42),.25,.065,steel,(0,math.pi/2,0))
+            ell("Fender",(x*.76,y,.72),(.39,.77,.28),paint)
+        ell("Headlamp",(x*.62,-length*.91,.60),(.18,.09,.10),white)
+        if animated:
+            panel("Tall tapered tail",[(x*.85,.55,.75),(x*.9,length*.92,.68),(x*.88,length*.95,1.45),(x*.77,1.75,1.11)],paint)
+        else:
+            ell("Side exhaust",(x*.99,.72,.42),(.10,1.0,.10),steel)
+            ell("Rear light",(x*.62,length*.88,.62),(.24,.08,.085),red)
+    if animated:
+        cyl("Central turbine",(0,-length*.97,.57),.23,.14,steel,(math.pi/2,0,0))
+    else:
+        ell("Exposed engine",(0,1.98,.88),(.49,.47,.29),steel)
+        for x in [-.30,.30]:
+            for i in range(4):
+                cyl("Engine intake",(x,1.65+i*.16,1.12),.085,.19,steel)
+    export(key)
+
+# Original Red Hood-inspired helmet display, not an imported franchise model.
+reset()
+helmet_red=mat("Crimson lacquer",(.52,.018,.025),.58,.24)
+ell("Helmet shell",(0,0,.21),(.16,.16,.215),helmet_red)
+ell("Chin guard",(0,-.035,.095),(.105,.12,.095),helmet_red)
+for x in [-1,1]:
+    ell("Dark eye recess",(x*.061,-.142,.255),(.051,.025,.022),black)
+    ell("White eye lens",(x*.061,-.165,.255),(.036,.008,.012),white)
+export("preview_red_hood_helmet")
