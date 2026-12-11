@@ -415,7 +415,7 @@ func load_world(id: String) -> void:
 	camera.far = 650.0 if id == "colonna" else 400.0
 	flying = false
 	fly_button.text = "VOLO"
-	fly_button.visible = id in ["loft", "colonna", "earth80"]
+	fly_button.visible = id in ["loft", "colonna"] or id.begins_with("earth80")
 	shortcut_labels.clear()
 	flight_touch.clear()
 	lift_time = 0.0
@@ -1144,7 +1144,7 @@ func load_original_preview() -> void:
 	menu.hide()
 
 func toggle_flight() -> void:
-	if current_world not in ["loft", "colonna", "earth80"]:
+	if current_world not in ["loft", "colonna"] and not current_world.begins_with("earth80"):
 		return
 	flying = not flying
 	fly_button.text = "ATTERRA" if flying else "VOLO"
@@ -2227,6 +2227,8 @@ func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> 
 		if place_private_asset(body, key, dimensions):
 			return true
 		key = str(VEHICLE_PREVIEWS[key])
+		if key == "preview_muscle_batmobile" and ResourceLoader.exists("res://models/prop_gotham_muscle.glb"):
+			key = "gotham_muscle"
 	if key.begins_with("private_"):
 		if place_private_asset(body, key, dimensions): return true
 		key = str(item.get("fallback_model", ""))
@@ -2239,7 +2241,7 @@ func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> 
 	var node := packed.instantiate() as Node3D
 	if node == null: return false
 	body.add_child(node)
-	if key.begins_with("gotham_"):
+	if key in ["gotham_trex", "gotham_clock", "gotham_chair", "gotham_muscle"]:
 		var bounds := AABB()
 		var found := false
 		for child in node.find_children("*", "MeshInstance3D", true, false):
@@ -2297,7 +2299,7 @@ func select_batmobile(key: String) -> void:
 	prefs.set_value("earth80", "vehicle", key)
 	prefs.save("user://reborn.cfg")
 	menu.hide()
-	load_world.call_deferred("earth80_garage")
+	refresh_vehicle.call_deferred()
 
 func show_batmobile_selector() -> void:
 	start_menu("GARAGE / SCEGLI VEICOLO")
@@ -2507,8 +2509,8 @@ func run_earth80_suite() -> void:
 	load_world("earth80")
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var entrance := Transform3D(Basis.IDENTITY, Vector3(0,0.10,22.0))
-	if player.test_move(entrance, Vector3(0,0,-12.4)):
+	var entrance := Transform3D(Basis.IDENTITY, Vector3(0,0.10,24.0))
+	if player.test_move(entrance, Vector3(0,0,-7.0)):
 		push_error("EARTH80_TEST_FAILED: entrance collision")
 		get_tree().quit(1)
 		return
@@ -2540,6 +2542,27 @@ func run_earth80_suite() -> void:
 		get_tree().quit(1)
 		return
 	print("GOTHAM_VISIBLE_MODELS_OK")
+	toggle_flight()
+	if not flying or not fly_button.visible:
+		push_error("EARTH80_TEST_FAILED: cave flight")
+		get_tree().quit(1)
+		return
+	toggle_flight()
+	var models_seen: Dictionary = {}
+	for vehicle in VEHICLE_PREVIEWS:
+		prefs.set_value("earth80", "vehicle", vehicle)
+		load_world("earth80_garage")
+		await get_tree().physics_frame
+		for child in world.get_children():
+			var model_key := str(child.get_meta("rendered_model", ""))
+			if model_key in VEHICLE_PREVIEWS.values() or model_key == "gotham_muscle":
+				models_seen[model_key] = true
+	if models_seen.size() != VEHICLE_PREVIEWS.size():
+		push_error("EARTH80_TEST_FAILED: vehicle variants " + str(models_seen))
+		get_tree().quit(1)
+		return
+	prefs.set_value("earth80", "vehicle", "private_batmobile_1989")
+	print("GOTHAM_FLIGHT_AND_VEHICLES_OK")
 	get_tree().quit()
 
 # Stylized sky projection: emissive disc with silhouette and translucent beam.
@@ -2650,3 +2673,15 @@ func create_gotham_cavern() -> void:
 		var z := sin(a)*r
 		var h := rng.randf_range(2.0,7.5)
 		make_box({"position":[x,25.0-h/2.0,z],"size":[rng.randf_range(1.0,3.2),h,2.0],"shape":"cone","rotation":[180,0,0],"texture":"lab_stone","color":"#424a51","solid":false})
+
+func refresh_vehicle() -> void:
+	var p := player.position
+	var r := player.rotation
+	var tilt := camera.rotation
+	var flight := flying
+	load_world(current_world)
+	player.position = p
+	player.rotation = r
+	camera.rotation = tilt
+	flying = flight
+	fly_button.text = "ATTERRA" if flying else "VOLO"

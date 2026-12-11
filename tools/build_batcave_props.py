@@ -35,6 +35,22 @@ def panel(name,verts,m):
     o=mesh(name,verts,[tuple(range(len(verts)))],m)
     mod=o.modifiers.new("Metal thickness","SOLIDIFY");mod.thickness=.035
     return o
+def block(name,pos,size,m,bevel=.035):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=pos)
+    o=bpy.context.object;o.name=name;o.scale=size
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    if bevel:
+        mod=o.modifiers.new("Edge detailing","BEVEL");mod.width=bevel;mod.segments=2
+        o.modifiers.new("Normals","WEIGHTED_NORMAL")
+    return finish(o,m)
+def chassis(name,sections,m):
+    v=[]
+    for y,w,bot,top in sections:
+        v.extend([(-w*.8,y,bot),(-w,y,bot+.12),(-w*.92,y,top-.08),(-w*.68,y,top),(w*.68,y,top),(w*.92,y,top-.08),(w,y,bot+.12),(w*.8,y,bot)])
+    f=[tuple(reversed(range(8))),tuple(range((len(sections)-1)*8,len(sections)*8))]
+    for i in range(len(sections)-1):
+        for k in range(8):f.append((i*8+k,i*8+(k+1)%8,(i+1)*8+(k+1)%8,(i+1)*8+k))
+    o=mesh(name,v,f,m);mod=o.modifiers.new("Panel bevel","BEVEL");mod.width=.045;mod.segments=2;o.modifiers.new("Normals","WEIGHTED_NORMAL");return o
 def export(key):
     bpy.context.view_layer.update()
     objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
@@ -124,7 +140,9 @@ for key,colors in [("classic",((.16,.19,.25),(.025,.055,.12))),("1989",((.035,.0
 # Additional original, low-poly comic-inspired display vehicles.
 for key,retro in [("preview_retro_roadster",True),("preview_armored_coupe",False)]:
     reset()
-    ell("Main hull",(0,0,.64),(1.03,2.75,.48),black)
+    chassis("Coachbuilt hull" if retro else "Armored wedge", [(-2.75,.80,.25,.65),(-1.9,1.08,.22,.82),(-.7,1.0,.23,.78),(.8,1.02,.23,.83),(2.2,1.08,.24,.78),(2.75,.82,.29,.62)] if retro else [(-2.65,.48,.30,.55),(-1.6,1.15,.22,.98),(.1,1.06,.22,1.05),(1.4,1.24,.25,.93),(2.5,.95,.27,.68)],black)
+    block("Front grille",(0,-2.61,.53),(1.0,.15,.25),steel)
+    for j in range(7):block("Grille slat",(-.42+j*.14,-2.70,.53),(.045,.04,.22),black,.005)
     ell("Cabin",(0,.15,1.03),(.68,.94,.43),glass)
     for x in [-1,1]:
         for y in [-1.72,1.67]:
@@ -180,7 +198,9 @@ for key,animated in [("preview_animated_batmobile",True),("preview_muscle_batmob
     blue=mat("Midnight blue",(.035,.065,.13),.55,.32)
     paint=blue if animated else black
     length=3.3 if animated else 2.65
-    ell("Long body",(0,0,.64),(1.02,length,.39),paint)
+    chassis("Long panel body",[(-length,.60,.24,.58),(-length*.72,.95,.22,.75),(-.4,1.04,.23,.83),(.8,1.01,.22,.80),(length*.75,1.04,.23,.74),(length,.72,.27,.62)],paint)
+    block("Front splitter",(0,-length*.95,.30),(1.75,.37,.14),black)
+    for j in range(6):block("Side vent",(0.98 if j%2 else -.98,-.6+(j//2)*.24,.60),(.05,.13,.19),steel,.008)
     ell("Cabin",(0,1.0 if animated else .24,1.0),(.62,.72 if animated else .98,.36),glass)
     for x in [-1,1]:
         for y in [-length*.62,length*.59]:
@@ -211,3 +231,58 @@ for x in [-1,1]:
     ell("Dark eye recess",(x*.061,-.142,.255),(.051,.025,.022),black)
     ell("White eye lens",(x*.061,-.165,.255),(.036,.008,.012),white)
 export("preview_red_hood_helmet")
+
+# Furnished manor and clinical/industrial props, original meshes.
+oak=mat("Dark polished walnut",(.115,.048,.024),.08,.36)
+brass=mat("Antique brass",(.47,.29,.09),.65,.35)
+paper=mat("Aged paper",(.65,.55,.39),0,.8)
+covers=[mat("Book cloth "+str(i),c,0,.7) for i,c in enumerate([(.22,.038,.045),(.035,.12,.08),(.045,.065,.16),(.27,.15,.055),(.12,.055,.033),(.13,.12,.10)])]
+reset()
+for x in [-.94,.94]:block("Carved upright",(x,0,1.5),(.14,.46,3),oak)
+block("Back",(0,.19,1.5),(1.9,.07,3),oak)
+for z in [.08,.66,1.24,1.82,2.40,2.95]:
+    block("Shelf",(0,0,z),(1.92,.48,.08),oak)
+    block("Moulding",(0,-.25,z),(1.96,.07,.07),brass,.012)
+for row in range(5):
+    x=-.84
+    j=0
+    while x<.78:
+        w=.065+((j*7+row*3)%9)*.009
+        h=.31+((j*11+row)%10)*.016
+        z=.12+row*.58+h/2
+        block("Book spine",(x+w/2,-.045,z),(w,.30,h),covers[(j+row*2)%len(covers)],.006)
+        block("Page block",(x+w/2,.025,z),(w*.77,.20,h*.93),paper,.003)
+        for k in [-1,1]:block("Gilt spine",(x+w/2,-.198,z+k*h*.27),(w*.85,.005,.012),brass,.001)
+        x+=w+.009;j+=1
+export("gotham_full_bookshelf")
+reset()
+for i in range(8):
+    a=math.tau*i/8
+    taper("Curved arm",(0,0,.7),(.7*math.cos(a),.7*math.sin(a),.2),.035,.035,brass)
+    cyl("Candle cup",(.7*math.cos(a),.7*math.sin(a),.24),.11,.07,brass)
+    cyl("Candle",(.7*math.cos(a),.7*math.sin(a),.36),.035,.22,paper)
+    ell("Flame",(.7*math.cos(a),.7*math.sin(a),.5),(.03,.03,.065),gold)
+cyl("Central stem",(0,0,.65),.06,1.3,brass)
+export("gotham_chandelier")
+reset()
+for x in [-.43,.43]:
+    for y in [-.85,.85]:
+        taper("Bed leg",(x,y,0),(x,y,.54),.035,.035,steel)
+block("Frame",(0,0,.55),(1,2,.12),steel);block("Mattress",(0,0,.72),(.91,1.88,.20),paper,.07);block("Pillow",(0,.66,.85),(.65,.38,.13),white,.06)
+for x in [-.52,.52]:block("Side safety rail",(x,0,.86),(.055,1.1,.1),steel)
+export("gotham_medical_bed")
+reset()
+block("Display plinth",(0,0,.35),(1,.65,.7),oak);block("Bronze frame",(0,0,.74),(1.03,.68,.07),brass)
+for x in [-.48,.48]:
+    for y in [-.30,.30]:block("Glass support",(x,y,.98),(.035,.035,.45),brass)
+block("Top frame",(0,0,1.22),(1.02,.67,.04),brass);ell("Museum relic",(0,0,.93),(.18,.15,.17),gold)
+export("gotham_display_case")
+reset()
+cyl("Training bag",(0,0,1),.29,1.6,rubber);cyl("Suspension",(0,0,1.9),.035,.35,steel)
+for z in [.32,1.68]:cyl("Leather seam",(0,0,z),.295,.04,black)
+export("gotham_training_bag")
+reset()
+chassis("Boat hull",[(-2.8,.15,.18,.55),(-1.6,.85,.08,.66),(0,1.05,.08,.75),(1.8,.98,.12,.68),(2.5,.7,.2,.6)],black)
+block("Cockpit",(0,.5,.76),(1.35,1.3,.22),glass,.09)
+for x in [-.65,.65]:cyl("Water jet",(x,2.43,.42),.22,.25,steel,(math.pi/2,0,0))
+export("gotham_boat")

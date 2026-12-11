@@ -3,13 +3,14 @@ import pathlib, urllib.request, struct, json
 root=pathlib.Path("models")
 root.mkdir(exist_ok=True)
 assets={
+ "gotham_muscle":"https://tevy.dev/models/muscle-car/v1/lod0.glb",
  "gotham_trex":"https://cdn.mint.gg/owned-artifacts/465ba3ad45a0c6a3a4b64be1d63169fcf169a03f0d50b9a3528f30566155a364",
  "gotham_clock":"https://mint.gg/examples/library-imports/vintage-grandfather-clock.glb",
  "gotham_chair":"https://mint.gg/examples/library-imports/gothic-wooden-chair.glb",
 }
 for key,url in assets.items():
  try:
-  req=urllib.request.Request(url,headers={"User-Agent":"3DNA-Gotham-Legacy/0.21"})
+  req=urllib.request.Request(url,headers={"User-Agent":"3DNA-Gotham-Legacy/0.22"})
   with urllib.request.urlopen(req,timeout=45) as r: data=r.read(30*1024*1024+1)
   if len(data)<20 or len(data)>30*1024*1024 or data[:4]!=b"glTF" or struct.unpack_from("<I",data,8)[0]!=len(data): raise ValueError("invalid GLB")
   n=struct.unpack_from("<I",data,12)[0]
