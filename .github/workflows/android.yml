@@ -2,7 +2,7 @@ name: Build Android debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/free-asset-engine]
 permissions:
   contents: read
 jobs:
@@ -78,6 +78,13 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/reborn-smoke.log; then exit 1; fi
           godot --headless --path . --quit-after 60 -- --library-test 2>&1 | tee /tmp/reborn-library.log
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|Library model missing' /tmp/reborn-library.log; then exit 1; fi
+      - name: Smoke test Earth-80 prototype
+        run: |
+          set -o pipefail
+          for mode in earth80-test earth80-cave-test; do
+            godot --headless --path . --quit-after 60 -- --$mode 2>&1 | tee /tmp/$mode.log
+            if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/$mode.log; then exit 1; fi
+          done
       - name: Export and verify APK
         run: |
           mkdir -p build
