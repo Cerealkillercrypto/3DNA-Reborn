@@ -547,14 +547,14 @@
     },
     {
       "position": [
-        -9,
-        2.4,
-        -7
+        -10,
+        2.7,
+        1
       ],
       "size": [
         4.6,
-        4.6,
-        0.35
+        0.32,
+        4.6
       ],
       "color": "#a98841",
       "shape": "cylinder",
@@ -1624,14 +1624,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1661,14 +1661,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1698,14 +1698,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1735,14 +1735,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1772,14 +1772,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1809,14 +1809,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1846,14 +1846,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -1883,14 +1883,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2061,14 +2061,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2098,14 +2098,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2135,14 +2135,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2172,14 +2172,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2209,14 +2209,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2246,14 +2246,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2283,14 +2283,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2320,14 +2320,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2498,14 +2498,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2535,14 +2535,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2572,14 +2572,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2609,14 +2609,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2646,14 +2646,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2683,14 +2683,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2720,14 +2720,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2757,14 +2757,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2935,14 +2935,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -2972,14 +2972,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3009,14 +3009,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3046,14 +3046,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3083,14 +3083,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3120,14 +3120,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3157,14 +3157,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3194,14 +3194,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3372,14 +3372,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3409,14 +3409,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3446,14 +3446,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3483,14 +3483,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3520,14 +3520,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3557,14 +3557,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3594,14 +3594,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3631,14 +3631,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3809,14 +3809,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3846,14 +3846,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3883,14 +3883,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3920,14 +3920,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3957,14 +3957,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -3994,14 +3994,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4031,14 +4031,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4068,14 +4068,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4246,14 +4246,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4283,14 +4283,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4320,14 +4320,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4357,14 +4357,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4394,14 +4394,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4431,14 +4431,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4468,14 +4468,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4505,14 +4505,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4683,14 +4683,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4720,14 +4720,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4757,14 +4757,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -22.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4794,14 +4794,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -67.5,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4831,14 +4831,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -112.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4868,14 +4868,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -157.49999999999997,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4905,14 +4905,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -202.50000000000006,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -4942,14 +4942,14 @@
         2.45,
         0.025
       ],
-      "color": "#7eb0c7",
+      "color": "#83c9ef",
       "rotation": [
         0,
         -247.49999999999994,
         0
       ],
       "glass": true,
-      "opacity": 0.1,
+      "opacity": 0.14,
       "solid": false
     },
     {
@@ -5084,6 +5084,118 @@
       },
       "label": "Quadro capsule",
       "show_label": false
+    },
+    {
+      "position": [
+        9,
+        0.15,
+        6
+      ],
+      "size": [
+        5.6,
+        0.3,
+        8
+      ],
+      "color": "#323d45",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        9,
+        2.45,
+        6
+      ],
+      "size": [
+        3.6,
+        4.5,
+        7.1
+      ],
+      "color": "#596843",
+      "model": "preview_theropod_trophy",
+      "solid": false,
+      "label": "T-Rex · trofeo",
+      "action": {
+        "type": "object_link",
+        "key": "earth80_trex_trophy"
+      }
+    },
+    {
+      "position": [
+        -9,
+        2.5,
+        10.8
+      ],
+      "size": [
+        3,
+        4.5,
+        0.22
+      ],
+      "color": "#c3b7a2",
+      "rotation": [
+        0,
+        0,
+        -8
+      ],
+      "label": "JOKER · carta gigante",
+      "action": {
+        "type": "object_link",
+        "key": "earth80_joker_card"
+      },
+      "label_size": 0.012
+    },
+    {
+      "position": [
+        -9,
+        0.13,
+        10.8
+      ],
+      "size": [
+        3.5,
+        0.26,
+        1.5
+      ],
+      "color": "#373d46",
+      "metallic": 0.65,
+      "solid": false
+    },
+    {
+      "position": [
+        -12,
+        6,
+        2
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#99d7ff",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#99d7ff",
+      "lamp_energy": 1.5,
+      "lamp_range": 10
+    },
+    {
+      "position": [
+        12,
+        6,
+        2
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#99d7ff",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#99d7ff",
+      "lamp_energy": 1.5,
+      "lamp_range": 10
     }
   ]
 }
