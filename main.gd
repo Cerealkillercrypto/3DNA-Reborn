@@ -101,7 +101,11 @@ func _ready() -> void:
 	add_child(sun)
 	create_player()
 	create_hud()
-	if "--library-test" in OS.get_cmdline_user_args():
+	if "--earth80-test" in OS.get_cmdline_user_args():
+		load_world("earth80")
+	elif "--earth80-cave-test" in OS.get_cmdline_user_args():
+		load_world("earth80_cave")
+	elif "--library-test" in OS.get_cmdline_user_args():
 		load_world("library_lab")
 		if "--capture" in OS.get_cmdline_user_args(): capture_library.call_deferred()
 	else:
@@ -279,6 +283,7 @@ func show_worlds() -> void:
 		add_menu_button(grid, str(world_names[id]), choose_world.bind(str(id)))
 	if FileAccess.file_exists("user://loft_original.glb"):
 		add_menu_button(grid, "Loft originale (anteprima)", choose_world.bind("original_preview"))
+	add_menu_button(menu_body, "Asset personali GLB", show_private_assets)
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 func choose_world(id: String) -> void:
@@ -436,8 +441,15 @@ func load_world(id: String) -> void:
 		day_left = climate_rng.randf_range(150.0, 300.0)
 		apply_climate(false)
 		apply_quality(str(prefs.get_value("loft", "quality", "balanced")))
+	elif id in ["earth80", "earth80_cave"]:
+		world_environment.background_color = Color("#101522")
+		world_environment.ambient_light_color = Color("#91a4c9")
+		world_environment.ambient_light_energy = 0.32 if id == "earth80" else 0.20
+		sun_light.light_energy = 0.30 if id == "earth80" else 0.0
 	elif id != "library_lab":
 		sun_light.light_energy = 0.75
+		world_environment.background_color = Color("#111a29")
+		world_environment.ambient_light_color = Color("#aabed9")
 		world_environment.ambient_light_energy = 0.8
 	apply_tint()
 	player.position = vector3_of(data["spawn"])
@@ -499,7 +511,7 @@ func make_box(item: Dictionary) -> void:
 			textures[tex_name] = surface_texture(tex_name)
 		if textures[tex_name] is Texture2D:
 			mat.albedo_texture = textures[tex_name]
-			if current_world in ["library_lab","colonna"]:
+			if not tex_name.is_empty():
 				var normal_path := "res://materials/photo/" + tex_name + "_normal.jpg"
 				var rough_path := "res://materials/photo/" + tex_name + "_rough.jpg"
 				if ResourceLoader.exists(normal_path):
@@ -539,7 +551,7 @@ func make_box(item: Dictionary) -> void:
 	mesh.material_override = mat
 	if item.has("model") and reborn_model(body,item,dimensions):
 		mesh.free()
-	elif item.get("visible", true) or item.has("model"):
+	elif item.get("visible", true) or (item.has("model") and not str(item["model"]).begins_with("private_")):
 		body.add_child(mesh)
 		if item.has("lamp"):
 			var lamp := OmniLight3D.new()
@@ -929,6 +941,9 @@ func pick_original(kind: String) -> void:
 	import_dialog.popup_centered_ratio(0.85)
 
 func import_selected(path: String) -> void:
+	if import_mode.begins_with("private_"):
+		import_private_asset(path)
+		return
 	if import_mode == "poster":
 		import_poster(path)
 		return
@@ -2075,6 +2090,8 @@ func reborn_places() -> void:
 
 func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> bool:
 	var key := str(item.get("model",""))
+	if key.begins_with("private_"):
+		return place_private_asset(body, key, dimensions)
 	var path := "res://models/prop_"+key+".glb"
 	if not ResourceLoader.exists(path): return false
 	if not reborn_prop_cache.has(key): reborn_prop_cache[key] = load(path)
@@ -2108,3 +2125,102 @@ func reborn_edit(key: String, default_name: String, default_target: String = "")
 		menu.hide()
 	)
 	add_menu_button(menu_body,"Annulla",menu.hide)
+
+# Private models are imported on the device; never published in an APK or GitHub.
+const PRIVATE_ASSETS = {
+	"private_batmobile_1989": "Batmobile 1989",
+	"private_batwing_1989": "Batwing 1989",
+	"private_batsuit_1989": "Costume / armatura 1989"
+}
+
+func show_private_assets() -> void:
+	start_menu("ASSET PERSONALI / GLB")
+	var note := Label.new()
+	note.text = "Importa un GLB scaricato legittimamente. Il file resta in user:// e non viene caricato online. Riapri la Batcaverna dopo l'importazione. " + status_text
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(note)
+	for key in PRIVATE_ASSETS:
+		var suffix := " (presente)" if FileAccess.file_exists("user://private_assets/" + str(key) + ".glb") else " (vuoto)"
+		add_menu_button(menu_body, str(PRIVATE_ASSETS[key]) + suffix, pick_original.bind(str(key)))
+	add_menu_button(menu_body, "Torna ai mondi", show_worlds)
+
+func import_private_asset(path: String) -> void:
+	if not PRIVATE_ASSETS.has(import_mode):
+		return
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() < 12 or f.get_length() > 52428800:
+		status_text = "File non leggibile o oltre 50 MB."
+		show_private_assets()
+		return
+	var bytes := f.get_buffer(f.get_length())
+	f.close()
+	if bytes.decode_u32(0) != 0x46546C67:
+		status_text = "Seleziona un GLB autonomo, non un file ZIP o glTF."
+		show_private_assets()
+		return
+	# Require a self-contained GLB: no external buffer or image references.
+	var json_size := bytes.decode_u32(12) if bytes.size() >= 20 else 0
+	if json_size == 0 or json_size > bytes.size() - 20:
+		status_text = "GLB non valido."
+		show_private_assets()
+		return
+	var metadata = JSON.parse_string(bytes.slice(20, 20 + json_size).get_string_from_utf8())
+	if not metadata is Dictionary:
+		status_text = "GLB non valido."
+		show_private_assets()
+		return
+	for entry in metadata.get("buffers", []) + metadata.get("images", []):
+		if entry.has("uri") and not str(entry["uri"]).begins_with("data:"):
+			status_text = "Il GLB deve contenere tutte le risorse."
+			show_private_assets()
+			return
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_buffer(bytes, "", state) != OK:
+		status_text = "GLB non valido o non supportato."
+		show_private_assets()
+		return
+	DirAccess.make_dir_recursive_absolute("user://private_assets")
+	var output := FileAccess.open("user://private_assets/" + import_mode + ".glb", FileAccess.WRITE)
+	if output == null:
+		status_text = "Salvataggio non riuscito."
+	else:
+		output.store_buffer(bytes)
+		output.close()
+		status_text = "Modello salvato localmente. Riapri il mondo."
+	show_private_assets()
+
+func place_private_asset(body: StaticBody3D, key: String, dimensions: Vector3) -> bool:
+	if not PRIVATE_ASSETS.has(key):
+		return false
+	var path := "user://private_assets/" + key + ".glb"
+	if not FileAccess.file_exists(path):
+		return false
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(path, state) != OK:
+		return false
+	var node := doc.generate_scene(state) as Node3D
+	if node == null:
+		return false
+	var holder := Node3D.new()
+	body.add_child(holder)
+	holder.add_child(node)
+	var bounds := AABB()
+	var found := false
+	for child in holder.find_children("*", "MeshInstance3D", true, false):
+		var part := child as MeshInstance3D
+		if part.mesh == null:
+			continue
+		var relative := holder.global_transform.affine_inverse() * part.global_transform
+		var box: AABB = relative * part.get_aabb()
+		bounds = bounds.merge(box) if found else box
+		found = true
+	if not found or bounds.size.length_squared() < 0.000001:
+		holder.queue_free()
+		return false
+	var scale_factor := minf(dimensions.x / maxf(bounds.size.x, 0.001), minf(dimensions.y / maxf(bounds.size.y, 0.001), dimensions.z / maxf(bounds.size.z, 0.001)))
+	holder.scale = Vector3.ONE * scale_factor
+	var center := bounds.get_center()
+	holder.position = Vector3(-center.x * scale_factor, -dimensions.y / 2.0 - bounds.position.y * scale_factor, -center.z * scale_factor)
+	return true
