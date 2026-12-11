@@ -1050,6 +1050,635 @@
         "target": "earth80"
       },
       "label": "ASCENSORE · VILLA WAYNE"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        -14
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        -9.7
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        47,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        -5.4
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        94,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        -1.1000000000000014
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        141,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        3.1999999999999993
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        188,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        7.5
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        235,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -14,
+        3.5,
+        11.799999999999997
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        282,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        -14
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        -9.7
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        47,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        -5.4
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        94,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        -1.1000000000000014
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        141,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        3.1999999999999993
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        188,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        7.5
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        235,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        14,
+        3.5,
+        11.799999999999997
+      ],
+      "size": [
+        3.4,
+        7,
+        3.3
+      ],
+      "color": "#39404b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        282,
+        0
+      ],
+      "solid": false,
+      "texture": "lab_stone"
+    },
+    {
+      "position": [
+        -7,
+        3.7,
+        -7
+      ],
+      "size": [
+        0.24,
+        7.4,
+        0.24
+      ],
+      "color": "#45515b",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -7,
+        6.9,
+        -7
+      ],
+      "size": [
+        0.45,
+        0.38,
+        0.45
+      ],
+      "color": "#56626a",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -7,
+        3.7,
+        7
+      ],
+      "size": [
+        0.24,
+        7.4,
+        0.24
+      ],
+      "color": "#45515b",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -7,
+        6.9,
+        7
+      ],
+      "size": [
+        0.45,
+        0.38,
+        0.45
+      ],
+      "color": "#56626a",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        7,
+        3.7,
+        -7
+      ],
+      "size": [
+        0.24,
+        7.4,
+        0.24
+      ],
+      "color": "#45515b",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        7,
+        6.9,
+        -7
+      ],
+      "size": [
+        0.45,
+        0.38,
+        0.45
+      ],
+      "color": "#56626a",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        7,
+        3.7,
+        7
+      ],
+      "size": [
+        0.24,
+        7.4,
+        0.24
+      ],
+      "color": "#45515b",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        7,
+        6.9,
+        7
+      ],
+      "size": [
+        0.45,
+        0.38,
+        0.45
+      ],
+      "color": "#56626a",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        0,
+        6.7,
+        -7
+      ],
+      "size": [
+        14,
+        0.25,
+        0.35
+      ],
+      "color": "#394750",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        0,
+        6.7,
+        7
+      ],
+      "size": [
+        14,
+        0.25,
+        0.35
+      ],
+      "color": "#394750",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -7,
+        6.7,
+        0
+      ],
+      "size": [
+        0.35,
+        0.25,
+        14
+      ],
+      "color": "#394750",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        7,
+        6.7,
+        0
+      ],
+      "size": [
+        0.35,
+        0.25,
+        14
+      ],
+      "color": "#394750",
+      "metallic": 0.5,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        0,
+        6.25,
+        2
+      ],
+      "size": [
+        4,
+        0.3,
+        4
+      ],
+      "color": "#34404a",
+      "shape": "cylinder",
+      "metallic": 0.65,
+      "solid": false
+    },
+    {
+      "position": [
+        1.6,
+        6.05,
+        2
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.1313708498984762,
+        6.05,
+        3.131370849898476
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        9.797174393178826e-17,
+        6.05,
+        3.6
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.131370849898476,
+        6.05,
+        3.1313708498984765
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.6,
+        6.05,
+        2
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.1313708498984762,
+        6.05,
+        0.868629150101524
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.9391523179536476e-16,
+        6.05,
+        0.3999999999999999
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.1313708498984758,
+        6.05,
+        0.8686291501015238
+      ],
+      "size": [
+        0.26,
+        0.15,
+        0.26
+      ],
+      "color": "#c6eaff",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -6.5,
+        1.2,
+        15.4
+      ],
+      "size": [
+        2,
+        2.4,
+        0.3
+      ],
+      "color": "#6b4e34",
+      "glow": true,
+      "action": {
+        "type": "world",
+        "target": "earth80_deep"
+      },
+      "label": "LIVELLO INFERIORE · ARCHIVIO"
     }
   ]
 }
