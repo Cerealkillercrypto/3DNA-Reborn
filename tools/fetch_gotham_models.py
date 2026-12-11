@@ -3,7 +3,6 @@ import pathlib, urllib.request, struct, json
 root=pathlib.Path("models")
 root.mkdir(exist_ok=True)
 assets={
- "gotham_muscle":"https://tevy.dev/models/muscle-car/v1/lod0.glb",
  "gotham_trex":"https://cdn.mint.gg/owned-artifacts/465ba3ad45a0c6a3a4b64be1d63169fcf169a03f0d50b9a3528f30566155a364",
  "gotham_clock":"https://mint.gg/examples/library-imports/vintage-grandfather-clock.glb",
  "gotham_chair":"https://mint.gg/examples/library-imports/gothic-wooden-chair.glb",
@@ -16,6 +15,7 @@ for key,url in assets.items():
   n=struct.unpack_from("<I",data,12)[0]
   meta=json.loads(data[20:20+n])
   if not meta.get("meshes"): raise ValueError("missing meshes")
+  if set(meta.get("extensionsRequired",[])) & {"EXT_meshopt_compression","KHR_mesh_quantization","KHR_draco_mesh_compression"}: raise ValueError("unsupported required compression or quantization")
   for item in meta.get("buffers",[])+meta.get("images",[]):
    if "uri" in item and not item["uri"].startswith("data:"): raise ValueError("external dependency")
   (root/("prop_"+key+".glb")).write_bytes(data)

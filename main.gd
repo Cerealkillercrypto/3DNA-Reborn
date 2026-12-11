@@ -2227,8 +2227,6 @@ func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> 
 		if place_private_asset(body, key, dimensions):
 			return true
 		key = str(VEHICLE_PREVIEWS[key])
-		if key == "preview_muscle_batmobile" and ResourceLoader.exists("res://models/prop_gotham_muscle.glb"):
-			key = "gotham_muscle"
 	if key.begins_with("private_"):
 		if place_private_asset(body, key, dimensions): return true
 		key = str(item.get("fallback_model", ""))
