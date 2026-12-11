@@ -1,0 +1,85 @@
+{
+  "polyhaven": {
+    "gothic_cabinet": "GothicCabinet_01",
+    "gothic_commode": "GothicCommode_01",
+    "gothic_bed": "GothicBed_01",
+    "gothic_chandelier": "Chandelier_03",
+    "grandfather_clock": "vintage_grandfather_clock_01",
+    "industrial_pipes": "modular_industrial_pipes_01"
+  },
+  "ambientcg": {
+    "gothic_parquet": "WoodFloor011",
+    "gothic_marble": "Marble001",
+    "city_asphalt": "Asphalt029A"
+  },
+  "sources": [
+    {
+      "name": "Poly Haven",
+      "url": "https://polyhaven.com/models",
+      "license": "CC0",
+      "mode": "automatic"
+    },
+    {
+      "name": "ambientCG",
+      "url": "https://ambientcg.com/",
+      "license": "CC0",
+      "mode": "automatic"
+    },
+    {
+      "name": "Kenney",
+      "url": "https://kenney.nl/assets",
+      "license": "Check pack",
+      "mode": "manual GLB"
+    },
+    {
+      "name": "Quaternius",
+      "url": "https://quaternius.com/",
+      "license": "CC0 or QAL by pack",
+      "mode": "manual GLB"
+    },
+    {
+      "name": "Sketchfab",
+      "url": "https://sketchfab.com/",
+      "license": "Per model; authorized download only",
+      "mode": "local only unless redistribution permitted"
+    },
+    {
+      "name": "Fab",
+      "url": "https://www.fab.com/",
+      "license": "Per listing",
+      "mode": "manual GLB"
+    },
+    {
+      "name": "BlenderKit",
+      "url": "https://www.blenderkit.com/",
+      "license": "Per asset",
+      "mode": "manual GLB"
+    },
+    {
+      "name": "CGTrader",
+      "url": "https://www.cgtrader.com/",
+      "license": "Per model",
+      "mode": "manual GLB"
+    },
+    {
+      "name": "3D assets.one",
+      "url": "https://3dassets.one/",
+      "license": "Per upstream asset",
+      "mode": "discovery"
+    }
+  ],
+  "private_candidates": [
+    {
+      "key": "private_batmobile_1989",
+      "url": "https://sketchfab.com/3d-models/1989-batmobile-b447586dab194f688a99ac3ed8bd41c8"
+    },
+    {
+      "key": "private_batwing_1989",
+      "url": "https://sketchfab.com/3d-models/bat-wing-1989-b47259f8904f43c8892f30aa784831cc"
+    },
+    {
+      "key": "private_batsuit_1989",
+      "url": "https://sketchfab.com/tags/batman"
+    }
+  ]
+}
