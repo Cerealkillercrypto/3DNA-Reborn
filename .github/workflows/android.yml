@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main, feature/free-asset-engine]
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -81,7 +84,7 @@ jobs:
       - name: Smoke test Earth-80 prototype
         run: |
           set -o pipefail
-          for mode in earth80-test earth80-cave-test; do
+          for mode in earth80-test earth80-cave-test earth80-upper-test earth80-attic-test earth80-deep-test; do
             godot --headless --path . --quit-after 60 -- --$mode 2>&1 | tee /tmp/$mode.log
             if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/$mode.log; then exit 1; fi
           done
@@ -110,11 +113,24 @@ jobs:
             library-godot-preview.png
             build/library-assets.json
           retention-days: 7
+      - name: Capture actual Earth-80 Godot previews
+        continue-on-error: true
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --earth80-test --capture
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --earth80-cave-test --capture
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('earth80-godot-preview.png') != '' }}
+        with:
+          name: Earth80-Godot-previews
+          path: |
+            earth80-godot-preview.png
+            earth80_cave-godot-preview.png
+          retention-days: 7
       - name: Export experimental Mobile Vulkan APK
         continue-on-error: true
         run: |
           sed -i 's/"GL Compatibility"/"Mobile"/g;s/"gl_compatibility"/"mobile"/g' project.godot
-          sed -i 's/org.reborn.desktop.classic/org.reborn.desktop.vulkan/g;s/package\/name="3DNA Reborn"/package\/name="3DNA Reborn Vulkan"/g' export_presets.cfg
+          sed -i 's/org.reborn.desktop.earth80/org.reborn.desktop.earth80.vulkan/g;s/package\/name="3DNA Earth-80"/package\/name="3DNA Earth-80 Vulkan"/g' export_presets.cfg
           godot --headless --path . --editor --import
           godot --headless --path . --export-debug Android build/3DNA-Reborn-vulkan.apk
           test -s build/3DNA-Reborn-vulkan.apk
