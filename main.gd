@@ -103,8 +103,16 @@ func _ready() -> void:
 	create_hud()
 	if "--earth80-test" in OS.get_cmdline_user_args():
 		load_world("earth80")
+		if "--capture" in OS.get_cmdline_user_args(): capture_earth80.call_deferred("earth80")
 	elif "--earth80-cave-test" in OS.get_cmdline_user_args():
 		load_world("earth80_cave")
+		if "--capture" in OS.get_cmdline_user_args(): capture_earth80.call_deferred("earth80_cave")
+	elif "--earth80-upper-test" in OS.get_cmdline_user_args():
+		load_world("earth80_upper")
+	elif "--earth80-attic-test" in OS.get_cmdline_user_args():
+		load_world("earth80_attic")
+	elif "--earth80-deep-test" in OS.get_cmdline_user_args():
+		load_world("earth80_deep")
 	elif "--library-test" in OS.get_cmdline_user_args():
 		load_world("library_lab")
 		if "--capture" in OS.get_cmdline_user_args(): capture_library.call_deferred()
@@ -441,11 +449,12 @@ func load_world(id: String) -> void:
 		day_left = climate_rng.randf_range(150.0, 300.0)
 		apply_climate(false)
 		apply_quality(str(prefs.get_value("loft", "quality", "balanced")))
-	elif id in ["earth80", "earth80_cave"]:
+	elif id.begins_with("earth80"):
 		world_environment.background_color = Color("#101522")
 		world_environment.ambient_light_color = Color("#91a4c9")
 		world_environment.ambient_light_energy = 0.32 if id == "earth80" else 0.20
-		sun_light.light_energy = 0.30 if id == "earth80" else 0.0
+		sun_light.rotation_degrees = Vector3(-28, -35, 0)
+		sun_light.light_energy = 0.42 if id == "earth80" else 0.0
 	elif id != "library_lab":
 		sun_light.light_energy = 0.75
 		world_environment.background_color = Color("#111a29")
@@ -2224,3 +2233,12 @@ func place_private_asset(body: StaticBody3D, key: String, dimensions: Vector3) -
 	var center := bounds.get_center()
 	holder.position = Vector3(-center.x * scale_factor, -dimensions.y / 2.0 - bounds.position.y * scale_factor, -center.z * scale_factor)
 	return true
+
+func capture_earth80(id: String) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image != null and not image.is_empty():
+		image.save_png("res://" + id + "-godot-preview.png")
+	get_tree().quit()
