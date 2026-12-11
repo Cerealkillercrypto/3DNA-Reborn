@@ -121,4 +121,9 @@ for k in ["shelf","books","desk","chair","lantern","sofa","bed","tree"]+extra_ke
                     bpy.ops.object.modifier_apply(modifier=md.name)
                 reduced.append((o.data.copy(),mw));bpy.data.objects.remove(o,do_unlink=True)
             templates[k]=(reduced,lo,hi)
-        export_prop(k)
+        try:
+            export_prop(k)
+        except Exception as e:
+            if k in ["shelf","books","desk","chair","lantern"]:raise
+            print("OPTIONAL_PROP_EXPORT",k,str(e),flush=True)
+            (out/("prop_"+k+".glb")).unlink(missing_ok=True)
