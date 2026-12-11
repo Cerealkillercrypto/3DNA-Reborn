@@ -48,4 +48,7 @@ def model(pair):
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     textures=list(pool.map(maps,[("lab_wood","wood_planks"),("lab_stone","rock_wall_02")]))
     assets=list(pool.map(model,[("shelf","wooden_bookshelf_worn"),("books","book_encyclopedia_set_01"),("desk","wooden_table_02"),("chair","dining_chair_02"),("lantern","wooden_lantern_01")]))
+for key,asset in [("sofa","sofa_02"),("bed","vintage_day_bed"),("tree","pine_sapling_small")]:
+    try:assets.append(model((key,asset)))
+    except Exception as e:print("OPTIONAL_WORLD_ASSET",key,str(e),flush=True)
 (cache/"manifest.json").write_text(json.dumps({"assets":assets,"textures":textures},indent=2))

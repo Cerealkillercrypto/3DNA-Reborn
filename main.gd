@@ -375,6 +375,8 @@ func load_world(id: String) -> void:
 	world = Node3D.new()
 	add_child(world)
 	current_world = id
+	reborn_chunks.clear()
+	camera.far = 650.0 if id == "colonna" else 400.0
 	flying = false
 	fly_button.text = "VOLO"
 	fly_button.visible = id in ["loft", "colonna"]
@@ -406,18 +408,22 @@ func load_world(id: String) -> void:
 	if id == "library_lab":
 		load_library_lab()
 	if id in ["loft", "colonna"]:
-		create_mountain_landscape()
-		create_water()
+		if id == "colonna":
+			reborn_landscape()
+			reborn_places()
+		else:
+			create_mountain_landscape()
+			create_water()
+			create_nature()
 		decorate_lighting()
-		create_nature()
 		if id == "colonna":
 			create_colonna_hill()
 			create_garden_water()
-			create_colonna_trees()
+			# Regional trees are streamed with terrain.
 		else:
 			create_hinterland()
 			create_sanctuary_lights()
-		create_rockscape()
+		if id != "colonna": create_rockscape()
 		create_stars()
 		create_rain()
 		climate_rng.randomize()
@@ -486,11 +492,14 @@ func make_box(item: Dictionary) -> void:
 	mat.metallic = float(item.get("metallic", 0.0))
 	if item.has("texture"):
 		var tex_name := str(item["texture"])
+		if current_world == "colonna":
+			if tex_name in ["wood","beam"]: tex_name = "lab_wood"
+			elif tex_name in ["chapel_stone","rockface"]: tex_name = "lab_stone"
 		if not textures.has(tex_name):
 			textures[tex_name] = surface_texture(tex_name)
 		if textures[tex_name] is Texture2D:
 			mat.albedo_texture = textures[tex_name]
-			if current_world == "library_lab":
+			if current_world in ["library_lab","colonna"]:
 				var normal_path := "res://materials/photo/" + tex_name + "_normal.jpg"
 				var rough_path := "res://materials/photo/" + tex_name + "_rough.jpg"
 				if ResourceLoader.exists(normal_path):
@@ -528,7 +537,9 @@ func make_box(item: Dictionary) -> void:
 		mat.emission = mat.albedo_color
 		mat.emission_energy_multiplier = 0.6
 	mesh.material_override = mat
-	if item.get("visible", true):
+	if item.has("model") and reborn_model(body,item,dimensions):
+		mesh.free()
+	elif item.get("visible", true) or item.has("model"):
 		body.add_child(mesh)
 		if item.has("lamp"):
 			var lamp := OmniLight3D.new()
@@ -665,8 +676,11 @@ func _input(event: InputEvent) -> void:
 		else:
 			if tap_starts.has(event.index):
 				var start: Array = tap_starts[event.index]
-				if event.position.distance_to(start[0]) < 18.0 and Time.get_ticks_msec() - int(start[1]) < 350:
-					pending_tap = event.position
+				if event.position.distance_to(start[0]) < 18.0:
+					var held := Time.get_ticks_msec() - int(start[1])
+					if held < 350 or held >= 550:
+						pending_long_press = held >= 550
+						pending_tap = event.position
 				tap_starts.erase(event.index)
 			if event.index == move_finger:
 				move_finger = -1
@@ -701,8 +715,14 @@ func _physics_process(delta: float) -> void:
 		var touch_hit := get_world_3d().direct_space_state.intersect_ray(touch_query)
 		if not touch_hit.is_empty() and touch_hit.get("collider") is StaticBody3D and touch_hit["collider"].has_meta("action"):
 			selected = touch_hit["collider"]
-			interact()
+			var long_press := pending_long_press
+			pending_long_press = false
+			if long_press and selected.get_meta("action").get("type","") == "object_link":
+				reborn_edit(str(selected.get_meta("action").get("key","")),str(selected.get_meta("label","Oggetto")))
+			else:
+				interact()
 			return
+		pending_long_press = false
 	var axis := movement
 	if Input.is_physical_key_pressed(KEY_W): axis.y -= 1.0
 	if Input.is_physical_key_pressed(KEY_S): axis.y += 1.0
@@ -727,7 +747,7 @@ func _physics_process(delta: float) -> void:
 			lift_time -= delta
 			vertical = maxf(vertical, 1.0)
 		player.velocity.y = clampf(vertical, -1.0, 1.0) * 3.8
-		if player.position.y > 120.0: player.velocity.y = minf(player.velocity.y, 0.0)
+		if player.position.y > 180.0: player.velocity.y = minf(player.velocity.y, 0.0)
 		if player.position.y < -1.0: player.velocity.y = maxf(player.velocity.y, 0.0)
 	else:
 		if not player.is_on_floor():
@@ -735,7 +755,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			player.velocity.y = 0
 	player.move_and_slide()
-	if player.position.y < -6.0 or absf(player.position.x) > 210.0 or absf(player.position.z) > 210.0:
+	var boundary := REBORN_LIMIT-2.0 if current_world == "colonna" else 210.0
+	if player.position.y < -6.0 or absf(player.position.x) > boundary or absf(player.position.z) > boundary:
 		player.position = Vector3(0, 0.2, 5.6)
 		player.velocity = Vector3.ZERO
 	var origin := camera.global_position
@@ -748,7 +769,9 @@ func _physics_process(delta: float) -> void:
 		if hit is StaticBody3D and hit.has_meta("action"):
 			selected = hit
 	if is_instance_valid(selected):
-		hint.text = str(selected.get_meta("label")) + " / INTERAGISCI"
+		var a: Dictionary = selected.get_meta("action")
+		var display := str(prefs.get_value("shortcut_names",str(a.get("key","")),selected.get_meta("label"))) if a.get("type","") == "object_link" else str(selected.get_meta("label"))
+		hint.text = display + " / INTERAGISCI"
 	else:
 		hint.text = "Esplora il mondo e inquadra un oggetto luminoso."
 
@@ -757,6 +780,11 @@ func interact() -> void:
 		return
 	var action: Dictionary = selected.get_meta("action")
 	match action.get("type", ""):
+		"object_link":
+			var key := str(action.get("key",""))
+			var target := str(prefs.get_value("shortcuts",key,""))
+			if object_edit or target.is_empty(): reborn_edit(key,str(selected.get_meta("label","Oggetto")))
+			else: open_shortcut(key,target)
 		"world":
 			load_world.call_deferred(str(action.get("target", "hub")))
 		"menu":
@@ -1254,8 +1282,8 @@ func apply_atmosphere(mode: String) -> void:
 			world_environment.ambient_light_energy = 0.62
 	var dark := mode in ["night", "violet"]
 	world_environment.ambient_light_color = Color("#7590b5") if dark else Color("#fff0d6")
-	world_environment.ambient_light_energy = 0.13 if dark else (0.50 if mode in ["dawn", "dusk"] else 0.85)
-	sun_light.light_energy = 0.07 if dark else (0.65 if mode in ["dawn", "dusk"] else 1.15)
+	world_environment.ambient_light_energy = 0.13 if dark else (0.50 if mode in ["dawn", "dusk"] else 0.52)
+	sun_light.light_energy = 0.07 if dark else (0.65 if mode in ["dawn", "dusk"] else 0.85)
 	sun_light.rotation_degrees = Vector3(-18, -55, 0) if mode in ["dawn", "dusk"] else Vector3(-55, -25, 0)
 	for light in room_lights:
 		if is_instance_valid(light):
@@ -1373,11 +1401,14 @@ func _process(delta: float) -> void:
 	if current_world in ["loft", "colonna"]:
 		update_climate(delta)
 		update_sanctuary_lights()
+		if current_world == "colonna" and is_instance_valid(player): reborn_stream(player.position)
 
 func show_exterior() -> void:
 	start_menu("MONDO ESTERNO")
 	if current_world == "colonna":
 		add_menu_button(menu_body, "Giardino", visit_point.bind(Vector3(0,0.12,12), PI, false))
+		add_menu_button(menu_body, "Eremo", visit_point.bind(Vector3(162,16.2,-20), 0.0, false))
+		add_menu_button(menu_body, "Esplora la nuova valle", visit_point.bind(Vector3(-65,30,65), PI, true))
 		add_menu_button(menu_body, "Ponte", visit_point.bind(Vector3(-12,0.25,12), PI/2, false))
 		add_menu_button(menu_body, "Terrazza", visit_point.bind(Vector3(-4,3.32,8.5), PI, false))
 		add_menu_button(menu_body, "Sorvola le montagne", visit_point.bind(Vector3(0,65,85), PI, true))
@@ -1541,7 +1572,7 @@ func apply_climate(animated: bool) -> void:
 	var start_fog := world_environment.fog_density
 	apply_atmosphere(time_mode)
 	var dark := time_mode in ["night", "violet"]
-	var density := 0.0025
+	var density := 0.0008 if current_world == "colonna" else 0.0025
 	var cloud := 0.0
 	match weather:
 		"cloudy":
@@ -1563,6 +1594,7 @@ func apply_climate(animated: bool) -> void:
 	world_environment.ambient_light_energy *= 1.0 - cloud * 0.3
 	world_environment.fog_enabled = true
 	world_environment.fog_light_color = sky.sky_horizon_color
+	if current_world == "colonna": density *= 0.65
 	world_environment.fog_density = density
 	if is_instance_valid(star_field):
 		star_field.visible = dark and weather in ["clear", "fog"]
@@ -1816,8 +1848,8 @@ func create_colonna_hill() -> void:
 		if shape_node.shape is ConcavePolygonShape3D: shape_node.shape.backface_collision = true
 
 func colonna_hill_height(x: float,z: float) -> float:
-	var d := maxf(absf(x-162.0)/24.0,absf(z+38.0)/27.0)
-	return lerpf(16.0,-2.3,smoothstep(0.58,1.0,d))
+	var d := maxf(absf(x-162.0)/31.0,absf(z+32.0)/36.0)
+	return lerpf(16.0,-0.15,smoothstep(0.66,1.0,d))
 
 func create_garden_water() -> void:
 	if water_material == null: return
@@ -1920,3 +1952,159 @@ func capture_library() -> void:
 	if image != null and not image.is_empty():
 		image.save_png("res://library-godot-preview.png")
 	get_tree().quit()
+
+var reborn_chunks: Dictionary = {}
+var reborn_noise := FastNoiseLite.new()
+var reborn_chunk_center := Vector2i(99999,99999)
+var reborn_prop_cache: Dictionary = {}
+var pending_long_press := false
+const REBORN_CHUNK = 100.0
+const REBORN_LIMIT = 1000.0
+
+func reborn_height(x: float, z: float) -> float:
+	var dist := Vector2(x,z).length()
+	var base := reborn_noise.get_noise_2d(x,z)
+	var ridge := absf(reborn_noise.get_noise_2d(x+133.0,z-217.0))
+	var mountains := maxf(0.0,base+0.22)*83.0 + ridge*ridge*70.0
+	var near := smoothstep(40.0,200.0,dist)
+	var hill_clear := smoothstep(34.0,90.0,Vector2(x-162.0,z+38.0).length())
+	return lerpf(-0.15, mountains-1.0,near*hill_clear)
+
+func reborn_landscape() -> void:
+	reborn_chunks.clear()
+	reborn_chunk_center = Vector2i(99999,99999)
+	reborn_noise.seed = 142026
+	reborn_noise.frequency = 0.008
+	reborn_noise.fractal_octaves = 5
+	camera.far = 650.0
+	reborn_stream(Vector3.ZERO)
+
+func reborn_stream(at: Vector3) -> void:
+	var center := Vector2i(floori(at.x/REBORN_CHUNK),floori(at.z/REBORN_CHUNK))
+	if center == reborn_chunk_center: return
+	reborn_chunk_center = center
+	for key in reborn_chunks.keys():
+		var k: Vector2i = key
+		if absi(k.x-center.x)>2 or absi(k.y-center.y)>2:
+			if is_instance_valid(reborn_chunks[key]): reborn_chunks[key].queue_free()
+			reborn_chunks.erase(key)
+	for i in range(-2,3):
+		for j in range(-2,3):
+			var k := center+Vector2i(i,j)
+			if k.x < -10 or k.x >= 10 or k.y < -10 or k.y >= 10 or reborn_chunks.has(k): continue
+			reborn_chunks[k] = reborn_make_chunk(k)
+
+func reborn_make_chunk(k: Vector2i) -> Node3D:
+	var root := Node3D.new()
+	world.add_child(root)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(25):
+		for j in range(25):
+			var x := float(k.x)*REBORN_CHUNK+i*4.0
+			var z := float(k.y)*REBORN_CHUNK+j*4.0
+			if x+4.0 > -29.0 and x < 29.0 and z+4.0 > -26.0 and z < 26.0: continue
+			if x+4.0 > 130.0 and x < 194.0 and z+4.0 > -68.0 and z < 4.0: continue
+			var a := Vector3(x,reborn_height(x,z),z)
+			var b := Vector3(x+4,reborn_height(x+4,z),z)
+			var c := Vector3(x,reborn_height(x,z+4),z+4)
+			var d := Vector3(x+4,reborn_height(x+4,z+4),z+4)
+			for p in [a,b,c,b,d,c]:
+				st.set_uv(Vector2(p.x,p.z)*0.22)
+				var high := smoothstep(35.0,69.0,p.y)
+				st.set_color(Color("#80966b").lerp(Color("#e1e4e6"),high))
+				st.add_vertex(p)
+	st.index()
+	st.generate_normals()
+	var terrain := MeshInstance3D.new()
+	terrain.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = surface_texture("meadow")
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 1.0
+	terrain.material_override = mat
+	root.add_child(terrain)
+	terrain.create_trimesh_collision()
+	for sn in terrain.find_children("*","CollisionShape3D",true,false):
+		if sn.shape is ConcavePolygonShape3D: sn.shape.backface_collision = true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 142026 + k.x*721 + k.y*5731
+	var tree_path := "res://models/prop_tree.glb"
+	if ResourceLoader.exists(tree_path):
+		var tree_scene := load(tree_path) as PackedScene
+		if tree_scene != null:
+			for n in range(13):
+				var x := float(k.x)*REBORN_CHUNK+rng.randf_range(3,97)
+				var z := float(k.y)*REBORN_CHUNK+rng.randf_range(3,97)
+				if Vector2(x,z).length()<38.0 or Vector2(x-162,z+38).length()<44.0: continue
+				var tree := tree_scene.instantiate() as Node3D
+				root.add_child(tree)
+				tree.position = Vector3(x,reborn_height(x,z),z)
+				tree.scale = Vector3.ONE*rng.randf_range(4.0,8.0)
+				tree.rotation.y = rng.randf_range(0,TAU)
+	return root
+
+func reborn_places() -> void:
+	# Hand-built exploration prototypes; coordinates are fixed for future expansion.
+	for entry in [[-125.0,80.0,"Chiesa in rovina"],[95.0,150.0,"Circolo rituale"],[-160.0,-105.0,"Torre dimenticata"],[255.0,100.0,"Grotta"]]:
+		var x := float(entry[0])
+		var z := float(entry[1])
+		var y := reborn_height(x,z)
+		var label := str(entry[2])
+		var base := {"position":[x,y-0.1,z],"size":[8,0.3,8],"texture":"lab_stone","color":"#b9b5a8"}
+		make_box(base)
+		if label == "Circolo rituale":
+			for i in range(10):
+				var a := TAU*i/10.0
+				make_box({"position":[x+cos(a)*3.2,y+0.9,z+sin(a)*3.2],"size":[0.7,1.8,0.7],"texture":"lab_stone","color":"#c6c1b5","rotation":[0,rad_to_deg(a),0]})
+		else:
+			var h := 7.0 if label == "Torre dimenticata" else 3.2
+			for dx in [-3.6,3.6]:
+				make_box({"position":[x+dx,y+h/2,z],"size":[0.55,h,7],"texture":"lab_stone","color":"#ded8c8"})
+			make_box({"position":[x,y+h/2,z-3.6],"size":[7.2,h,0.55],"texture":"lab_stone","color":"#ded8c8"})
+			if label == "Grotta":
+				make_box({"position":[x,y+3.3,z],"size":[8,0.8,8],"texture":"lab_stone","color":"#77776f"})
+		make_box({"position":[x,y+0.55,z+2],"size":[0.65,1.1,0.65],"texture":"lab_stone","label":label,"action":{"type":"object_link","key":"poi_"+label},"show_label":true})
+		var sign := Label3D.new()
+		sign.text = label
+		sign.position = Vector3(x,y+2.6,z+3.7)
+		sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sign.pixel_size = 0.008
+		world.add_child(sign)
+
+func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> bool:
+	var key := str(item.get("model",""))
+	var path := "res://models/prop_"+key+".glb"
+	if not ResourceLoader.exists(path): return false
+	if not reborn_prop_cache.has(key): reborn_prop_cache[key] = load(path)
+	var packed := reborn_prop_cache[key] as PackedScene
+	if packed == null: return false
+	var node := packed.instantiate() as Node3D
+	if node == null: return false
+	body.add_child(node)
+	node.scale = dimensions
+	node.position.y = -dimensions.y/2.0
+	return true
+
+func reborn_edit(key: String, default_name: String, default_target: String = "") -> void:
+	start_menu("OGGETTO / COLLEGAMENTO")
+	var name_edit := LineEdit.new()
+	name_edit.placeholder_text = "Nome oggetto"
+	name_edit.text = str(prefs.get_value("shortcut_names",key,default_name))
+	menu_body.add_child(name_edit)
+	var target_edit := LineEdit.new()
+	target_edit.placeholder_text = "https://... oppure com.android.chrome"
+	target_edit.text = str(prefs.get_value("shortcuts",key,default_target))
+	menu_body.add_child(target_edit)
+	var explanation := Label.new()
+	explanation.text = "Inserisci un link HTTPS (Notion, documenti, siti) o il pacchetto Android. Tocco breve: apri. Tocco lungo: modifica."
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	menu_body.add_child(explanation)
+	add_menu_button(menu_body,"Salva",func():
+		prefs.set_value("shortcut_names",key,name_edit.text.strip_edges())
+		prefs.set_value("shortcuts",key,target_edit.text.strip_edges())
+		prefs.save("user://reborn.cfg")
+		menu.hide()
+	)
+	add_menu_button(menu_body,"Annulla",menu.hide)

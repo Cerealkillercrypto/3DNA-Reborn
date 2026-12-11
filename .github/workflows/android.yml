@@ -65,6 +65,10 @@ jobs:
           /usr/bin/python3 tools/fetch_library_assets.py
           blender --background --factory-startup --python-exit-code 1 --python tools/build_library.py
           test -s models/library_lab.glb
+          /usr/bin/python3 tools/prepare_world.py
+          test -s models/prop_shelf.glb
+          test -s models/prop_books.glb
+          test -s models/prop_desk.glb
           mkdir -p build
           cp tools/cache/manifest.json build/library-assets.json
       - name: Import and smoke test

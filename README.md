@@ -49,3 +49,6 @@ GitHub Actions installs Blender from Ubuntu, builds a textured GLB library with 
 ## 0.13.1 — photographic library test
 
 Required CC0 Poly Haven 1K color, normal and roughness maps (wood_planks, rock_wall_02); case-insensitive API map names. Required real assets: Wooden Bookshelf Worn, Book Encyclopedia Set 01, Wooden Table 02, Dining Chair 02, Wooden Lantern 01. Blender uses linked imported meshes and generates furniture collision bounds; no replacement by primitive furniture on download failure. Isolated library materials, lower ambient light, warm shadow-casting lights. Other worlds retain their prior materials. Assets manifest and actual Godot preview in CI. Runtime rendering and appearance still require tablet verification.
+
+## 0.14-alpha — World Rebirth
+First implementation: Colonna 2x2 km bounds with 100 m streamed terrain chunks, four prototype POIs, furniture replacements using reusable Blender GLBs, photographic wood/stone maps, configurable furniture shortcuts (HTTPS/Android package, long press). Existing floor layouts, stairs, tower and dungeon are retained. The final reference architecture, detailed POIs, individually modeled books, fauna, native file selection and settings export are not finished. Optional sofa/bed/tree assets may be unavailable; original furniture is retained for missing sofa/bed. Tablet performance unverified.

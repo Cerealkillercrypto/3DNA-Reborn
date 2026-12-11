@@ -80,3 +80,40 @@ doc["boxes"]=[b for b in doc["boxes"] if b.get("visible",True)]
 doc["boxes"].extend(collisions)
 world.write_text(json.dumps(doc,indent=2))
 print("LIBRARY_GLB",(out/"library_lab.glb").stat().st_size,"COLLIDERS",len(collisions),flush=True)
+
+# Reusable furniture library for Villa Colonna and Eremo.
+def export_prop(key):
+    if key not in templates:return
+    bpy.ops.object.select_all(action="DESELECT")
+    parts,lo,hi=templates[key]
+    dim=hi-lo
+    center=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+    transform=Matrix.Diagonal((1/max(dim.x,.001),1/max(dim.y,.001),1/max(dim.z,.001),1))@Matrix.Translation(-center)
+    created=[]
+    for i,(mesh,mw) in enumerate(parts):
+        o=bpy.data.objects.new(key+"_prop_"+str(i),mesh.copy())
+        bpy.context.collection.objects.link(o)
+        # Bake normalization into vertices, preserve UVs/materials.
+        o.data.transform(transform@mw)
+        o.select_set(True);created.append(o)
+    bpy.context.view_layer.objects.active=created[0]
+    bpy.ops.export_scene.gltf(filepath=str(out/("prop_"+key+".glb")),export_format="GLB",use_selection=True)
+    for o in created:bpy.data.objects.remove(o,do_unlink=True)
+for k in ["shelf","books","desk","chair","lantern","sofa","bed","tree"]:
+    if k not in templates:
+        p=root/"tools/cache"/k/"asset.gltf"
+        if p.exists():load_asset(k)
+    if k in templates:
+        if k=="tree":
+            # Limit mobile mesh complexity before export.
+            parts,lo,hi=templates[k]
+            reduced=[]
+            for mesh,mw in parts:
+                o=bpy.data.objects.new("tree_reduce",mesh);bpy.context.collection.objects.link(o)
+                bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o
+                if len(mesh.polygons)>1600:
+                    md=o.modifiers.new("Mobile decimate","DECIMATE");md.ratio=1600/len(mesh.polygons)
+                    bpy.ops.object.modifier_apply(modifier=md.name)
+                reduced.append((o.data.copy(),mw));bpy.data.objects.remove(o,do_unlink=True)
+            templates[k]=(reduced,lo,hi)
+        export_prop(k)
