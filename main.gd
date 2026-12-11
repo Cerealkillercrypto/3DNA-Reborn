@@ -438,7 +438,7 @@ func load_world(id: String) -> void:
 	tower_visible = true
 	tower_button.visible = id in ["loft", "colonna"] or id.begins_with("earth80")
 	tower_button.text = "PIANI" if id.begins_with("earth80") else "TORRE"
-	world_environment.background_mode = Environment.BG_SKY if id in ["loft", "colonna", "earth80"] else Environment.BG_COLOR
+	world_environment.background_mode = Environment.BG_SKY if id in ["loft", "colonna", "earth80", "earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"] else Environment.BG_COLOR
 	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
@@ -481,15 +481,16 @@ func load_world(id: String) -> void:
 		climate_rng.randomize()
 		weather_left = climate_rng.randf_range(180.0, 360.0)
 		day_left = climate_rng.randf_range(150.0, 300.0)
-		if id == "earth80":
+		if id in ["earth80", "earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"]:
 			create_stars()
 			create_bat_signal()
 			create_rain()
 			apply_climate(false)
 		else:
+			create_gotham_cavern()
 			world_environment.background_color = Color("#101522")
 			world_environment.ambient_light_color = Color("#aabbd0")
-			world_environment.ambient_light_energy = 0.38 if id in ["earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"] else 0.26
+			world_environment.ambient_light_energy = 0.38 if id in ["earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"] else 0.40
 			sun_light.light_energy = 0.0
 		apply_earth_style(str(prefs.get_value("earth80", "style", "gothic")))
 		apply_quality(str(prefs.get_value("earth80", "quality", "balanced")))
@@ -858,6 +859,9 @@ func interact() -> void:
 	match action.get("type", ""):
 		"object_link":
 			var key := str(action.get("key",""))
+			if key == "earth80_batcomputer":
+				show_batcomputer_menu()
+				return
 			if key in ["earth80_batmobile_terminal","private_batmobile_1989"]:
 				show_batmobile_selector()
 				return
@@ -1495,7 +1499,7 @@ func _process(delta: float) -> void:
 		orb.position = orb_base + Vector3(0, sin(scene_clock * 1.8) * 0.12, 0)
 	if water_material != null:
 		water_material.set_shader_parameter("phase", scene_clock)
-	if current_world == "earth80":
+	if current_world in ["earth80", "earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"]:
 		update_climate(delta)
 	elif current_world in ["loft", "colonna"]:
 		update_climate(delta)
@@ -2202,7 +2206,10 @@ func reborn_places() -> void:
 
 func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> bool:
 	var key := str(item.get("model",""))
-	if key == "private_batmobile_1989" and current_world == "earth80_garage":
+	var preferred := str(item.get("preferred_model", ""))
+	if not preferred.is_empty() and ResourceLoader.exists("res://models/prop_" + preferred + ".glb"):
+		key = preferred
+	if key == "private_batmobile_1989" and current_world.begins_with("earth80"):
 		key = str(prefs.get_value("earth80", "vehicle", "private_batmobile_1989"))
 		if not VEHICLE_PREVIEWS.has(key):
 			key = "private_batmobile_1989"
@@ -2221,8 +2228,25 @@ func reborn_model(body: StaticBody3D, item: Dictionary, dimensions: Vector3) -> 
 	var node := packed.instantiate() as Node3D
 	if node == null: return false
 	body.add_child(node)
-	node.scale = dimensions
-	node.position.y = -dimensions.y/2.0
+	if key.begins_with("gotham_"):
+		var bounds := AABB()
+		var found := false
+		for child in node.find_children("*", "MeshInstance3D", true, false):
+			var part := child as MeshInstance3D
+			if part.mesh == null: continue
+			var rel := body.global_transform.affine_inverse() * part.global_transform
+			var bb: AABB = rel * part.get_aabb()
+			bounds = bounds.merge(bb) if found else bb
+			found = true
+		if found:
+			var f := minf(dimensions.x / maxf(bounds.size.x, 0.001), minf(dimensions.y / maxf(bounds.size.y, 0.001), dimensions.z / maxf(bounds.size.z, 0.001)))
+			node.scale = Vector3.ONE * f
+			var c := bounds.get_center()
+			node.position = Vector3(-c.x*f, -dimensions.y/2.0-bounds.position.y*f, -c.z*f)
+	else:
+		node.scale = dimensions
+		node.position.y = -dimensions.y/2.0
+	body.set_meta("rendered_model", key)
 	return true
 
 func reborn_edit(key: String, default_name: String, default_target: String = "") -> void:
@@ -2539,3 +2563,63 @@ void fragment(){
 	bat_signal.add_child(beam)
 	beam.position = origin + axis * 0.5
 	beam.quaternion = Quaternion(Vector3.UP, axis.normalized())
+
+func show_batcomputer_menu() -> void:
+	start_menu("BATCOMPUTER / GOTHAM LEGACY")
+	add_menu_button(menu_body, "Elara", show_elara)
+	add_menu_button(menu_body, "Notion", open_shortcut.bind("gotham_notion", "https://www.notion.so/"))
+	add_menu_button(menu_body, "Applicazioni personali", show_panel.bind("quick"))
+	add_menu_button(menu_body, "Archivio / collegamento", reborn_edit.bind("gotham_archive", "Archivio", ""))
+	add_menu_button(menu_body, "Mappa dei livelli", show_earth_levels)
+	add_menu_button(menu_body, "Chiudi", menu.hide)
+
+# Continuous irregular limestone cavern. Cross-section varies at each height.
+func create_gotham_cavern() -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = 1989
+	noise.frequency = 0.18
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows: Array[PackedVector3Array] = []
+	for j in range(13):
+		var t := float(j)/12.0
+		var row := PackedVector3Array()
+		for i in range(97):
+			var a := TAU*float(i%96)/96.0
+			var radius := 1.0 + 0.075*sin(a*7.0+t*9.0) + 0.035*cos(a*19.0-t*7.0)
+			var roof := 1.0 if t < 0.65 else maxf(0.025, cos((t-0.65)/0.35*PI/2.0))
+			var x := cos(a)*47.0*radius*roof
+			var z := sin(a)*43.0*radius*roof
+			var y := -1.0 + t*31.0 + noise.get_noise_3d(x,t*15.0,z)*2.8
+			row.append(Vector3(x,y,z))
+		rows.append(row)
+	for j in range(12):
+		for i in range(96):
+			for p in [rows[j][i],rows[j+1][i],rows[j][i+1],rows[j][i+1],rows[j+1][i],rows[j+1][i+1]]:
+				st.set_uv(Vector2(p.x+p.z,p.y)*0.27)
+				st.add_vertex(p)
+	st.generate_normals()
+	var shell := MeshInstance3D.new()
+	shell.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("#555e66")
+	mat.albedo_texture = surface_texture("lab_stone")
+	mat.roughness = 0.94
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	mat.uv1_scale = Vector3.ONE*0.36
+	shell.material_override = mat
+	world.add_child(shell)
+	shell.create_trimesh_collision()
+	for sn in shell.find_children("*", "CollisionShape3D", true, false):
+		if sn.shape is ConcavePolygonShape3D: sn.shape.backface_collision = true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1989
+	for i in range(42):
+		var a := rng.randf_range(0.0,TAU)
+		var r := rng.randf_range(13.0,36.0)
+		var x := cos(a)*r
+		var z := sin(a)*r
+		var h := rng.randf_range(2.0,7.5)
+		make_box({"position":[x,25.0-h/2.0,z],"size":[rng.randf_range(1.0,3.2),h,2.0],"shape":"cone","rotation":[180,0,0],"texture":"lab_stone","color":"#424a51","solid":false})
