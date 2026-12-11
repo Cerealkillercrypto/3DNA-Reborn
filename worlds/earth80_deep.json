@@ -5042,7 +5042,7 @@
         "type": "object_link",
         "key": "earth80_import_capsule_robin"
       },
-      "label": "JASON TODD · ROBIN\nA DEATH IN THE FAMILY · 1988",
+      "label": "JASON TODD · ROBIN\nA GOOD SOLDIER · 1988",
       "label_size": 0.006
     },
     {
@@ -5196,6 +5196,160 @@
       "lamp_color": "#99d7ff",
       "lamp_energy": 1.5,
       "lamp_range": 10
+    },
+    {
+      "position": [
+        11.2,
+        0.62,
+        -0.65
+      ],
+      "size": [
+        1.1,
+        1.24,
+        1.1
+      ],
+      "color": "#313b43",
+      "metallic": 0.7
+    },
+    {
+      "position": [
+        11.2,
+        2.23,
+        -0.65
+      ],
+      "size": [
+        1.1,
+        0.1,
+        1.1
+      ],
+      "color": "#313b43",
+      "metallic": 0.7,
+      "solid": false
+    },
+    {
+      "position": [
+        10.68,
+        1.75,
+        -0.65
+      ],
+      "size": [
+        0.028,
+        0.86,
+        1.04
+      ],
+      "color": "#83c9ef",
+      "glass": true,
+      "opacity": 0.13,
+      "solid": false
+    },
+    {
+      "position": [
+        11.719999999999999,
+        1.75,
+        -0.65
+      ],
+      "size": [
+        0.028,
+        0.86,
+        1.04
+      ],
+      "color": "#83c9ef",
+      "glass": true,
+      "opacity": 0.13,
+      "solid": false
+    },
+    {
+      "position": [
+        11.2,
+        1.75,
+        -1.17
+      ],
+      "size": [
+        1.04,
+        0.86,
+        0.028
+      ],
+      "color": "#83c9ef",
+      "glass": true,
+      "opacity": 0.13,
+      "solid": false
+    },
+    {
+      "position": [
+        11.2,
+        1.75,
+        -0.13
+      ],
+      "size": [
+        1.04,
+        0.86,
+        0.028
+      ],
+      "color": "#83c9ef",
+      "glass": true,
+      "opacity": 0.13,
+      "solid": false
+    },
+    {
+      "position": [
+        11.2,
+        1.67,
+        -0.65
+      ],
+      "size": [
+        0.59,
+        0.75,
+        0.6
+      ],
+      "color": "#b3222c",
+      "model": "private_red_hood_helmet",
+      "fallback_model": "preview_red_hood_helmet",
+      "visible": false,
+      "solid": false,
+      "action": {
+        "type": "object_link",
+        "key": "earth80_import_capsule_red_hood"
+      },
+      "label": "RED HOOD",
+      "show_label": false
+    },
+    {
+      "position": [
+        11.2,
+        2.13,
+        -0.65
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "color": "#a9d8ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a9d8ef",
+      "lamp_energy": 1.4,
+      "lamp_range": 3
+    },
+    {
+      "position": [
+        11.2,
+        0.9,
+        -0.08999999999999997
+      ],
+      "size": [
+        0.95,
+        0.33,
+        0.06
+      ],
+      "color": "#313b43",
+      "action": {
+        "type": "object_link",
+        "key": "earth80_import_capsule_red_hood"
+      },
+      "label": "RED HOOD · JASON TODD",
+      "label_size": 0.004
     }
   ]
 }
