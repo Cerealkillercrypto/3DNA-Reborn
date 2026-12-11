@@ -127,3 +127,39 @@ for k in ["shelf","books","desk","chair","lantern","sofa","bed","tree"]+extra_ke
             if k in ["shelf","books","desk","chair","lantern"]:raise
             print("OPTIONAL_PROP_EXPORT",k,str(e),flush=True)
             (out/("prop_"+k+".glb")).unlink(missing_ok=True)
+
+# Original low-poly irregular cavern module, using CC0 stone photographs.
+# The shared mesh is instanced by Earth-80 instead of baking each rock into a world.
+import random
+rng=random.Random(1989)
+bpy.ops.object.select_all(action="DESELECT")
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=1)
+rock=bpy.context.object
+rock.name="CavernRock"
+for v in rock.data.vertices:
+    p=v.co
+    factor=1+0.18*math.sin(p.x*7+p.y*5)*math.cos(p.z*6)+rng.uniform(-0.09,0.09)
+    p*=factor
+lo=Vector(tuple(min(v.co[i] for v in rock.data.vertices) for i in range(3)))
+hi=Vector(tuple(max(v.co[i] for v in rock.data.vertices) for i in range(3)))
+for v in rock.data.vertices:
+    v.co.x=(v.co.x-(lo.x+hi.x)/2)/max(hi.x-lo.x,.001)
+    v.co.y=(v.co.y-(lo.y+hi.y)/2)/max(hi.y-lo.y,.001)
+    v.co.z=(v.co.z-lo.z)/max(hi.z-lo.z,.001)
+    # Godot uses Y up; Blender glTF export performs the axis conversion.
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.select_all(action="SELECT")
+bpy.ops.uv.smart_project()
+bpy.ops.object.mode_set(mode="OBJECT")
+mat=bpy.data.materials.new("Cavern stone")
+mat.use_nodes=True
+bsdf=mat.node_tree.nodes.get("Principled BSDF")
+bsdf.inputs["Base Color"].default_value=(.24,.25,.28,1)
+bsdf.inputs["Roughness"].default_value=.88
+photo=root/"materials/photo/lab_stone.jpg"
+if photo.exists():
+    tex=mat.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.image=bpy.data.images.load(str(photo),check_existing=True)
+    mat.node_tree.links.new(tex.outputs["Color"],bsdf.inputs["Base Color"])
+rock.data.materials.append(mat)
+bpy.ops.export_scene.gltf(filepath=str(out/"prop_cavern_rock.glb"),export_format="GLB",use_selection=True)
