@@ -120,3 +120,31 @@ for key,colors in [("classic",((.16,.19,.25),(.025,.055,.12))),("1989",((.035,.0
     for x in [-.15,-.08,0,.08,.15]:ell("Belt pouch",(x,-.14,1.05),(.038,.045,.05),gold)
     panel("Draped cape",[(-.34,.12,1.67),(.34,.12,1.67),(.51,.25,.25),(.23,.29,.12),(0,.31,.24),(-.25,.29,.12),(-.51,.25,.25)],cape)
     export("preview_suit_"+key)
+
+# Additional original, low-poly comic-inspired display vehicles.
+for key,retro in [("preview_retro_roadster",True),("preview_armored_coupe",False)]:
+    reset()
+    ell("Main hull",(0,0,.64),(1.03,2.75,.48),black)
+    ell("Cabin",(0,.15,1.03),(.68,.94,.43),glass)
+    for x in [-1,1]:
+        for y in [-1.72,1.67]:
+            cyl("Tire",(x,y,.42),.46,.40 if retro else .55,rubber,(0,math.pi/2,0))
+            cyl("Hub",(x*1.28,y,.42),.25,.07,steel,(0,math.pi/2,0))
+            ell("Fender",(x*.79,y,.72),(.43,.84,.35),black)
+        if retro:
+            panel("Tail fin",[(x*.88,.8,.75),(x*.95,2.65,.6),(x*.95,2.75,1.55)],black)
+            ell("Red trim",(x*.78,0,.73),(.07,1.5,.04),red)
+        else:
+            panel("Angled armor",[(x*.65,-2.5,.55),(x*1.25,-1.4,.92),(x*1.22,.25,.79),(x*.67,.9,1.05)],steel)
+        ell("Headlamp",(x*.52,-2.38,.65),(.19,.12,.1),white)
+    export(key)
+# Original aircraft with broad swept wings, canopy and twin engines.
+reset()
+ell("Fuselage",(0,0,.32),(.55,2.2,.37),black)
+ell("Canopy",(0,-.72,.61),(.37,.77,.29),glass)
+for x in [-1,1]:
+    panel("Swept wing",[(0,-1.95,.32),(x*3.7,-.2,.31),(x*3.1,1.76,.31),(x*1.55,.96,.31),(x*.58,1.85,.33)],black)
+    panel("Vertical tail",[(x*.55,.5,.38),(x*.55,2.05,.32),(x*.55,1.76,1.15)],black)
+    cyl("Engine",(x*.46,1.7,.32),.21,.85,steel,(math.pi/2,0,0))
+    ell("Landing light",(x*1.7,-.75,.29),(.12,.16,.08),white)
+export("preview_swept_aircraft")
