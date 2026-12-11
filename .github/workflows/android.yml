@@ -69,7 +69,7 @@ jobs:
           blender --background --factory-startup --python-exit-code 1 --python tools/build_library.py
           blender --background --factory-startup --python-exit-code 1 --python tools/build_batcave_props.py
           test -s models/prop_preview_turbine_coupe.glb
-          for model in preview_retro_roadster preview_armored_coupe preview_swept_aircraft preview_theropod_trophy; do
+          for model in preview_retro_roadster preview_armored_coupe preview_swept_aircraft preview_theropod_trophy preview_animated_batmobile preview_muscle_batmobile preview_red_hood_helmet; do
             test -s "models/prop_${model}.glb"
           done
           for suit in classic 1989 1992 animated begins modern arkham robin; do
@@ -105,7 +105,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/3DNA-Reborn-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: 3DNA-Earth80-0.20-standard
+          name: 3DNA-Gotham-Legacy-0.20-standard
           path: build/3DNA-Reborn-debug.apk
           if-no-files-found: error
           retention-days: 7
@@ -138,7 +138,7 @@ jobs:
         continue-on-error: true
         run: |
           sed -i 's/"GL Compatibility"/"Mobile"/g;s/"gl_compatibility"/"mobile"/g' project.godot
-          sed -i 's/org.reborn.desktop.earth80.v019/org.reborn.desktop.earth80.v019.vulkan/g;s/package\/name="3DNA Earth-80 0.19"/package\/name="3DNA Earth-80 0.19 Vulkan"/g' export_presets.cfg
+          sed -i 's/org.reborn.desktop.gothamlegacy/org.reborn.desktop.gothamlegacy.vulkan/g;s/package\/name="3DNA Gotham Legacy"/package\/name="3DNA Gotham Legacy Vulkan"/g' export_presets.cfg
           godot --headless --path . --editor --import
           godot --headless --path . --export-debug Android build/3DNA-Reborn-vulkan.apk
           test -s build/3DNA-Reborn-vulkan.apk
@@ -146,6 +146,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('build/3DNA-Reborn-vulkan.apk') != '' }}
         with:
-          name: 3DNA-Earth80-0.20-Vulkan
+          name: 3DNA-Gotham-Legacy-0.20-Vulkan
           path: build/3DNA-Reborn-vulkan.apk
           retention-days: 7
