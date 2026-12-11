@@ -2246,7 +2246,9 @@ func reborn_edit(key: String, default_name: String, default_target: String = "")
 const VEHICLE_PREVIEWS = {
 	"private_batmobile_1989": "preview_turbine_coupe",
 	"private_batmobile_retro": "preview_retro_roadster",
-	"private_batmobile_armored": "preview_armored_coupe"
+	"private_batmobile_armored": "preview_armored_coupe",
+	"private_batmobile_animated": "preview_animated_batmobile",
+	"private_batmobile_2022": "preview_muscle_batmobile"
 }
 
 func select_batmobile(key: String) -> void:
@@ -2265,15 +2267,21 @@ func show_batmobile_selector() -> void:
 	menu_body.add_child(note)
 	for key in VEHICLE_PREVIEWS:
 		var suffix := " (GLB personale)" if FileAccess.file_exists("user://private_assets/" + str(key) + ".glb") else " (ricostruzione inclusa)"
+		if str(key) == str(prefs.get_value("earth80", "vehicle", "private_batmobile_1989")):
+			suffix += " · ATTUALE"
 		add_menu_button(menu_body, str(PRIVATE_ASSETS[key]) + suffix, select_batmobile.bind(str(key)))
 	add_menu_button(menu_body, "Importa modelli GLB", show_private_assets)
 	add_menu_button(menu_body, "Batmobile 1989 gratuita — itch.io", open_asset_source.bind("https://danielbeltrans2.itch.io/bat-mobile-1989"))
+	add_menu_button(menu_body, "Serie animata 1992 — modello gratuito", open_asset_source.bind("https://sketchfab.com/3d-models/1992-btas-batmobile-03aaa027e7404efd909689c428ac7744"))
+	add_menu_button(menu_body, "Batmobile 2022 — modello gratuito", open_asset_source.bind("https://sketchfab.com/3d-models/the-batman-2022-batmobile-53ee4c6aa8df4315993a99f0fddb35c9"))
 	add_menu_button(menu_body, "Chiudi", menu.hide)
 
 const PRIVATE_ASSETS = {
 	"private_batmobile_1989": "Batmobile 1989",
-	"private_batmobile_retro": "Batmobile retro",
-	"private_batmobile_armored": "Batmobile corazzata",
+	"private_batmobile_retro": "Batmobile 1966 · stile TV",
+	"private_batmobile_animated": "Batmobile 1992 · serie animata",
+	"private_batmobile_2022": "Batmobile 2022 · stile muscle car",
+	"private_batmobile_armored": "Batmobile corazzata · stile Tumbler",
 	"private_batwing_1989": "Batwing 1989",
 	"private_batsuit_1989": "Costume / armatura 1989",
 	"private_batsuit_classic": "Costume classico",
@@ -2282,7 +2290,8 @@ const PRIVATE_ASSETS = {
 	"private_batsuit_begins": "Costume Begins",
 	"private_batsuit_modern": "Costume moderno",
 	"private_batsuit_arkham": "Costume Arkham",
-	"private_batsuit_robin": "Costume Robin"
+	"private_batsuit_robin": "Costume Robin · Jason Todd",
+	"private_red_hood_helmet": "Casco Red Hood · Jason Todd"
 }
 
 func show_private_assets() -> void:
