@@ -117,7 +117,7 @@ func _ready() -> void:
 		load_world("library_lab")
 		if "--capture" in OS.get_cmdline_user_args(): capture_library.call_deferred()
 	else:
-		load_world("colonna")
+		load_world("earth80")
 
 func create_player() -> void:
 	player = CharacterBody3D.new()
