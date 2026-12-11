@@ -96,6 +96,25 @@
     {
       "key": "private_batsuit_modern",
       "url": "https://sketchfab.com/3d-models/the-batman-suit-textured-and-rigged-dd74b89b034148c6a44d8f3b034219f3"
+    },
+    {
+      "key": "private_batmobile_1989",
+      "url": "https://danielbeltrans2.itch.io/bat-mobile-1989",
+      "license": "CC BY 4.0 stated by author; underlying franchise rights separate",
+      "author": "DanielBeltrans2",
+      "mode": "free interactive download, Blender/OBJ conversion required"
+    },
+    {
+      "key": "private_batmobile_retro",
+      "url": "https://sketchfab.com/3d-models/1992-btas-batmobile-03aaa027e7404efd909689c428ac7744",
+      "license": "CC BY listed; verify provenance",
+      "author": "wamp_comics"
+    },
+    {
+      "key": "private_batsuit_begins",
+      "url": "https://sketchfab.com/3d-models/batman-origins-suit-textured-and-rigged-ce83e407d259482c9ba284bced828933",
+      "license": "CC BY listed; verify provenance; Arkham Origins not Begins",
+      "mode": "reference only; do not use as film costume"
     }
   ]
 }
