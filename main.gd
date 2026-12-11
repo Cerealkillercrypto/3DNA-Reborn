@@ -439,7 +439,7 @@ func load_world(id: String) -> void:
 	tower_button.visible = id in ["loft", "colonna"] or id.begins_with("earth80")
 	tower_button.text = "PIANI" if id.begins_with("earth80") else "TORRE"
 	world_environment.background_mode = Environment.BG_SKY if id in ["loft", "colonna", "earth80", "earth80_ground", "earth80_upper", "earth80_attic", "earth80_tower"] else Environment.BG_COLOR
-	heading.text = "3DNA REBORN / " + str(data.get("name", id)).to_upper()
+	heading.text = ("GOTHAM LEGACY / " if id.begins_with("earth80") else "3DNA REBORN / ") + str(data.get("name", id)).to_upper()
 	for item in data["boxes"]:
 		make_box(item)
 	if id == "library_lab":
@@ -621,6 +621,17 @@ func make_box(item: Dictionary) -> void:
 			orb_base = body.position
 	else:
 		mesh.free()
+	if item.get("art", null) != null:
+		var art_tex := load("res://materials/" + str(item["art"]) + ".svg") as Texture2D
+		if art_tex != null:
+			var artwork := Sprite3D.new()
+			artwork.texture = art_tex
+			artwork.shaded = not item.get("glow", false)
+			artwork.pixel_size = 0.001
+			var art_size: Array = item.get("art_size", [dimensions.x, dimensions.y])
+			artwork.scale = Vector3(float(art_size[0])/(art_tex.get_width()*0.001), float(art_size[1])/(art_tex.get_height()*0.001), 1.0)
+			artwork.position.z = float(item.get("art_offset", dimensions.z/2.0+0.01))
+			body.add_child(artwork)
 	if item.has("poster_id"):
 		var slot_id := str(item["poster_id"])
 		var picture := Sprite3D.new()
@@ -2513,6 +2524,22 @@ func run_earth80_suite() -> void:
 				get_tree().quit(1)
 				return
 	print("EARTH80_CLIMATE_OK")
+	load_world("earth80_deep")
+	await get_tree().physics_frame
+	var required := ["gotham_trex", "preview_theropod_trophy"]
+	var dinosaur_ok := false
+	var vehicle_ok := false
+	var suit_count := 0
+	for child in world.get_children():
+		var model_key := str(child.get_meta("rendered_model", ""))
+		if model_key in required: dinosaur_ok = true
+		if model_key.begins_with("preview_suit_"): suit_count += 1
+		if model_key.begins_with("preview_turbine_coupe"): vehicle_ok = true
+	if not dinosaur_ok or not vehicle_ok or suit_count < 8:
+		push_error("EARTH80_TEST_FAILED: missing visible model: dinosaur=" + str(dinosaur_ok) + " vehicle=" + str(vehicle_ok) + " suits=" + str(suit_count))
+		get_tree().quit(1)
+		return
+	print("GOTHAM_VISIBLE_MODELS_OK")
 	get_tree().quit()
 
 # Stylized sky projection: emissive disc with silhouette and translucent beam.

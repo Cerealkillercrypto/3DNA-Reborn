@@ -98,6 +98,7 @@ jobs:
           test "$(grep -c EARTH80_AREA_OK /tmp/earth80-suite.log)" -eq 11
           grep EARTH80_ENTRANCE_OK /tmp/earth80-suite.log
           grep EARTH80_CLIMATE_OK /tmp/earth80-suite.log
+          grep GOTHAM_VISIBLE_MODELS_OK /tmp/earth80-suite.log
       - name: Export and verify APK
         run: |
           mkdir -p build
