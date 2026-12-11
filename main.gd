@@ -2405,8 +2405,8 @@ func run_earth80_suite() -> void:
 	load_world("earth80")
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var entrance := Transform3D(Basis.IDENTITY, Vector3(0,0.10,14.4))
-	if player.test_move(entrance, Vector3(0,0,-4.8)):
+	var entrance := Transform3D(Basis.IDENTITY, Vector3(0,0.10,22.0))
+	if player.test_move(entrance, Vector3(0,0,-12.4)):
 		push_error("EARTH80_TEST_FAILED: entrance collision")
 		get_tree().quit(1)
 		return
