@@ -148,3 +148,28 @@ for x in [-1,1]:
     cyl("Engine",(x*.46,1.7,.32),.21,.85,steel,(math.pi/2,0,0))
     ell("Landing light",(x*1.7,-.75,.29),(.12,.16,.08),white)
 export("preview_swept_aircraft")
+
+# Original museum-style theropod trophy, built as a single GLB.
+reset()
+hide=mat("Weathered dinosaur hide",(.24,.31,.18),0,.85)
+belly=mat("Muted underside",(.35,.34,.22),0,.8)
+teeth=mat("Ivory teeth",(.81,.76,.58),0,.55)
+ell("Torso",(0,.0,2.2),(.68,1.18,.76),hide)
+ell("Hip",(0,.65,2.05),(.68,.72,.65),hide)
+taper("Neck",(0,-.70,2.35),(0,-1.44,2.87),.51,.37,hide)
+ell("Head",(0,-1.73,2.87),(.40,.68,.39),hide)
+ell("Jaw",(0,-1.79,2.60),(.31,.57,.13),belly)
+for x in [-1,1]:
+    ell("Eye",(x*.33,-1.73,3.00),(.075,.065,.065),gold)
+    for i in range(7):
+        taper("Tooth",(x*.23,-1.45-i*.105,2.75),(x*.23,-1.45-i*.105,2.63),.035,.003,teeth)
+    taper("Thigh",(x*.43,.49,2.03),(x*.57,-.03,1.22),.32,.22,hide)
+    taper("Shin",(x*.57,-.03,1.22),(x*.62,.43,.44),.19,.13,hide)
+    for dx in [-.13,0,.13]:
+        taper("Toe",(x*.62,.43,.39),(x*.62+dx,-.11,.17),.09,.036,hide)
+    taper("Upper arm",(x*.49,-.70,2.36),(x*.58,-.83,1.92),.13,.10,hide)
+    taper("Forearm",(x*.58,-.83,1.92),(x*.57,-1.22,1.98),.10,.055,hide)
+tail=[(0,1.0,2.15),(0,2.05,2.02),(0,3.0,1.88),(.13,3.8,1.92),(.3,4.5,2.10)]
+for i in range(len(tail)-1):
+    taper("Tail segment",tail[i],tail[i+1],.46*(1-i/4),.46*(1-(i+1)/4)+.015,hide)
+export("preview_theropod_trophy")
