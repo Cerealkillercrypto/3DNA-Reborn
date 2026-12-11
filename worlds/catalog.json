@@ -1,18 +1,1 @@
-{
-  "colonna": "Villa Colonna",
-  "hub": "Nexus",
-  "base_station": "Base Station",
-  "beach": "Beach",
-  "chateau": "Chateau",
-  "elite_castle": "Elite Castle",
-  "loft": "Loft classico 0.11",
-  "mercury": "Mercury",
-  "msi": "MSI",
-  "musicdotcom": "MusicDotCom",
-  "pny_verto": "PNY Verto",
-  "undersea_lab": "Undersea Lab",
-  "villa": "Villa",
-  "xenon": "Xenon",
-  "tutorial": "Tutorial",
-  "library_lab": "Biblioteca — laboratorio grafico"
-}
+{"colonna":"Villa Colonna","hub":"Nexus","base_station":"Base Station","beach":"Beach","chateau":"Chateau","elite_castle":"Elite Castle","loft":"Loft classico 0.11","mercury":"Mercury","msi":"MSI","musicdotcom":"MusicDotCom","pny_verto":"PNY Verto","undersea_lab":"Undersea Lab","villa":"Villa","xenon":"Xenon","tutorial":"Tutorial","library_lab":"Biblioteca — laboratorio grafico","earth80":"Earth-80 · Giardino e città","earth80_cave":"Batcaverna · B2 Batcomputer","earth80_ground":"Villa Wayne · P0 Great Hall","earth80_upper":"Villa Wayne · P1 Camere","earth80_attic":"Villa Wayne · P2 Archivio","earth80_tower":"Villa Wayne · P3 Torre","earth80_access":"Batcaverna · B1 Accesso","earth80_workshop":"Batcaverna · B3 Laboratorio","earth80_garage":"Batcaverna · B4 Garage","earth80_deep":"Batcaverna · B5 Trofei","earth80_dock":"Batcaverna · B6 Dock"}

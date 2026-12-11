@@ -1,0 +1,2770 @@
+{
+  "name": "Batcaverna · B4 / Garage Batmobile",
+  "spawn": [
+    0,
+    0.12,
+    15
+  ],
+  "boxes": [
+    {
+      "position": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        38,
+        0.4,
+        38
+      ],
+      "color": "#5b6069",
+      "texture": "concrete"
+    },
+    {
+      "position": [
+        0,
+        10.25,
+        0
+      ],
+      "size": [
+        38,
+        0.5,
+        38
+      ],
+      "color": "#333d46",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true
+    },
+    {
+      "position": [
+        -19,
+        5,
+        0
+      ],
+      "size": [
+        0.65,
+        10,
+        38
+      ],
+      "color": "#3c454f",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true
+    },
+    {
+      "position": [
+        19,
+        5,
+        0
+      ],
+      "size": [
+        0.65,
+        10,
+        38
+      ],
+      "color": "#3c454f",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true
+    },
+    {
+      "position": [
+        0,
+        5,
+        -19
+      ],
+      "size": [
+        38,
+        10,
+        0.65
+      ],
+      "color": "#3c454f",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true
+    },
+    {
+      "position": [
+        0,
+        5,
+        19
+      ],
+      "size": [
+        38,
+        10,
+        0.65
+      ],
+      "color": "#3c454f",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        -16
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        -10.666666666666668
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        41,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        -5.333333333333334
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        82,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        0
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        123,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        5.333333333333332
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        164,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        10.666666666666668
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        205,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -17.4,
+        4.6000000000000005,
+        16
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        246,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        -16
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        -10.666666666666668
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        41,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        -5.333333333333334
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        82,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        0
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        123,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        5.333333333333332
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        164,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        10.666666666666668
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        205,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        17.4,
+        4.6000000000000005,
+        16
+      ],
+      "size": [
+        4.4,
+        9.200000000000001,
+        4.4
+      ],
+      "color": "#3d454b",
+      "model": "cavern_rock",
+      "rotation": [
+        0,
+        246,
+        0
+      ],
+      "solid": false
+    },
+    {
+      "position": [
+        -10.64,
+        5,
+        -11.4
+      ],
+      "size": [
+        0.27,
+        10,
+        0.27
+      ],
+      "color": "#48535d",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -10.64,
+        6.5,
+        -11.4
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#a6d4ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a6d4ef",
+      "lamp_energy": 2.2,
+      "lamp_range": 15
+    },
+    {
+      "position": [
+        -10.64,
+        5,
+        0
+      ],
+      "size": [
+        0.27,
+        10,
+        0.27
+      ],
+      "color": "#48535d",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -10.64,
+        6.5,
+        0
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#a6d4ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a6d4ef",
+      "lamp_energy": 2.2,
+      "lamp_range": 15
+    },
+    {
+      "position": [
+        -10.64,
+        5,
+        11.4
+      ],
+      "size": [
+        0.27,
+        10,
+        0.27
+      ],
+      "color": "#48535d",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        -10.64,
+        6.5,
+        11.4
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#a6d4ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a6d4ef",
+      "lamp_energy": 2.2,
+      "lamp_range": 15
+    },
+    {
+      "position": [
+        10.64,
+        5,
+        -11.4
+      ],
+      "size": [
+        0.27,
+        10,
+        0.27
+      ],
+      "color": "#48535d",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        10.64,
+        6.5,
+        -11.4
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#a6d4ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a6d4ef",
+      "lamp_energy": 2.2,
+      "lamp_range": 15
+    },
+    {
+      "position": [
+        10.64,
+        5,
+        0
+      ],
+      "size": [
+        0.27,
+        10,
+        0.27
+      ],
+      "color": "#48535d",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        10.64,
+        6.5,
+        0
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#a6d4ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a6d4ef",
+      "lamp_energy": 2.2,
+      "lamp_range": 15
+    },
+    {
+      "position": [
+        10.64,
+        5,
+        11.4
+      ],
+      "size": [
+        0.27,
+        10,
+        0.27
+      ],
+      "color": "#48535d",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        10.64,
+        6.5,
+        11.4
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "color": "#a6d4ef",
+      "glow": true,
+      "solid": false,
+      "lamp": "interior",
+      "lamp_color": "#a6d4ef",
+      "lamp_energy": 2.2,
+      "lamp_range": 15
+    },
+    {
+      "position": [
+        -10.64,
+        8.5,
+        0
+      ],
+      "size": [
+        0.45,
+        0.35,
+        26.599999999999998
+      ],
+      "color": "#414d56",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        10.64,
+        8.5,
+        0
+      ],
+      "size": [
+        0.45,
+        0.35,
+        26.599999999999998
+      ],
+      "color": "#414d56",
+      "metallic": 0.6,
+      "roughness": 0.48
+    },
+    {
+      "position": [
+        0,
+        0.055,
+        -3
+      ],
+      "size": [
+        9,
+        0.11,
+        9
+      ],
+      "color": "#3c444c",
+      "shape": "cylinder",
+      "metallic": 0.75,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        0.12,
+        -3
+      ],
+      "size": [
+        8.6,
+        0.08,
+        8.6
+      ],
+      "color": "#252c33",
+      "shape": "cylinder",
+      "metallic": 0.5,
+      "solid": false
+    },
+    {
+      "position": [
+        4.6,
+        0.18,
+        -3
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.249845849551918,
+        0.18,
+        -1.239656211120587
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.2526911934581184,
+        0.18,
+        0.25269119345811797
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.7603437888794131,
+        0.18,
+        1.2498458495519182
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.816687638038912e-16,
+        0.18,
+        1.5999999999999996
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.7603437888794127,
+        0.18,
+        1.2498458495519182
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.252691193458118,
+        0.18,
+        0.2526911934581184
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.249845849551918,
+        0.18,
+        -1.2396562111205867
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.6,
+        0.18,
+        -2.9999999999999996
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.249845849551919,
+        0.18,
+        -4.760343788879412
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.2526911934581193,
+        0.18,
+        -6.2526911934581175
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.7603437888794153,
+        0.18,
+        -7.249845849551917
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -8.450062914116736e-16,
+        0.18,
+        -7.6
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.7603437888794138,
+        0.18,
+        -7.249845849551918
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.2526911934581175,
+        0.18,
+        -6.252691193458119
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.249845849551917,
+        0.18,
+        -4.760343788879416
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "color": "#d94a3f",
+      "glow": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        0.95,
+        -3
+      ],
+      "size": [
+        2.6,
+        1.65,
+        6.6
+      ],
+      "color": "#343941",
+      "model": "private_batmobile_1989",
+      "visible": false,
+      "solid": false,
+      "action": {
+        "type": "object_link",
+        "key": "private_batmobile_1989"
+      },
+      "label": "BATMOBILE · modello provvisorio o GLB personale",
+      "show_label": false,
+      "fallback_model": "preview_turbine_coupe"
+    },
+    {
+      "position": [
+        0,
+        1.4,
+        3
+      ],
+      "size": [
+        1.5,
+        0.9,
+        0.16
+      ],
+      "color": "#267a75",
+      "glow": true,
+      "action": {
+        "type": "object_link",
+        "key": "earth80_batmobile_terminal"
+      },
+      "label": "BATMOBILE · IMPORTA GLB",
+      "label_size": 0.007
+    },
+    {
+      "position": [
+        -10,
+        0.5,
+        -4
+      ],
+      "size": [
+        3.4,
+        1,
+        1.4
+      ],
+      "color": "#67523b",
+      "model": "desk",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_banco_garage_10"
+      },
+      "label": "Banco garage -10",
+      "show_label": false
+    },
+    {
+      "position": [
+        -10,
+        2.5,
+        -15
+      ],
+      "size": [
+        3,
+        5,
+        1
+      ],
+      "color": "#67523b",
+      "model": "industrial_pipes",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_impianto_garage_10"
+      },
+      "label": "Impianto garage -10",
+      "show_label": false
+    },
+    {
+      "position": [
+        10,
+        0.5,
+        -4
+      ],
+      "size": [
+        3.4,
+        1,
+        1.4
+      ],
+      "color": "#67523b",
+      "model": "desk",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_banco_garage_10"
+      },
+      "label": "Banco garage 10",
+      "show_label": false
+    },
+    {
+      "position": [
+        10,
+        2.5,
+        -15
+      ],
+      "size": [
+        3,
+        5,
+        1
+      ],
+      "color": "#67523b",
+      "model": "industrial_pipes",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_impianto_garage_10"
+      },
+      "label": "Impianto garage 10",
+      "show_label": false
+    },
+    {
+      "position": [
+        0,
+        3.2,
+        -18.5
+      ],
+      "size": [
+        8,
+        6.4,
+        0.25
+      ],
+      "color": "#242a32",
+      "metallic": 0.7
+    },
+    {
+      "position": [
+        0,
+        0.4,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        0.9,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        1.4,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        1.9,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        2.4,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        2.9,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        3.4,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        3.9,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        4.4,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        4.9,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        5.4,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        5.9,
+        -18.27
+      ],
+      "size": [
+        8,
+        0.075,
+        0.08
+      ],
+      "color": "#4b555d",
+      "metallic": 0.6,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.2,
+        1.2,
+        17.2
+      ],
+      "size": [
+        1.9,
+        2.4,
+        0.28
+      ],
+      "color": "#504034",
+      "texture": "lab_wood",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "world",
+        "target": "earth80_workshop"
+      },
+      "label": "B3 · OFFICINA",
+      "label_size": 0.009,
+      "glow": false
+    },
+    {
+      "position": [
+        -4.300000000000001,
+        0.8400000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        1.6800000000000002,
+        0.32
+      ],
+      "color": "#8a8073",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.2932098765432105,
+        1.7533333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.14729403999261118,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -5.290081205371326
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.26604938271605,
+        1.9000000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.15221996934441734,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -15.524110996754436
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.211728395061728,
+        2.046666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.1616220553233879,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -24.842389105455133
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.1302469135802475,
+        2.1933333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.17477941330879782,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -32.94921511659052
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -4.021604938271605,
+        2.34,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.19091721429994066,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -39.80557109226514
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.8858024691358026,
+        2.486666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.20934733570170297,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -45.52563460645762
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.7228395061728397,
+        2.6333333333333337,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2295182259965958,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -50.28124062844509
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.5327160493827163,
+        2.7800000000000002,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2510105774936932,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -54.24611274556328
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.315432098765432,
+        2.9266666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2735130505344871,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -57.572445004227546
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.1,
+        0.8400000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        1.6800000000000002,
+        0.32
+      ],
+      "color": "#8a8073",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.1067901234567903,
+        1.7533333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.14729403999261118,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        5.290081205371326
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.1339506172839506,
+        1.9000000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.1522199693444172,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        15.524110996754278
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.1882716049382718,
+        2.046666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.1616220553233879,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        24.842389105455133
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.2697530864197533,
+        2.1933333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.17477941330879782,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        32.94921511659052
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.378395061728395,
+        2.34,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.19091721429994066,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        39.80557109226514
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.5141975308641977,
+        2.486666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.20934733570170297,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        45.52563460645762
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.6771604938271607,
+        2.6333333333333337,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2295182259965958,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        50.28124062844509
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -2.867283950617284,
+        2.7800000000000002,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2510105774936932,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        54.24611274556328
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -3.084567901234568,
+        2.9266666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2735130505344871,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        57.572445004227546
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0,
+        1.2,
+        17.2
+      ],
+      "size": [
+        1.9,
+        2.4,
+        0.28
+      ],
+      "color": "#504034",
+      "texture": "lab_wood",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "world",
+        "target": "earth80_deep"
+      },
+      "label": "B5 · TROFEI",
+      "label_size": 0.009,
+      "glow": false
+    },
+    {
+      "position": [
+        -1.1,
+        0.8400000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        1.6800000000000002,
+        0.32
+      ],
+      "color": "#8a8073",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.09320987654321,
+        1.7533333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.14729403999261118,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -5.290081205371326
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.0660493827160495,
+        1.9000000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.15221996934441717,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -15.524110996754198
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -1.0117283950617284,
+        2.046666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.16162205532338797,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -24.842389105455204
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -0.9302469135802469,
+        2.1933333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.17477941330879776,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -32.94921511659049
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -0.821604938271605,
+        2.34,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.19091721429994066,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -39.80557109226514
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -0.6858024691358025,
+        2.486666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.20934733570170308,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -45.52563460645765
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -0.5228395061728395,
+        2.6333333333333337,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.22951822599659574,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -50.281240628445076
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -0.3327160493827161,
+        2.7800000000000002,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.25101057749369315,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -54.24611274556327
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -0.11543209876543213,
+        2.9266666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2735130505344872,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -57.572445004227575
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.1,
+        0.8400000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        1.6800000000000002,
+        0.32
+      ],
+      "color": "#8a8073",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.09320987654321,
+        1.7533333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.14729403999261118,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        5.290081205371326
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.0660493827160495,
+        1.9000000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.15221996934441717,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        15.524110996754198
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        1.0117283950617284,
+        2.046666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.16162205532338797,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        24.842389105455204
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0.9302469135802469,
+        2.1933333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.17477941330879776,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        32.94921511659049
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0.821604938271605,
+        2.34,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.19091721429994066,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        39.80557109226514
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0.6858024691358025,
+        2.486666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.20934733570170308,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        45.52563460645765
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0.5228395061728395,
+        2.6333333333333337,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.22951822599659574,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        50.281240628445076
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0.3327160493827161,
+        2.7800000000000002,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.25101057749369315,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        54.24611274556327
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        0.11543209876543213,
+        2.9266666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2735130505344872,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        57.572445004227575
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.2,
+        1.2,
+        17.2
+      ],
+      "size": [
+        1.9,
+        2.4,
+        0.28
+      ],
+      "color": "#504034",
+      "texture": "lab_wood",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "world",
+        "target": "earth80_cave"
+      },
+      "label": "B2 · COMANDO",
+      "label_size": 0.009,
+      "glow": false
+    },
+    {
+      "position": [
+        2.1,
+        0.8400000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        1.6800000000000002,
+        0.32
+      ],
+      "color": "#8a8073",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.1067901234567903,
+        1.7533333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.14729403999261118,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -5.290081205371326
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.1339506172839506,
+        1.9000000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.1522199693444172,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -15.524110996754278
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.1882716049382718,
+        2.046666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.1616220553233879,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -24.842389105455133
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.2697530864197533,
+        2.1933333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.17477941330879782,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -32.94921511659052
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.378395061728395,
+        2.34,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.19091721429994066,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -39.80557109226514
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.5141975308641977,
+        2.486666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.20934733570170297,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -45.52563460645762
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.6771604938271607,
+        2.6333333333333337,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2295182259965958,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -50.28124062844509
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        2.867283950617284,
+        2.7800000000000002,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2510105774936932,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -54.24611274556328
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.084567901234568,
+        2.9266666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2735130505344871,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        -57.572445004227546
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.300000000000001,
+        0.8400000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        1.6800000000000002,
+        0.32
+      ],
+      "color": "#8a8073",
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.2932098765432105,
+        1.7533333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.14729403999261118,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        5.290081205371326
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.26604938271605,
+        1.9000000000000001,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.15221996934441734,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        15.524110996754436
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.211728395061728,
+        2.046666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.1616220553233879,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        24.842389105455133
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.1302469135802475,
+        2.1933333333333334,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.17477941330879782,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        32.94921511659052
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        4.021604938271605,
+        2.34,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.19091721429994066,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        39.80557109226514
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.8858024691358026,
+        2.486666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.20934733570170297,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        45.52563460645762
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.7228395061728397,
+        2.6333333333333337,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2295182259965958,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        50.28124062844509
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.5327160493827163,
+        2.7800000000000002,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2510105774936932,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        54.24611274556328
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        3.315432098765432,
+        2.9266666666666667,
+        17.36
+      ],
+      "size": [
+        0.2,
+        0.2735130505344871,
+        0.32
+      ],
+      "color": "#8a8073",
+      "rotation": [
+        0,
+        0,
+        57.572445004227546
+      ],
+      "texture": "lab_stone",
+      "tile_scale": 0.55,
+      "tint": true,
+      "solid": false
+    },
+    {
+      "position": [
+        -10,
+        0.8,
+        -7
+      ],
+      "size": [
+        1.3,
+        1.6,
+        0.65
+      ],
+      "color": "#454b50",
+      "model": "tool_chest",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_cassettiera_garage_10"
+      },
+      "label": "Cassettiera garage -10",
+      "show_label": false
+    },
+    {
+      "position": [
+        -10,
+        0.6,
+        3
+      ],
+      "size": [
+        1.05,
+        1.2,
+        0.65
+      ],
+      "color": "#454b50",
+      "model": "tool_cart",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_carrello_garage_10"
+      },
+      "label": "Carrello garage -10",
+      "show_label": false
+    },
+    {
+      "position": [
+        -10,
+        0.55,
+        -12
+      ],
+      "size": [
+        1.2,
+        1.1,
+        0.85
+      ],
+      "color": "#454b50",
+      "model": "generator",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_generatore_garage_10"
+      },
+      "label": "Generatore garage -10",
+      "show_label": false
+    },
+    {
+      "position": [
+        10,
+        0.8,
+        -7
+      ],
+      "size": [
+        1.3,
+        1.6,
+        0.65
+      ],
+      "color": "#454b50",
+      "model": "tool_chest",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_cassettiera_garage_10"
+      },
+      "label": "Cassettiera garage 10",
+      "show_label": false
+    },
+    {
+      "position": [
+        10,
+        0.6,
+        3
+      ],
+      "size": [
+        1.05,
+        1.2,
+        0.65
+      ],
+      "color": "#454b50",
+      "model": "tool_cart",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_carrello_garage_10"
+      },
+      "label": "Carrello garage 10",
+      "show_label": false
+    },
+    {
+      "position": [
+        10,
+        0.55,
+        -12
+      ],
+      "size": [
+        1.2,
+        1.1,
+        0.85
+      ],
+      "color": "#454b50",
+      "model": "generator",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_generatore_garage_10"
+      },
+      "label": "Generatore garage 10",
+      "show_label": false
+    },
+    {
+      "position": [
+        15,
+        4,
+        -14
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "color": "#454b50",
+      "model": "security_camera",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "action": {
+        "type": "object_link",
+        "key": "earth80_prop_telecamera_garage"
+      },
+      "label": "Telecamera garage",
+      "show_label": false
+    }
+  ]
+}

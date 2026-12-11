@@ -51,4 +51,31 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 for key,asset in [("sofa","sofa_02"),("bed","vintage_day_bed"),("tree","pine_sapling_small")]:
     try:assets.append(model((key,asset)))
     except Exception as e:print("OPTIONAL_WORLD_ASSET",key,str(e),flush=True)
+
+# Optional expansion assets: no paid downloads or authentication.
+import zipfile
+catalog=json.loads(pathlib.Path("tools/free_asset_catalog.json").read_text())
+def ambient_material(pair):
+    key,asset=pair
+    data=get("https://ambientcg.com/get?file="+asset+"_1K-JPG.zip",cap=25_000_000)
+    outputs=[]
+    with zipfile.ZipFile(BytesIO(data)) as archive:
+        for map_name,suffix in [("Color",""),("NormalGL","_normal"),("Roughness","_rough")]:
+            matches=[m for m in archive.infolist() if pathlib.PurePosixPath(m.filename).name.lower().endswith("_"+map_name.lower()+".jpg")]
+            if len(matches)!=1 or matches[0].file_size>15_000_000:
+                raise ValueError("missing or oversized map: "+map_name)
+            im=Image.open(BytesIO(archive.read(matches[0])))
+            if max(im.size)>2048:raise ValueError("unexpected texture size")
+            path=root/(key+suffix+".jpg")
+            im.convert("RGB").save(path,quality=90)
+            outputs.append(str(path))
+    print("VERIFIED_AMBIENTCG",asset,flush=True)
+    return outputs
+for key,asset in catalog["polyhaven"].items():
+    try:assets.append(model((key,asset)))
+    except Exception as e:print("OPTIONAL_EXPANSION_MODEL",key,str(e),flush=True)
+for key,asset in catalog["ambientcg"].items():
+    try:textures.append(ambient_material((key,asset)))
+    except Exception as e:print("OPTIONAL_EXPANSION_TEXTURE",key,str(e),flush=True)
+
 (cache/"manifest.json").write_text(json.dumps({"assets":assets,"textures":textures},indent=2))

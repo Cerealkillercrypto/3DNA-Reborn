@@ -2,7 +2,10 @@ name: Build Android debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/free-asset-engine]
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -64,6 +67,14 @@ jobs:
         run: |
           /usr/bin/python3 tools/fetch_library_assets.py
           blender --background --factory-startup --python-exit-code 1 --python tools/build_library.py
+          blender --background --factory-startup --python-exit-code 1 --python tools/build_batcave_props.py
+          test -s models/prop_preview_turbine_coupe.glb
+          for model in preview_retro_roadster preview_armored_coupe preview_swept_aircraft preview_theropod_trophy preview_animated_batmobile preview_muscle_batmobile preview_red_hood_helmet; do
+            test -s "models/prop_${model}.glb"
+          done
+          for suit in classic 1989 1992 animated begins modern arkham robin; do
+            test -s "models/prop_preview_suit_${suit}.glb"
+          done
           test -s models/library_lab.glb
           /usr/bin/python3 tools/prepare_world.py
           test -s models/prop_shelf.glb
@@ -78,6 +89,14 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/reborn-smoke.log; then exit 1; fi
           godot --headless --path . --quit-after 60 -- --library-test 2>&1 | tee /tmp/reborn-library.log
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|Library model missing' /tmp/reborn-library.log; then exit 1; fi
+      - name: Smoke test Earth-80 full navigation, entrance and climate
+        run: |
+          set -o pipefail
+          godot --headless --path . -- --earth80-suite 2>&1 | tee /tmp/earth80-suite.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|EARTH80_TEST_FAILED' /tmp/earth80-suite.log; then exit 1; fi
+          test "$(grep -c EARTH80_AREA_OK /tmp/earth80-suite.log)" -eq 11
+          grep EARTH80_ENTRANCE_OK /tmp/earth80-suite.log
+          grep EARTH80_CLIMATE_OK /tmp/earth80-suite.log
       - name: Export and verify APK
         run: |
           mkdir -p build
@@ -86,7 +105,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/3DNA-Reborn-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: 3DNA-Reborn-debug
+          name: 3DNA-Gotham-Legacy-0.20-standard
           path: build/3DNA-Reborn-debug.apk
           if-no-files-found: error
           retention-days: 7
@@ -103,11 +122,23 @@ jobs:
             library-godot-preview.png
             build/library-assets.json
           retention-days: 7
+      - name: Capture actual Earth-80 Godot previews
+        continue-on-error: true
+        run: |
+          for area in earth80 earth80_ground earth80_upper earth80_attic earth80_tower earth80_access earth80_cave earth80_workshop earth80_garage earth80_deep earth80_dock; do
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 40s xvfb-run -a godot --path . --rendering-method gl_compatibility -- --earth80-area "$area" --capture || echo "Preview failed: $area"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('earth80-godot-preview.png') != '' }}
+        with:
+          name: Earth80-Godot-previews
+          path: earth80*-godot-preview.png
+          retention-days: 7
       - name: Export experimental Mobile Vulkan APK
         continue-on-error: true
         run: |
           sed -i 's/"GL Compatibility"/"Mobile"/g;s/"gl_compatibility"/"mobile"/g' project.godot
-          sed -i 's/org.reborn.desktop.classic/org.reborn.desktop.vulkan/g;s/package\/name="3DNA Reborn"/package\/name="3DNA Reborn Vulkan"/g' export_presets.cfg
+          sed -i 's/org.reborn.desktop.gothamlegacy/org.reborn.desktop.gothamlegacy.vulkan/g;s/package\/name="3DNA Gotham Legacy"/package\/name="3DNA Gotham Legacy Vulkan"/g' export_presets.cfg
           godot --headless --path . --editor --import
           godot --headless --path . --export-debug Android build/3DNA-Reborn-vulkan.apk
           test -s build/3DNA-Reborn-vulkan.apk
@@ -115,6 +146,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ hashFiles('build/3DNA-Reborn-vulkan.apk') != '' }}
         with:
-          name: 3DNA-Reborn-Vulkan-experimental
+          name: 3DNA-Gotham-Legacy-0.20-Vulkan
           path: build/3DNA-Reborn-vulkan.apk
           retention-days: 7
